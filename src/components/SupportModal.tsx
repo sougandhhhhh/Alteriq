@@ -160,11 +160,11 @@ export default function SupportModal() {
             id="support-modal-title"
             className="text-lg font-extrabold tracking-tight leading-snug pr-4 pl-4"
           >
-            Buy our little converter a coffee
+            Fuel the file magic
           </h2>
 
           <p className="mt-2 text-xs leading-relaxed text-[#4A4947] dark:text-[#BBB9B4] max-w-[300px]">
-            If it saved your day (or your deadline), a small treat helps keep it running. Totally optional.
+            Saved you some time? A small treat keeps the conversions coming. Always optional, always appreciated.
           </p>
 
           {/* Cropped 4K UPI QR */}
