@@ -25,7 +25,12 @@ export const metadata: Metadata = {
   title: "Alteriq",
   description: "Transform your documents with zero fidelity loss. Convert PDFs, images, spreadsheets, and more.",
   icons: {
-    icon: "/logo.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/logo.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/logo.png",
   },
   openGraph: {
     title: "Alteriq",
