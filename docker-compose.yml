@@ -1,58 +1,61 @@
-version: '3.8'
-
 services:
-  redis:
-    image: redis:7-alpine
-    container_name: converto-redis
-    ports:
-      - "6379:6379"
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
-      timeout: 3s
-      retries: 5
-
   backend:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: converto-backend
+    container_name: alteriq-backend
     ports:
       - "8000:8000"
     environment:
-      - REDIS_URL=redis://redis:6379/0
-      - UPLOAD_DIR=/tmp/converto/uploads
-      - OUTPUT_DIR=/tmp/converto/outputs
-      - MAX_FILE_SIZE_MB=50
-      - FILE_RETENTION_MINUTES=30
-    volumes:
-      - shared-data:/tmp/converto
+      - GOTENBERG_URL=http://gotenberg:3000
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-http://localhost:3000}
+      - MAX_FILE_SIZE_MB=${MAX_FILE_SIZE_MB:-50}
+      - MAX_PDF_PAGES=${MAX_PDF_PAGES:-100}
+      - MAX_OCR_PAGES=${MAX_OCR_PAGES:-30}
+      - CONVERSION_CONCURRENCY=${CONVERSION_CONCURRENCY:-2}
+      - CONVERSION_TIMEOUT_SECONDS=${CONVERSION_TIMEOUT_SECONDS:-90}
+      - RATE_LIMIT_PER_MINUTE=${RATE_LIMIT_PER_MINUTE:-30}
+      - TMPDIR=/tmp
+      - XDG_CACHE_HOME=/tmp/.cache
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - public-net
+      - gotenberg-net
     depends_on:
-      redis:
-        condition: service_healthy
+      - gotenberg
 
-  worker:
+  # Gotenberg stays strictly on the internal-only Docker network (no host ports).
+  gotenberg:
     build:
       context: ./backend
-      dockerfile: Dockerfile.worker
-    container_name: converto-worker
+      dockerfile: Dockerfile.gotenberg
+    container_name: alteriq-gotenberg
+    command:
+      - "gotenberg"
+      - "--api-timeout=90s"
+      - "--api-disable-download-from=true"
+      - "--chromium-disable-javascript=true"
+      - "--chromium-allow-list=^$"
+      - "--libreoffice-disable-routes=false"
+      - "--chromium-disable-routes=true"
+      - "--webhook-disable=true"
     environment:
-      - REDIS_URL=redis://redis:6379/0
-      - UPLOAD_DIR=/tmp/converto/uploads
-      - OUTPUT_DIR=/tmp/converto/outputs
-      - MAX_FILE_SIZE_MB=50
-      - FILE_RETENTION_MINUTES=30
-    volumes:
-      - shared-data:/tmp/converto
-    depends_on:
-      redis:
-        condition: service_healthy
+      - CHROMIUM_DENY_PRIVATE_IPS=true
+      - API_DOWNLOAD_FROM_DENY_PRIVATE_IPS=true
+      - WEBHOOK_DENY_PRIVATE_IPS=true
+      - PDF_DENY_PRIVATE_IPS=true
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - gotenberg-net
 
-  gotenberg:
-    image: gotenberg/gotenberg:8
-    container_name: converto-gotenberg
-    ports:
-      - "3020:3000"
-
-volumes:
-  shared-data:
+networks:
+  public-net:
+    driver: bridge
+  gotenberg-net:
+    driver: bridge
+    internal: true

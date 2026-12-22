@@ -1,25 +1,35 @@
-import os
+import logging
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
 from app.api.routes import router as api_router
+from app.config import ALLOWED_ORIGINS
 
-# Create FastAPI app
-app = FastAPI(title="Converto Backend", version="0.1.0")
-
-# Allow all origins for simplicity (adjust in production)
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-    expose_headers=["Content-Disposition", "Content-Type"],
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(name)s: %(message)s",
 )
 
-# Include API router
-app.include_router(api_router, prefix="/api")
+app = FastAPI(
+    title="Alteriq Server Conversion API",
+    version="1.0.0",
+    docs_url="/docs",
+    redoc_url=None,
+)
 
-# Root health check
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=ALLOWED_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type"],
+    expose_headers=["Content-Disposition", "X-Conversion-Quality"],
+)
+
+app.include_router(api_router, prefix="/api/v1")
+
+
 @app.get("/")
-async def health_check():
-    return {"status": "ok"}
+async def root_health():
+    return {"status": "ok", "service": "alteriq-converter"}

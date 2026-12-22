@@ -1,126 +1,153 @@
+import asyncio
+import logging
+import subprocess
 from pathlib import Path
-from uuid import uuid4
-from typing import Dict, Any
-import os
-import time
-from fastapi import APIRouter, UploadFile, File, HTTPException, BackgroundTasks, status
-from fastapi.responses import JSONResponse, FileResponse
-from celery.result import AsyncResult
 
-from app.celery_app import celery_app
-from app.tasks import convert_file
-from app.config import UPLOAD_DIR, OUTPUT_DIR, MAX_FILE_SIZE_MB
-from app.utils.validation import validate_file, sanitize_filename
-from app.utils.file_manager import run_garbage_collection
+from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import Response
 
+from app.config import (
+    CONVERSION_CONCURRENCY,
+    CONVERSION_TIMEOUT_SECONDS,
+    IMAGE_TARGETS,
+    MAX_FILE_SIZE_MB,
+    MAX_OCR_PAGES,
+    MAX_PDF_PAGES,
+    OFFICE_TO_IMAGE_SOURCES,
+    OFFICE_TO_PDF_SOURCES,
+    ROUTE_MAP,
+    SERVER_ROUTES,
+)
+from app.security import (
+    build_safe_download_name,
+    enforce_rate_limit,
+    normalize_ext,
+    validate_file_size,
+    validate_magic_bytes,
+)
+from app.services.conversions import (
+    convert_docx_to_csv,
+    convert_docx_to_pptx,
+    convert_docx_to_xlsx,
+    convert_office_to_images,
+    convert_pdf_to_csv,
+    convert_pdf_to_docx,
+    convert_pdf_to_html,
+    convert_pdf_to_pptx,
+    convert_pdf_to_xlsx,
+    convert_pptx_to_docx,
+    convert_pptx_to_html,
+)
+from app.services.gotenberg import convert_office_to_pdf
+
+logger = logging.getLogger(__name__)
 router = APIRouter()
-USE_CELERY = os.getenv("USE_CELERY", "false").strip().lower() in {"1", "true", "yes", "on"}
-SYNC_TASK_TIMEOUT_SECONDS = int(os.getenv("SYNC_TASK_TIMEOUT_SECONDS", "900"))
-SYNC_TASKS: Dict[str, Dict[str, Any]] = {}
+
+_conversion_semaphore = asyncio.Semaphore(CONVERSION_CONCURRENCY)
 
 
-def _run_sync_conversion(task_id: str, input_path: Path, target_ext: str, quality: str) -> None:
-    try:
-        output_path = convert_file.run(str(input_path), target_ext, quality)
-        SYNC_TASKS[task_id] = {
-            "status": "SUCCESS",
-            "output_path": output_path,
-            "updated_at": time.time(),
-        }
-    except Exception as exc:
-        SYNC_TASKS[task_id] = {
-            "status": "FAILURE",
-            "error": str(exc),
-            "updated_at": time.time(),
-        }
+@router.get("/health")
+async def health():
+    return {
+        "status": "ok",
+        "concurrency": CONVERSION_CONCURRENCY,
+        "max_file_size_mb": MAX_FILE_SIZE_MB,
+        "max_pdf_pages": MAX_PDF_PAGES,
+        "max_ocr_pages": MAX_OCR_PAGES,
+    }
 
-@router.post("/upload", status_code=status.HTTP_201_CREATED)
-async def upload_file(file: UploadFile = File(...)):
-    # Read file content
-    contents = await file.read()
-    # Validate size and extension
-    validate_file(file.filename, len(contents), file.content_type)
-    safe_name = sanitize_filename(file.filename)
-    file_path = UPLOAD_DIR / safe_name
-    # Ensure unique filename
-    counter = 1
-    while file_path.exists():
-        stem = Path(safe_name).stem
-        suffix = Path(safe_name).suffix
-        file_path = UPLOAD_DIR / f"{stem}_{counter}{suffix}"
-        counter += 1
-    with open(file_path, "wb") as f:
-        f.write(contents)
-    return {"file_id": file_path.name}
+
+@router.get("/routes")
+async def list_routes():
+    return {"routes": SERVER_ROUTES}
+
+
+async def _dispatch(data: bytes, source_ext: str, target_ext: str):
+    pair = (source_ext, target_ext)
+
+    if source_ext in OFFICE_TO_PDF_SOURCES and target_ext == "pdf":
+        out, mime = await convert_office_to_pdf(
+            data, source_ext, timeout_seconds=CONVERSION_TIMEOUT_SECONDS
+        )
+        return out, mime, "pdf"
+
+    if source_ext in OFFICE_TO_IMAGE_SOURCES and target_ext in IMAGE_TARGETS:
+        return await convert_office_to_images(data, source_ext, target_ext)
+
+    sync_handlers = {
+        ("pdf", "docx"): convert_pdf_to_docx,
+        ("pdf", "xlsx"): convert_pdf_to_xlsx,
+        ("pdf", "csv"): convert_pdf_to_csv,
+        ("pdf", "pptx"): convert_pdf_to_pptx,
+        ("pdf", "html"): convert_pdf_to_html,
+        ("docx", "xlsx"): convert_docx_to_xlsx,
+        ("docx", "csv"): convert_docx_to_csv,
+        ("docx", "pptx"): convert_docx_to_pptx,
+        ("pptx", "docx"): convert_pptx_to_docx,
+        ("pptx", "html"): convert_pptx_to_html,
+    }
+
+    handler = sync_handlers.get(pair)
+    if handler is None:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Unsupported server route: .{source_ext} -> .{target_ext}",
+        )
+    return await asyncio.to_thread(handler, data)
+
 
 @router.post("/convert")
-async def request_conversion(file_id: str, target_ext: str, background_tasks: BackgroundTasks, quality: str = "fast"):
-    input_path = UPLOAD_DIR / file_id
-    if not input_path.exists():
-        raise HTTPException(status_code=404, detail="Uploaded file not found")
-    if not target_ext.startswith('.'):
-        target_ext = f'.{target_ext}'
-    quality = (quality or "fast").strip().lower()
-    if quality not in {"fast", "high"}:
-        raise HTTPException(status_code=400, detail="Invalid quality value. Use 'fast' or 'high'.")
-    if USE_CELERY:
-      task = convert_file.delay(str(input_path), target_ext, quality)
-      # Optionally schedule cleanup of temp workspace after some time
-      background_tasks.add_task(run_garbage_collection)
-      return {"task_id": task.id}
+async def convert_document(
+    request: Request,
+    file: UploadFile = File(...),
+    target: str = Form(...),
+):
+    """
+    Synchronous conversion endpoint bounded by asyncio.Semaphore + strict timeouts.
+    Validates rate limit, file size, and magic bytes. Never logs file contents or
+    raw user filenames. Temporary directories are deleted unconditionally.
+    """
+    enforce_rate_limit(request)
 
-    # Free-tier fallback: still async from API perspective (run in background task).
-    task_id = str(uuid4())
-    SYNC_TASKS[task_id] = {"status": "PROCESSING", "started_at": time.time(), "updated_at": time.time()}
-    background_tasks.add_task(_run_sync_conversion, task_id, input_path, target_ext, quality)
-    background_tasks.add_task(run_garbage_collection)
-    return {"task_id": task_id}
+    source_ext = normalize_ext(Path(file.filename or "").suffix)
+    target_ext = normalize_ext(target)
 
-@router.get("/status/{task_id}")
-async def get_status(task_id: str):
-    if task_id in SYNC_TASKS:
-        task = SYNC_TASKS[task_id]
-        if task.get("status") == "PROCESSING":
-            started = float(task.get("started_at") or 0)
-            if started and (time.time() - started) > SYNC_TASK_TIMEOUT_SECONDS:
-                task["status"] = "FAILURE"
-                task["error"] = "Conversion timed out while processing."
-                task["updated_at"] = time.time()
-        response = {"status": task.get("status", "PENDING")}
-        if task.get("status") == "SUCCESS":
-            response["output_path"] = task.get("output_path")
-        elif task.get("status") == "FAILURE":
-            response["error"] = task.get("error", "Conversion failed")
-        return JSONResponse(content=response)
+    if target_ext == "heic":
+        raise HTTPException(status_code=400, detail="HEIC output is not supported.")
 
-    result = AsyncResult(task_id, app=celery_app)
-    response = {"status": result.status}
-    if result.successful():
-        response["output_path"] = result.result
-    elif result.failed():
-        response["error"] = str(result.result)
-    return JSONResponse(content=response)
+    route_meta = ROUTE_MAP.get((source_ext, target_ext))
+    if not route_meta:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Unsupported server route: .{source_ext} -> .{target_ext}",
+        )
 
-@router.get("/download/{task_id}")
-async def download_result(task_id: str):
-    if task_id in SYNC_TASKS:
-        task = SYNC_TASKS[task_id]
-        if task.get("status") != "SUCCESS":
-            raise HTTPException(status_code=404, detail="Result not ready or conversion failed")
-        output_path = Path(task["output_path"])
-        if not output_path.exists():
-            raise HTTPException(status_code=404, detail="Converted file not found")
-        return FileResponse(path=output_path, filename=output_path.name, media_type="application/octet-stream")
+    quality_label, _tool = route_meta
+    data = await file.read()
+    try:
+        validate_file_size(data)
+        validate_magic_bytes(data, source_ext)
 
-    result = AsyncResult(task_id, app=celery_app)
-    if not result.successful():
-        raise HTTPException(status_code=404, detail="Result not ready or conversion failed")
-    output_path = Path(result.result)
-    if not output_path.exists():
-        raise HTTPException(status_code=404, detail="Converted file not found")
-    return FileResponse(path=output_path, filename=output_path.name, media_type="application/octet-stream")
+        logger.info("Converting %s -> %s (%d bytes)", source_ext, target_ext, len(data))
 
-@router.post("/cleanup")
-async def trigger_cleanup(background_tasks: BackgroundTasks):
-    background_tasks.add_task(run_garbage_collection)
-    return {"detail": "Cleanup scheduled"}
+        async with _conversion_semaphore:
+            output_bytes, media_type, out_ext = await _dispatch(data, source_ext, target_ext)
+
+        download_name = build_safe_download_name(out_ext)
+        return Response(
+            content=output_bytes,
+            media_type=media_type,
+            headers={
+                "Content-Disposition": f'attachment; filename="{download_name}"',
+                "X-Conversion-Quality": quality_label,
+                "Cache-Control": "no-store",
+            },
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise HTTPException(status_code=504, detail="Conversion timed out.") from exc
+    except subprocess.CalledProcessError as exc:
+        logger.error("Subprocess failed for %s -> %s (code %d)", source_ext, target_ext, exc.returncode)
+        raise HTTPException(status_code=500, detail="Conversion tool failed.") from exc
+    finally:
+        await file.close()
+        del data

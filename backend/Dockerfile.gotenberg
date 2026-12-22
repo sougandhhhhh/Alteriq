@@ -1,0 +1,16 @@
+FROM gotenberg/gotenberg:8
+
+USER root
+
+# Install Malayalam and broad Unicode fonts so LibreOffice renders
+# Malayalam, Indic, and international Office documents instead of tofu boxes.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    fonts-noto-core \
+    fonts-lohit-mlym \
+    fonts-dejavu \
+    fonts-liberation \
+    && fc-cache -fv \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+USER gotenberg

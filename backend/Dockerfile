@@ -1,37 +1,43 @@
-FROM python:3.10-slim
+FROM python:3.11-slim
 
-# Prevent writing pyc files and enable buffering
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
 
-WORKDIR /app
-
-# Install runtime system deps:
-# - poppler-utils/qpdf/mupdf-tools: PDF rendering and normalization
-# - tesseract/ghostscript/ocrmypdf deps: OCR pipeline for scanned PDFs
-# - libreoffice/fonts: office and visual fidelity pathways
+# System dependencies (permissive-friendly CLI tools invoked via shell=False):
+# - poppler-utils: pdftoppm, pdftohtml, pdfinfo
+# - pandoc: DOCX -> PPTX
+# - tesseract-ocr + eng + mal: OCRmyPDF text layer (--output-type pdf avoids Ghostscript)
+# - fonts-noto-core + fonts-lohit-mlym: Malayalam & international font coverage
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     poppler-utils \
+    pandoc \
     qpdf \
-    mupdf-tools \
-    ghostscript \
     tesseract-ocr \
     tesseract-ocr-eng \
+    tesseract-ocr-mal \
     tesseract-ocr-osd \
-    pngquant \
-    unpaper \
-    libreoffice \
+    fonts-noto-core \
+    fonts-lohit-mlym \
     fonts-dejavu \
     fonts-liberation \
-    fonts-noto-core \
+    && fc-cache -fv \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
+
+# Create unprivileged runtime user
+RUN groupadd --gid 10001 appgroup \
+    && useradd --uid 10001 --gid appgroup --create-home --shell /usr/sbin/nologin appuser
+
+WORKDIR /app
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY . .
+COPY --chown=appuser:appgroup . .
+
+USER appuser
 
 EXPOSE 8000
 
