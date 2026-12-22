@@ -53,7 +53,7 @@ export default function Footer() {
                   <button
                     type="button"
                     onClick={openSupportModal}
-                    className="text-[#B82A17] dark:text-[#FF5A3D] font-semibold hover:underline cursor-pointer transition-colors"
+                    className="glass-button rounded-lg px-2 py-1 text-[#B82A17] dark:text-[#FF5A3D] font-semibold hover:underline cursor-pointer transition-colors"
                   >
                     Support
                   </button>

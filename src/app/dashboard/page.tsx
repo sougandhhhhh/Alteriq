@@ -167,7 +167,7 @@ export default function DashboardPage() {
                       {item.status === "completed" ? (
                         <button
                           onClick={() => alert(`Simulated download for ${item.name}`)}
-                          className="touch-target p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary cursor-pointer"
+                          className="glass-button touch-target p-1.5 rounded-lg text-muted-foreground hover:text-foreground cursor-pointer"
                           aria-label="Download again"
                         >
                           <Download size={14} />
@@ -175,7 +175,7 @@ export default function DashboardPage() {
                       ) : (
                         <button
                           onClick={() => alert(`Simulating retry for ${item.name}`)}
-                          className="touch-target p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary cursor-pointer"
+                          className="glass-button touch-target p-1.5 rounded-lg text-muted-foreground hover:text-foreground cursor-pointer"
                           aria-label="Retry conversion"
                         >
                           <RefreshCw size={14} />
@@ -183,7 +183,7 @@ export default function DashboardPage() {
                       )}
                       <button
                         onClick={() => handleDelete(item.id)}
-                        className="touch-target p-1.5 rounded-lg text-muted-foreground hover:text-[var(--link)] hover:bg-primary/10 cursor-pointer"
+                        className="glass-button touch-target p-1.5 rounded-lg text-muted-foreground hover:text-[var(--link)] cursor-pointer"
                         aria-label="Delete record"
                       >
                         <Trash2 size={14} />

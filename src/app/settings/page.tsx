@@ -80,10 +80,10 @@ export default function SettingsPage() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id as any)}
-                  className={`flex items-center gap-2.5 px-4 py-3 text-xs font-semibold rounded-xl border transition-all whitespace-nowrap cursor-pointer text-left md:w-full ${
+                  className={`glass-button flex items-center gap-2.5 px-4 py-3 text-xs font-semibold rounded-xl transition-all whitespace-nowrap cursor-pointer text-left md:w-full ${
                     isActive
-                      ? "bg-secondary text-foreground border-border/60"
-                      : "bg-transparent text-muted-foreground border-transparent hover:text-foreground hover:bg-secondary/40"
+                      ? "glass-button-primary"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   <IconComponent size={14} />
@@ -139,7 +139,7 @@ export default function SettingsPage() {
 
                   <button
                     onClick={() => alert("Profile details saved successfully.")}
-                    className="px-5 py-3 rounded-xl bg-primary text-primary-foreground font-bold text-xs hover:bg-[var(--primary-hover)] transition-all cursor-pointer shadow-sm"
+                    className="glass-button glass-button-primary px-5 py-3 rounded-xl font-bold text-xs transition-all cursor-pointer"
                   >
                     Save Settings
                   </button>
@@ -172,10 +172,10 @@ export default function SettingsPage() {
                           <button
                             key={t.id}
                             onClick={toggleTheme}
-                            className={`flex flex-col items-center justify-center p-4 rounded-xl border text-center cursor-pointer transition-all ${
+                            className={`glass-button flex flex-col items-center justify-center p-4 rounded-xl text-center cursor-pointer transition-all ${
                               isCurrentTheme
-                                ? "border-primary bg-primary/[0.06] text-[var(--link)] font-semibold"
-                                : "border-border/40 bg-background/50 hover:bg-secondary/40 text-muted-foreground"
+                                ? "glass-button-primary font-semibold"
+                                : "text-muted-foreground hover:text-foreground"
                             }`}
                           >
                             <Icon size={16} className="mb-2" />
@@ -214,7 +214,7 @@ export default function SettingsPage() {
                     <h2 className="text-lg font-bold tracking-tight text-foreground">API Credentials</h2>
                     <button
                       onClick={handleGenerateKey}
-                      className="px-3.5 py-2 rounded-xl bg-primary text-primary-foreground font-bold text-[10px] hover:bg-[var(--primary-hover)] transition-all flex items-center gap-1 cursor-pointer"
+                      className="glass-button glass-button-primary px-3.5 py-2 rounded-xl font-bold text-[10px] transition-all flex items-center gap-1 cursor-pointer"
                     >
                       <Sparkles size={11} /> Generate Key
                     </button>
@@ -240,21 +240,21 @@ export default function SettingsPage() {
                         <div className="flex items-center gap-1.5">
                           <button
                             onClick={() => toggleKeyVisibility(keyObj.id)}
-                            className="touch-target p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+                            className="glass-button touch-target p-1.5 rounded-lg text-muted-foreground hover:text-foreground transition-colors"
                             aria-label="Toggle visibility"
                           >
                             {keyObj.visible ? <EyeOff size={14} /> : <Eye size={14} />}
                           </button>
                           <button
                             onClick={() => handleCopyKey(keyObj.id, keyObj.key)}
-                            className="touch-target p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+                            className="glass-button touch-target p-1.5 rounded-lg text-muted-foreground hover:text-foreground transition-colors"
                             aria-label="Copy key"
                           >
                             {copiedId === keyObj.id ? <Check size={14} className="text-green-800 dark:text-green-400" /> : <Copy size={14} />}
                           </button>
                           <button
                             onClick={() => handleDeleteKey(keyObj.id)}
-                            className="touch-target p-1.5 rounded-lg text-muted-foreground hover:text-[var(--link)] hover:bg-primary/10 transition-colors"
+                            className="glass-button touch-target p-1.5 rounded-lg text-muted-foreground hover:text-[var(--link)] transition-colors"
                             aria-label="Delete key"
                           >
                             Delete

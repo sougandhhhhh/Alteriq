@@ -38,20 +38,10 @@ export default function Navbar() {
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="touch-target rounded-full p-2 text-muted-foreground hover:bg-secondary/60 hover:text-foreground transition-all focus:outline-none cursor-pointer"
+              className="glass-button touch-target rounded-full p-2 text-muted-foreground hover:text-foreground transition-all focus:outline-none cursor-pointer"
               aria-label="Toggle theme"
             >
               {isDark ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
-
-            {/* Read FAQ Button (Global) */}
-            <button
-              onClick={() => setHelpOpen(true)}
-              className="touch-target rounded-full p-2 text-muted-foreground hover:bg-secondary/60 hover:text-foreground transition-all focus:outline-none cursor-pointer"
-              aria-label="Read FAQ"
-              title="Read FAQ"
-            >
-              <HelpCircle size={18} />
             </button>
           </div>
         </div>
@@ -79,7 +69,7 @@ export default function Navbar() {
               <div>
                 <button 
                   onClick={() => setHelpOpen(false)}
-                  className="absolute top-4 right-4 p-2 text-muted-foreground hover:text-foreground hover:bg-secondary rounded-full transition-all focus:outline-none touch-target"
+                  className="glass-button absolute top-4 right-4 p-2 text-muted-foreground hover:text-foreground rounded-full transition-all focus:outline-none touch-target"
                 >
                   <X size={16} />
                 </button>
@@ -90,11 +80,11 @@ export default function Navbar() {
 
                 <div className="space-y-4 overflow-y-auto max-h-[50vh] pr-2">
                   {[
-                    { q: "How do I convert a file?", a: "Select your source format from the grid, pick your target output format, drag & drop your file, then click Convert. Download starts instantly." },
-                    { q: "Are my files stored?", a: "No. Files are processed in-memory and deleted immediately after conversion. We maintain a strict zero-retention policy. For Tier 1 conversions (images, text, DOCX→TXT, XLSX→CSV), processing can happen entirely in your browser — files never leave your device." },
-                    { q: "What is the file size limit?", a: "Server-side conversions: up to 50 MB per file. Client-side (in-browser) conversions: no file size limit — your device memory is the only constraint." },
-                    { q: "What is the difference between Browser and Server mode?", a: "Browser mode processes your files locally using Canvas, pdf-lib, and WASM libraries — 100% private with no upload. Server mode uses professional engines (LibreOffice, Camelot, OCR) for complex conversions. Toggle between them when available." },
-                    { q: "Which conversions run in my browser?", a: "Image↔Image, Image→PDF, TXT→any text/PDF, DOCX→TXT/HTML, XLSX→CSV/JSON/XML, HTML→PDF, and Markdown→HTML/PDF/TXT all run client-side by default." },
+                    { q: "How do I convert a file?", a: "Select your source format, pick a supported target format, drag & drop your files, then click Convert. Download starts locally right away." },
+                    { q: "Are my files uploaded anywhere?", a: "No. Every conversion runs 100% in your browser using WebAssembly and Web Workers. Your files never leave your device." },
+                    { q: "What are the file size and image dimension limits?", a: "Limits depend on the format (30–50 MB per file, plus 8192×8192 px / 32 MP for images) to keep your browser tab from running out of memory. Batch files process 2 at a time." },
+                    { q: "Why is HEIC output not listed?", a: "HEIC encoding is not reliably supported in browser-only mode. HEIC input is supported using the lazy-loaded heic-to (LGPL-3.0) decoder." },
+                    { q: "What happens with animated GIFs or scanned PDFs?", a: "Animated GIFs convert using the first frame with a clear notice. Scanned PDFs with no text layer show a clear message because OCR is not included in v1." },
                   ].map(({ q, a }, idx) => (
                     <div key={idx} className="p-4 rounded-xl border border-border/30 bg-secondary/10">
                       <h4 className="text-xs sm:text-sm font-bold text-foreground mb-1.5">{q}</h4>
@@ -106,7 +96,7 @@ export default function Navbar() {
               
               <button 
                 onClick={() => setHelpOpen(false)}
-                className="mt-6 w-full py-3 rounded-xl bg-foreground text-background text-sm font-bold hover:opacity-90 transition-all cursor-pointer"
+                className="glass-button glass-button-primary mt-6 w-full py-3 rounded-xl text-sm font-bold transition-all cursor-pointer"
               >
                 Close FAQ
               </button>

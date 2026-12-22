@@ -43,13 +43,13 @@ export default function NotFound() {
         <div className="flex flex-col sm:flex-row gap-3 w-full justify-center">
           <Link
             href="/"
-            className="flex items-center justify-center gap-1.5 px-6 py-3 rounded-2xl bg-foreground text-background font-bold text-xs hover:opacity-90 transition-all"
+            className="glass-button glass-button-primary flex items-center justify-center gap-1.5 px-6 py-3 rounded-2xl font-bold text-xs transition-all"
           >
             <ArrowLeft size={13} /> Back
           </Link>
           <Link
             href="/tools"
-            className="flex items-center justify-center gap-1.5 px-6 py-3 rounded-2xl bg-secondary/80 hover:bg-secondary border border-border/40 font-semibold text-xs text-foreground transition-all"
+            className="glass-button flex items-center justify-center gap-1.5 px-6 py-3 rounded-2xl font-semibold text-xs text-foreground transition-all"
           >
             <Compass size={13} /> Browse Tools
           </Link>

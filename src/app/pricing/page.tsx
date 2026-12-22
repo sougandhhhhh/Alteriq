@@ -80,9 +80,9 @@ export default function PricingPage() {
           <div className="inline-flex items-center gap-1.5 p-1.5 rounded-full bg-card border border-border/50 select-none shadow-sm">
             <button
               onClick={() => setBillingPeriod("monthly")}
-              className={`px-4 py-2 text-xs font-semibold rounded-full transition-all cursor-pointer ${
+              className={`glass-button px-4 py-2 text-xs font-semibold rounded-full transition-all cursor-pointer ${
                 billingPeriod === "monthly"
-                  ? "bg-foreground text-background"
+                  ? "glass-button-primary"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -90,9 +90,9 @@ export default function PricingPage() {
             </button>
             <button
               onClick={() => setBillingPeriod("annually")}
-              className={`flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full transition-all cursor-pointer ${
+              className={`glass-button flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full transition-all cursor-pointer ${
                 billingPeriod === "annually"
-                  ? "bg-foreground text-background"
+                  ? "glass-button-primary"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -144,10 +144,10 @@ export default function PricingPage() {
 
               {/* Action CTA */}
               <button
-                className={`w-full py-3.5 rounded-2xl text-xs font-bold transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer ${
+                className={`glass-button w-full py-3.5 rounded-2xl text-xs font-bold transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer ${
                   plan.featured
-                    ? "bg-primary text-primary-foreground shadow-lg shadow-foreground/10 hover:bg-[var(--primary-hover)]"
-                    : "bg-secondary text-foreground hover:bg-secondary/80 border border-border/40"
+                    ? "glass-button-primary"
+                    : "text-foreground"
                 }`}
               >
                 {plan.cta}

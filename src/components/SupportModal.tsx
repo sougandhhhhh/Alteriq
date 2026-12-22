@@ -149,7 +149,7 @@ export default function SupportModal() {
           type="button"
           onClick={close}
           aria-label="Close support dialog"
-          className="absolute top-3.5 right-3.5 p-1.5 rounded-full text-[#111111] dark:text-[#F4F1EA] hover:bg-[#111111]/10 dark:hover:bg-[#F4F1EA]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D] cursor-pointer transition-colors"
+          className="glass-button absolute top-3.5 right-3.5 p-1.5 rounded-full text-[#111111] dark:text-[#F4F1EA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D] cursor-pointer transition-colors"
         >
           <span aria-hidden="true" className="block text-lg leading-none">&times;</span>
         </button>
@@ -187,7 +187,7 @@ export default function SupportModal() {
               type="button"
               onClick={handleCopy}
               aria-label="Copy UPI ID"
-              className="inline-flex items-center gap-1 font-sans text-[11px] font-semibold text-[#B82A17] dark:text-[#FF5A3D] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D] cursor-pointer"
+              className="glass-button inline-flex items-center gap-1 rounded-md px-2 py-1 font-sans text-[11px] font-semibold text-[#B82A17] dark:text-[#FF5A3D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D] cursor-pointer"
             >
               {copied ? "Copied" : "Copy"}
             </button>
@@ -198,7 +198,7 @@ export default function SupportModal() {
             href={UPI_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 w-full rounded-[12px] border-2 border-[#111111] dark:border-[#F4F1EA] bg-white px-3 py-3 text-center transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D]"
+            className="glass-button mt-4 w-full rounded-[12px] px-3 py-3 text-center transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D]"
           >
             <span className="mb-2 block text-sm font-bold text-[#111111]">
               Pay by any UPI app

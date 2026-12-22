@@ -17,6 +17,11 @@ const nextConfig = {
         zlib: false,
         crypto: false,
       };
+      // Ensure Web Worker WASM assets resolve cleanly without bundling huge inline blobs
+      config.experiments = {
+        ...config.experiments,
+        asyncWebAssembly: true,
+      };
     }
     return config;
   },

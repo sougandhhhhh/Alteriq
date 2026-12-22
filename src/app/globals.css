@@ -164,6 +164,93 @@ body {
     border: 1px solid color-mix(in srgb, var(--border) 15%, transparent);
   }
 
+  .glass-button {
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 55%),
+      color-mix(in srgb, var(--card) 58%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+    border: 1px solid color-mix(in srgb, var(--border) 20%, transparent);
+    box-shadow:
+      0 8px 24px -12px color-mix(in srgb, var(--foreground) 42%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -1px 0 color-mix(in srgb, var(--foreground) 7%, transparent);
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .dark .glass-button {
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0) 55%),
+      color-mix(in srgb, var(--card) 54%, transparent);
+    border-color: color-mix(in srgb, var(--foreground) 20%, transparent);
+    box-shadow:
+      0 10px 28px -12px rgba(0, 0, 0, 0.75),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+  }
+
+  .glass-button:hover {
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.04) 55%),
+      color-mix(in srgb, var(--card) 76%, transparent);
+    border-color: color-mix(in srgb, var(--foreground) 30%, transparent);
+    box-shadow:
+      0 12px 30px -12px color-mix(in srgb, var(--foreground) 48%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  }
+
+  .dark .glass-button:hover {
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02) 55%),
+      color-mix(in srgb, var(--card) 72%, transparent);
+    border-color: color-mix(in srgb, var(--foreground) 32%, transparent);
+    box-shadow:
+      0 14px 32px -12px rgba(0, 0, 0, 0.85),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+
+  .glass-button:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--ring) 75%, transparent);
+    outline-offset: 2px;
+  }
+
+  .glass-button.glass-button-primary {
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 55%),
+      color-mix(in srgb, var(--primary) 84%, transparent);
+    border-color: color-mix(in srgb, var(--primary) 70%, #ffffff 16%);
+    color: var(--primary-foreground);
+    box-shadow:
+      0 10px 28px -10px color-mix(in srgb, var(--primary) 72%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  }
+
+  .glass-button.glass-button-primary:hover {
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.02) 55%),
+      color-mix(in srgb, var(--primary) 94%, transparent);
+    border-color: color-mix(in srgb, var(--primary) 88%, #ffffff 12%);
+    box-shadow:
+      0 14px 34px -10px color-mix(in srgb, var(--primary) 80%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+
+  .dark .glass-button.glass-button-primary {
+    border-color: color-mix(in srgb, var(--primary) 72%, #ffffff 10%);
+  }
+
+  .glass-button.no-glow,
+  .glass-button.no-glow:hover,
+  .dark .glass-button.no-glow,
+  .dark .glass-button.no-glow:hover {
+    box-shadow: none;
+  }
+
   .animated-dashed-border {
     background-image: repeating-linear-gradient(0deg, var(--border), var(--border) 8px, transparent 8px, transparent 16px, var(--border) 16px),
       repeating-linear-gradient(90deg, var(--border), var(--border) 8px, transparent 8px, transparent 16px, var(--border) 16px),
