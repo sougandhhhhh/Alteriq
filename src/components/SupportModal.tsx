@@ -180,8 +180,9 @@ export default function SupportModal() {
           </div>
 
           {/* UPI ID copy row */}
-          <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-[#111111]/25 dark:border-[#F4F1EA]/25 px-3 py-1.5 text-xs font-mono">
-            <span className="select-all">{UPI_ID}</span>
+          <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-[#111111]/25 dark:border-[#F4F1EA]/25 px-3 py-1.5 text-xs">
+            <span className="font-sans font-semibold text-[#4A4947] dark:text-[#BBB9B4]">UPI ID:</span>
+            <span className="font-mono select-all">{UPI_ID}</span>
             <button
               type="button"
               onClick={handleCopy}
