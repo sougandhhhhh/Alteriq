@@ -56,8 +56,7 @@ export default function Navbar() {
           
           {/* Logo */}
           <div className="flex items-center gap-8">
-            <Link href="/" className="flex items-center gap-2 text-xl font-extrabold tracking-tight select-none">
-              <img src="/logo.svg" alt="Converto" className="h-7 w-7" />
+            <Link href="/" className="flex items-center text-xl font-extrabold tracking-tight select-none">
               <span className="text-foreground">Conver<span className="gradient-brand-text">to</span></span>
             </Link>
           </div>

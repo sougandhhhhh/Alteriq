@@ -24,8 +24,7 @@ export default function Footer() {
         {/* Footer Top Links */}
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 pb-4 border-b border-border/20">
           <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
-            <Link href="/" className="flex items-center gap-2 text-base font-bold tracking-tight select-none mb-1">
-              <img src="/logo.svg" alt="Converto" className="h-5 w-5" />
+            <Link href="/" className="flex items-center text-base font-bold tracking-tight select-none mb-1">
               <span className="text-foreground">Conver<span className="gradient-brand-text">to</span></span>
             </Link>
             <p className="text-xs text-muted-foreground leading-snug max-w-[220px]">
