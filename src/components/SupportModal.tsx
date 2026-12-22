@@ -27,20 +27,11 @@ export function triggerSupportAfterDownload() {
 }
 
 const UpiLogos = () => (
-  <span className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5" aria-hidden="true">
-    <span className="text-[13px] font-bold leading-none tracking-tight whitespace-nowrap">
-      <span style={{ color: "#4285F4" }}>G</span>
-      <span style={{ color: "#5F6368" }}> Pay</span>
-    </span>
-    <span className="text-[13px] font-extrabold leading-none whitespace-nowrap" style={{ color: "#5F259F" }}>
-      PhonePe
-    </span>
-    <span className="text-[13px] font-extrabold italic leading-none whitespace-nowrap" style={{ color: "#002970" }}>
-      Pay<span style={{ color: "#00BAF2" }}>tm</span>
-    </span>
-    <span className="text-[13px] font-extrabold leading-none whitespace-nowrap" style={{ color: "#E8702A" }}>
-      BHIM
-    </span>
+  <span className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2" aria-label="Google Pay, PhonePe, Paytm, BHIM">
+    <img src="/logos/gpay.svg" alt="Google Pay" className="h-[18px] w-auto object-contain" />
+    <img src="/logos/phonepe.svg" alt="PhonePe" className="h-[20px] w-auto object-contain" />
+    <img src="/logos/paytm.svg" alt="Paytm" className="h-[15px] w-auto object-contain" />
+    <img src="/logos/bhim.svg" alt="BHIM" className="h-[17px] w-auto object-contain" />
   </span>
 );
 
