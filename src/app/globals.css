@@ -97,6 +97,15 @@
   --ring: #FF5A3D;
 }
 
+body {
+  background-color: #F4F1EA;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, #E6E2D9 39px, #E6E2D9 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, #E6E2D9 39px, #E6E2D9 40px);
+  background-size: 40px 40px, 40px 40px;
+  background-attachment: fixed;
+}
+
 .dark body {
   background-color: #111111;
   background-image:
