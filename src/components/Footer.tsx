@@ -22,13 +22,13 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         {/* Footer Top Links */}
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 pb-4 border-b border-border/20">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
           <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
             <Link href="/" className="flex items-center text-base font-bold tracking-tight select-none mb-1">
               <span className="text-foreground">Conver<span className="gradient-brand-text">to</span></span>
             </Link>
-            <p className="text-xs text-muted-foreground leading-snug max-w-[220px]">
-              Precision document conversion with zero quality loss.
+            <p className="text-xs text-muted-foreground leading-snug max-w-[260px]">
+              Your documents, converted. Quality unchanged.
             </p>
           </div>
 
@@ -75,11 +75,6 @@ export default function Footer() {
               </ul>
             </div>
           </div>
-        </div>
-
-        {/* Footer Bottom */}
-        <div className="flex items-center justify-center sm:justify-start pt-3 text-xs text-muted-foreground">
-          <span>&copy; {new Date().getFullYear()} CONVERTO. All rights reserved.</span>
         </div>
 
       </div>
