@@ -18,68 +18,69 @@ const GitHubIcon = ({ size = 16 }: { size?: number }) => (
 
 export default function Footer() {
   return (
-    <footer className="w-full border-t border-border/40 bg-background/50 backdrop-blur-sm mt-auto py-12 transition-all duration-300">
+    <footer className="w-full border-t border-border/40 bg-background/50 backdrop-blur-sm mt-auto py-5 transition-all duration-300">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         {/* Footer Top Links */}
-        <div className="flex flex-col sm:flex-row justify-between gap-8 pb-8 border-b border-border/20">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 pb-4 border-b border-border/20">
           <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
-            <Link href="/" className="flex items-center gap-2 text-lg font-bold tracking-tight select-none mb-3">
-              <img src="/logo.svg" alt="Converto" className="h-6 w-6" />
+            <Link href="/" className="flex items-center gap-2 text-base font-bold tracking-tight select-none mb-1">
+              <img src="/logo.svg" alt="Converto" className="h-5 w-5" />
               <span className="text-foreground">Conver<span className="gradient-brand-text">to</span></span>
             </Link>
-            <p className="text-xs text-muted-foreground leading-relaxed max-w-[180px]">
-              Precision document conversion with zero quality loss. Secure, instant, student-friendly.
+            <p className="text-xs text-muted-foreground leading-snug max-w-[220px]">
+              Precision document conversion with zero quality loss.
             </p>
           </div>
 
-          <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-foreground mb-4">Legal</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link href="/privacy" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Terms of Service
-                </Link>
-              </li>
-            </ul>
-          </div>
+          <div className="flex flex-wrap justify-center sm:justify-end gap-8">
+            <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
+              <h4 className="text-[11px] font-bold uppercase tracking-wider text-foreground mb-2">Legal</h4>
+              <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+                <li>
+                  <Link href="/privacy" className="text-muted-foreground hover:text-foreground transition-colors">
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/terms" className="text-muted-foreground hover:text-foreground transition-colors">
+                    Terms of Service
+                  </Link>
+                </li>
+              </ul>
+            </div>
 
-          <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-foreground mb-4">Developer</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <a href="https://linkedin.com/in/sougandhhhhh" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors">
-                  <LinkedInIcon size={14} /> LinkedIn
-                </a>
-              </li>
-              <li>
-                <a href="https://github.com/sougandhhhhh" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors">
-                  <GitHubIcon size={14} /> GitHub
-                </a>
-              </li>
-              <li>
-                <a href="https://mail.google.com/mail/u/0/?to=sougandh7ss@gmail.com&su=Hello+from+your+website&fs=1&tf=cm" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors">
-                  <Mail size={14} /> Email
-                </a>
-              </li>
-              <li>
-                <a href="https://sougandhkp.me" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors">
-                  <Globe size={14} /> Portfolio
-                </a>
-              </li>
-            </ul>
+            <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
+              <h4 className="text-[11px] font-bold uppercase tracking-wider text-foreground mb-2">Developer</h4>
+              <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+                <li>
+                  <a href="https://linkedin.com/in/sougandhhhhh" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors">
+                    <LinkedInIcon size={13} /> LinkedIn
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/sougandhhhhh" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors">
+                    <GitHubIcon size={13} /> GitHub
+                  </a>
+                </li>
+                <li>
+                  <a href="https://mail.google.com/mail/u/0/?to=sougandh7ss@gmail.com&su=Hello+from+your+website&fs=1&tf=cm" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors">
+                    <Mail size={13} /> Email
+                  </a>
+                </li>
+                <li>
+                  <a href="https://sougandhkp.me" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors">
+                    <Globe size={13} /> Portfolio
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
         {/* Footer Bottom */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 text-xs text-muted-foreground">
+        <div className="flex items-center justify-center sm:justify-start pt-3 text-xs text-muted-foreground">
           <span>&copy; {new Date().getFullYear()} CONVERTO. All rights reserved.</span>
-          
         </div>
 
       </div>
