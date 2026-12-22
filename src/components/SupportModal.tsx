@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { X, Copy, Check } from "lucide-react";
 
 export const SUPPORT_STORAGE_KEY = "converto_support_last_shown";
 export const SUPPORT_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
@@ -27,24 +26,22 @@ export function triggerSupportAfterDownload() {
   setTimeout(() => openSupportModal(), 600);
 }
 
-const CoffeeIcon = () => (
-  <svg
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
-    <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
-    <line x1="6" y1="2" x2="6" y2="4" />
-    <line x1="10" y1="2" x2="10" y2="4" />
-    <line x1="14" y1="2" x2="14" y2="4" />
-  </svg>
+const UpiLogos = () => (
+  <span className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5" aria-hidden="true">
+    <span className="text-[13px] font-bold leading-none tracking-tight whitespace-nowrap">
+      <span style={{ color: "#4285F4" }}>G</span>
+      <span style={{ color: "#5F6368" }}> Pay</span>
+    </span>
+    <span className="text-[13px] font-extrabold leading-none whitespace-nowrap" style={{ color: "#5F259F" }}>
+      PhonePe
+    </span>
+    <span className="text-[13px] font-extrabold italic leading-none whitespace-nowrap" style={{ color: "#002970" }}>
+      Pay<span style={{ color: "#00BAF2" }}>tm</span>
+    </span>
+    <span className="text-[13px] font-extrabold leading-none whitespace-nowrap" style={{ color: "#E8702A" }}>
+      BHIM
+    </span>
+  </span>
 );
 
 export default function SupportModal() {
@@ -163,24 +160,20 @@ export default function SupportModal() {
           aria-label="Close support dialog"
           className="absolute top-3.5 right-3.5 p-1.5 rounded-full text-[#111111] dark:text-[#F4F1EA] hover:bg-[#111111]/10 dark:hover:bg-[#F4F1EA]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D] cursor-pointer transition-colors"
         >
-          <X size={18} />
+          <span aria-hidden="true" className="block text-lg leading-none">&times;</span>
         </button>
 
-        {/* Icon + Title + Copy */}
+        {/* Title + Copy */}
         <div className="flex flex-col items-center text-center">
-          <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#111111] dark:border-[#F4F1EA] text-[#111111] dark:text-[#F4F1EA]">
-            <CoffeeIcon />
-          </div>
-
           <h2
             id="support-modal-title"
             className="text-lg font-extrabold tracking-tight leading-snug pr-4 pl-4"
           >
-            Buy our little converter a coffee ☕
+            Buy our little converter a coffee
           </h2>
 
           <p className="mt-2 text-xs leading-relaxed text-[#4A4947] dark:text-[#BBB9B4] max-w-[300px]">
-            If it saved your day (or your deadline), a small treat helps keep it running. Totally optional. 💌
+            If it saved your day (or your deadline), a small treat helps keep it running. Totally optional.
           </p>
 
           {/* Cropped 4K UPI QR */}
@@ -204,36 +197,22 @@ export default function SupportModal() {
               aria-label="Copy UPI ID"
               className="inline-flex items-center gap-1 font-sans text-[11px] font-semibold text-[#B82A17] dark:text-[#FF5A3D] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D] cursor-pointer"
             >
-              {copied ? (
-                <>
-                  <Check size={12} /> Copied
-                </>
-              ) : (
-                <>
-                  <Copy size={12} /> Copy
-                </>
-              )}
+              {copied ? "Copied" : "Copy"}
             </button>
           </div>
 
-          {/* Primary button */}
+          {/* UPI app payment button */}
           <a
             href={UPI_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 w-full rounded-[12px] bg-[#E5371F] dark:bg-[#FF5A3D] text-[#0A0A0A] dark:text-[#111111] hover:bg-[#C5311D] dark:hover:bg-[#FD7157] py-2.5 text-sm font-bold text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] dark:focus-visible:outline-[#F4F1EA]"
+            className="mt-4 w-full rounded-[12px] border-2 border-[#111111] dark:border-[#F4F1EA] bg-white px-3 py-3 text-center transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D]"
           >
-            Send some love 🍓
+            <span className="mb-2 block text-sm font-bold text-[#111111]">
+              Pay by any UPI app
+            </span>
+            <UpiLogos />
           </a>
-
-          {/* Secondary dismiss button */}
-          <button
-            type="button"
-            onClick={close}
-            className="mt-2.5 text-xs font-semibold text-[#4A4947] dark:text-[#BBB9B4] hover:text-[#111111] dark:hover:text-[#F4F1EA] py-1 px-2 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D] cursor-pointer transition-colors"
-          >
-            Maybe later
-          </button>
         </div>
       </div>
     </div>
