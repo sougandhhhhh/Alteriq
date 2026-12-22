@@ -7,27 +7,29 @@ export default function PrivacyPage() {
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === "dark";
 
-  const bg       = isDark ? "#000000" : "#f8fafc";
-  const textPrim = isDark ? "#f8fafc" : "#0f172a";
-  const textMid  = isDark ? "#cbd5e1" : "#334155";
-  const textMute = isDark ? "#64748b" : "#94a3b8";
-  const border   = isDark ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.08)";
-  const navBg    = isDark ? "rgba(0,0,0,0.9)" : "rgba(248,250,252,0.9)";
-  const callout  = isDark ? "rgba(99,102,241,0.06)" : "rgba(99,102,241,0.05)";
-  const calloutBorder = isDark ? "rgba(99,102,241,0.2)" : "rgba(99,102,241,0.15)";
-  const btnBg    = isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.07)";
-  const btnBorder = isDark ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.1)";
+  const bg       = isDark ? "#111111" : "#F4F1EA";
+  const textPrim = isDark ? "#F4F1EA" : "#111111";
+  const textMid  = isDark ? "color-mix(in srgb, #F4F1EA 75%, #111111)" : "color-mix(in srgb, #111111 75%, #F4F1EA)";
+  const textMute = isDark ? "color-mix(in srgb, #F4F1EA 75%, #111111)" : "color-mix(in srgb, #111111 75%, #F4F1EA)";
+  const border   = isDark ? "rgba(244,241,234,0.18)" : "rgba(17,17,17,0.18)";
+  const navBg    = isDark ? "rgba(17,17,17,0.92)" : "rgba(244,241,234,0.92)";
+  const callout  = isDark ? "rgba(255,90,61,0.10)" : "rgba(229,55,31,0.08)";
+  const calloutBorder = isDark ? "rgba(255,90,61,0.35)" : "rgba(229,55,31,0.30)";
+  const btnBg    = isDark ? "rgba(244,241,234,0.08)" : "rgba(17,17,17,0.06)";
+  const btnBorder = isDark ? "rgba(244,241,234,0.2)" : "rgba(17,17,17,0.18)";
+  const linkColor = isDark ? "#FF5A3D" : "#B82A17";
+  const primary   = isDark ? "#FF5A3D" : "#E5371F";
 
   return (
     <>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
         body { font-family: 'Inter', sans-serif !important; background: ${bg} !important; transition: background 0.3s ease; }
-        .gradient-text { background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-        ::-webkit-scrollbar { width: 6.5px; } ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #6366f1 0%, #a855f7 50%, #ec4899 100%); border-radius: 4px; }
+        .gradient-text { color: ${primary}; }
+        ::-webkit-scrollbar { width: 6.5px; } ::-webkit-scrollbar-thumb { background: ${primary}; border-radius: 4px; }
         .nav-btn { transition: all 0.2s ease !important; }
-        .nav-btn:hover { box-shadow: 0 4px 14px rgba(99,102,241,0.25) !important; transform: translateY(-1px) !important; }
-        .nav-btn:active { transform: scale(0.95) !important; box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important; }
+        .nav-btn:hover { box-shadow: 0 4px 14px rgba(17,17,17,0.18) !important; transform: translateY(-1px) !important; }
+        .nav-btn:active { transform: scale(0.95) !important; box-shadow: 0 1px 3px rgba(17,17,17,0.1) !important; }
       `}</style>
 
       <div style={{ background: bg, minHeight: "100vh", display: "flex", flexDirection: "column", color: textMid, transition: "background 0.3s ease" }}>
@@ -64,7 +66,7 @@ export default function PrivacyPage() {
 
           {/* Hero */}
           <div style={{ marginBottom: "52px" }}>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: "7px", padding: "5px 16px", borderRadius: "100px", background: "rgba(99,102,241,0.1)", border: "1px solid rgba(99,102,241,0.2)", color: "#a5b4fc", fontSize: "14px", fontWeight: 500, marginBottom: "24px" }}>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: "7px", padding: "5px 16px", borderRadius: "100px", background: callout, border: `1px solid ${calloutBorder}`, color: linkColor, fontSize: "14px", fontWeight: 500, marginBottom: "24px" }}>
               <ShieldCheck size={14} /> Privacy Policy
             </div>
             <h1 style={{ fontSize: "clamp(36px, 5vw, 56px)", fontWeight: 800, letterSpacing: "-0.04em", color: textPrim, lineHeight: 1.08, marginBottom: "20px" }}>
@@ -73,15 +75,15 @@ export default function PrivacyPage() {
             <p style={{ fontSize: "18px", color: textMute, lineHeight: 1.65, maxWidth: "580px", marginBottom: "16px" }}>
               Converto is built with privacy-first principles. We don't store your files, we don't track you, and we don't sell your data.
             </p>
-            <p style={{ fontSize: "13px", color: isDark ? "#334155" : "#94a3b8" }}>Last updated: June 2026</p>
+            <p style={{ fontSize: "13px", color: textMute }}>Last updated: June 2026</p>
           </div>
 
-          <div style={{ height: "1px", background: `linear-gradient(90deg, transparent, rgba(99,102,241,0.3), transparent)`, marginBottom: "52px" }} />
+          <div style={{ height: "1px", background: border, marginBottom: "52px" }} />
 
           {/* TL;DR */}
           <div style={{ padding: "28px 32px", borderRadius: "20px", background: callout, border: `1px solid ${calloutBorder}`, marginBottom: "48px" }}>
-            <p style={{ color: "#a5b4fc", fontSize: "16px", lineHeight: 1.7, margin: 0 }}>
-              <strong style={{ color: "#c7d2fe", fontWeight: 700 }}>TL;DR — </strong>
+            <p style={{ color: textPrim, fontSize: "16px", lineHeight: 1.7, margin: 0 }}>
+              <strong style={{ color: linkColor, fontWeight: 700 }}>TL;DR — </strong>
               Your files are never stored. Everything is processed in-memory and deleted immediately after conversion. We collect zero personal data.
             </p>
           </div>
@@ -147,7 +149,7 @@ export default function PrivacyPage() {
         <footer style={{ borderTop: `1px solid ${border}`, padding: "20px 32px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "12px" }}>
           <span style={{ fontSize: "14px", color: textMute, fontWeight: 600 }}>© 2026 CONVERTO.</span>
           <div style={{ display: "flex", gap: "24px" }}>
-            <Link href="/privacy" style={{ fontSize: "14px", color: "#6366f1", textDecoration: "none", fontWeight: 500 }}>Privacy Policy</Link>
+            <Link href="/privacy" style={{ fontSize: "14px", color: linkColor, textDecoration: "none", fontWeight: 500 }}>Privacy Policy</Link>
             <Link href="/terms" style={{ fontSize: "14px", color: textMute, textDecoration: "none" }}>Terms of Service</Link>
           </div>
         </footer>

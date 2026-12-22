@@ -39,7 +39,7 @@ export default function PricingPage() {
       ],
       cta: "Upgrade to Pro",
       featured: true,
-      glow: "border-indigo-500/50 bg-indigo-500/[0.02]"
+      glow: "border-primary bg-primary/[0.03]"
     },
     {
       name: "Campus Team",
@@ -96,7 +96,7 @@ export default function PricingPage() {
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              Annually <span className="px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-500 text-[9px] font-extrabold">Save 35%</span>
+              Annually <span className="px-1.5 py-0.5 rounded-full bg-green-800/15 dark:bg-green-400/20 text-green-800 dark:text-green-400 text-[9px] font-extrabold">Save 35%</span>
             </button>
           </div>
         </div>
@@ -108,11 +108,11 @@ export default function PricingPage() {
               key={plan.name}
               className={`relative flex flex-col justify-between p-8 rounded-3xl border backdrop-blur-sm transition-all duration-300 ${
                 plan.glow
-              } ${plan.featured ? "shadow-xl shadow-indigo-500/[0.02]" : "hover:border-foreground/10 hover:shadow-lg"}`}
+              } ${plan.featured ? "shadow-xl shadow-foreground/[0.05]" : "hover:border-foreground/10 hover:shadow-lg"}`}
             >
               {/* Highlight badge for Pro */}
               {plan.featured && (
-                <div className="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-indigo-500 border border-indigo-400 text-[10px] font-extrabold text-white select-none shadow-md">
+                <div className="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary border border-primary text-[10px] font-extrabold text-primary-foreground select-none shadow-md">
                   <Star size={10} className="fill-current" /> Recommended
                 </div>
               )}
@@ -135,7 +135,7 @@ export default function PricingPage() {
                 <ul className="space-y-4 mb-8">
                   {plan.features.map((feature, i) => (
                     <li key={i} className="flex items-start gap-2.5 text-xs text-foreground/95 leading-tight font-medium">
-                      <Check size={14} className="text-emerald-500 flex-shrink-0 mt-0.5" />
+                      <Check size={14} className="text-green-800 dark:text-green-400 flex-shrink-0 mt-0.5" />
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -146,7 +146,7 @@ export default function PricingPage() {
               <button
                 className={`w-full py-3.5 rounded-2xl text-xs font-bold transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer ${
                   plan.featured
-                    ? "bg-indigo-500 text-white shadow-lg shadow-indigo-500/20 hover:bg-indigo-600"
+                    ? "bg-primary text-primary-foreground shadow-lg shadow-foreground/10 hover:bg-[var(--primary-hover)]"
                     : "bg-secondary text-foreground hover:bg-secondary/80 border border-border/40"
                 }`}
               >
@@ -159,7 +159,7 @@ export default function PricingPage() {
         {/* Security / FAQ small section */}
         <div className="p-6 rounded-3xl border border-border/40 bg-card/40 backdrop-blur-sm max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
-            <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-500">
+            <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10 border border-primary/25 text-primary">
               <ShieldCheck size={18} />
             </div>
             <div>
@@ -170,7 +170,7 @@ export default function PricingPage() {
             </div>
           </div>
           <div className="text-xs text-muted-foreground font-semibold flex items-center gap-1 select-none">
-            <Sparkles size={13} className="text-indigo-400" /> Fully Encrypted Transit
+            <Sparkles size={13} className="text-primary" /> Fully Encrypted Transit
           </div>
         </div>
 

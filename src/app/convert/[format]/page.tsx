@@ -59,20 +59,14 @@ function getConfigForSlug(slug: string) {
 
   const parts = targetSlug.split("-to-");
   if (parts.length !== 2) {
-    return { title: "DOCX to PDF", from: ".docx", to: ".pdf", accent: "#8b5cf6", accept: { "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"] } };
+    return { title: "DOCX to PDF", from: ".docx", to: ".pdf", accent: "var(--primary)", accept: { "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"] } };
   }
 
   const [fromExt, toExt] = parts;
   const from = `.${fromExt}`;
   const to   = `.${toExt}`;
 
-  const accentMap: Record<string, string> = {
-    pdf: "#ef4444", docx: "#8b5cf6", doc: "#8b5cf6", pptx: "#ec4899",
-    xlsx: "#10b981", xls: "#10b981", csv: "#10b981", txt: "#3b82f6",
-    jpg: "#f59e0b", jpeg: "#f59e0b", png: "#6366f1", webp: "#f59e0b",
-    heic: "#64748b", html: "#06b6d4", gif: "#f59e0b",
-  };
-  const accent = accentMap[fromExt] ?? "#6366f1";
+  const accent = "var(--primary)";
 
   const acceptTypes = MIME_TYPES[from] || ["*/*"];
   const accept: Record<string, string[]> = {};
@@ -119,7 +113,7 @@ function FileRow({ item, config, onRemove, forceConvert, quality, mode, onStatus
     }
   }, [status, downloadUrl, downloadName, item.id, onStatusChange]);
 
-  const accent = config.accent ?? "#6366f1";
+  const accent = config.accent ?? "var(--primary)";
   const isProcessing = status === "uploading" || status === "converting";
   const isArchiveOutput = Boolean(downloadName && downloadName.toLowerCase().endsWith(".zip"));
   const isImageTargetFlow = [".jpg", ".jpeg", ".png", ".webp", ".heic"].includes(config.to);
@@ -154,9 +148,9 @@ function FileRow({ item, config, onRemove, forceConvert, quality, mode, onStatus
       exit={{ opacity: 0, y: -8 }}
       className={`relative flex flex-col p-5 rounded-2xl border transition-all duration-200 ${
         status === 'done' 
-          ? 'border-emerald-500/30 bg-emerald-500/[0.02]' 
+          ? 'border-green-800/30 dark:border-green-400/30 bg-green-800/[0.04] dark:bg-green-400/[0.05]' 
           : status === 'error' 
-            ? 'border-rose-500/30 bg-rose-500/[0.02]' 
+            ? 'border-primary/40 bg-primary/[0.04]' 
             : 'border-border/40 bg-card/60'
       }`}
     >
@@ -174,18 +168,20 @@ function FileRow({ item, config, onRemove, forceConvert, quality, mode, onStatus
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 w-full">
         <div className="flex items-center gap-4 w-full sm:w-auto min-w-0">
           <div 
-            className="flex items-center justify-center w-11 h-11 rounded-xl border flex-shrink-0 transition-colors"
-            style={{
-              borderColor: status === 'done' ? 'rgba(16,185,129,0.3)' : status === 'error' ? 'rgba(244,63,94,0.3)' : `${accent}30`,
-              backgroundColor: status === 'done' ? 'rgba(16,185,129,0.1)' : status === 'error' ? 'rgba(244,63,94,0.1)' : `${accent}10`,
-            }}
+            className={`flex items-center justify-center w-11 h-11 rounded-xl border flex-shrink-0 transition-colors ${
+              status === 'done'
+                ? 'border-green-800/30 dark:border-green-400/30 bg-green-800/10 dark:bg-green-400/15'
+                : status === 'error'
+                  ? 'border-primary/35 bg-primary/10'
+                  : 'border-primary/30 bg-primary/10'
+            }`}
           >
             {isProcessing ? (
               <RefreshCw size={18} style={{ color: accent }} className="animate-spin" />
             ) : status === 'done' ? (
-              <CheckCircle2 size={18} className="text-emerald-500" />
+              <CheckCircle2 size={18} className="text-green-800 dark:text-green-400" />
             ) : status === 'error' ? (
-              <AlertCircle size={18} className="text-rose-500" />
+              <AlertCircle size={18} className="text-[var(--link)]" />
             ) : (
               <FileText size={18} style={{ color: accent }} />
             )}
@@ -205,7 +201,7 @@ function FileRow({ item, config, onRemove, forceConvert, quality, mode, onStatus
                       : `Converting to ${config.to.toUpperCase().replace('.','')}... ${Math.min(progress, 100)}%`}
                 </span>
               ) : status === 'error' ? (
-                <span className="text-rose-500 font-semibold">{error || "Conversion failed"}</span>
+                <span className="text-[var(--link)] font-semibold">{error || "Conversion failed"}</span>
               ) : (
                 `${(item.file.size / (1024 * 1024)).toFixed(2)} MB`
               )}
@@ -218,18 +214,14 @@ function FileRow({ item, config, onRemove, forceConvert, quality, mode, onStatus
             <>
               <button
                 onClick={() => onRemove(item.id)}
-                className="touch-target p-2 rounded-xl text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 transition-all cursor-pointer"
+                className="touch-target p-2 rounded-xl text-muted-foreground hover:text-[var(--link)] hover:bg-primary/10 transition-all cursor-pointer"
                 aria-label="Remove file"
               >
                 <X size={15} />
               </button>
               <button
                 onClick={doConvert}
-                className="px-5 py-2.5 rounded-xl text-xs font-bold text-white shadow-md cursor-pointer transition-all hover:opacity-90 hover:scale-[1.02] active:scale-[0.98]"
-                style={{
-                  background: `linear-gradient(135deg, ${accent}, ${accent}cc)`,
-                  boxShadow: `0 4px 12px ${accent}25`
-                }}
+                className="px-5 py-2.5 rounded-xl text-xs font-bold bg-primary text-primary-foreground hover:bg-[var(--primary-hover)] shadow-md cursor-pointer transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
                 Convert
               </button>
@@ -238,12 +230,7 @@ function FileRow({ item, config, onRemove, forceConvert, quality, mode, onStatus
 
           {isProcessing && (
             <span 
-              className="px-3 py-1 rounded-full text-[10px] font-bold border select-none"
-              style={{
-                borderColor: `${accent}30`,
-                backgroundColor: `${accent}10`,
-                color: accent
-              }}
+              className="px-3 py-1 rounded-full text-[10px] font-bold border border-primary/30 bg-primary/10 text-[var(--link)] select-none"
             >
               {Math.min(progress, 100)}%
             </span>
@@ -255,14 +242,14 @@ function FileRow({ item, config, onRemove, forceConvert, quality, mode, onStatus
                 <>
                   <button
                     onClick={() => downloadAsFile(downloadUrl, downloadName || (item.file.name.replace(/\.[^/.]+$/, "") + config.to))}
-                    className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-600 dark:text-emerald-400 text-xs font-bold hover:bg-emerald-500/25 transition-all cursor-pointer"
+                    className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-green-800/10 dark:bg-green-400/15 border border-green-800/30 dark:border-green-400/30 text-green-800 dark:text-green-400 text-xs font-bold hover:bg-green-800/20 dark:hover:bg-green-400/25 transition-all cursor-pointer"
                   >
                     <Download size={13} /> {isArchiveOutput ? "Download ZIP" : "Download"}
                   </button>
                   {isImageTargetFlow && isArchiveOutput && (
                     <button
                       onClick={downloadAllImagesFromZip}
-                      className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-xs font-bold hover:bg-emerald-500/20 transition-all cursor-pointer"
+                      className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-green-800/10 dark:bg-green-400/15 border border-green-800/25 dark:border-green-400/25 text-green-800 dark:text-green-400 text-xs font-bold hover:bg-green-800/20 dark:hover:bg-green-400/20 transition-all cursor-pointer"
                     >
                       <Download size={13} /> Download All Images
                     </button>
@@ -282,7 +269,7 @@ function FileRow({ item, config, onRemove, forceConvert, quality, mode, onStatus
               </button>
               <button
                 onClick={doConvert}
-                className="px-4 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-500 text-xs font-bold hover:bg-rose-500/25 transition-all cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-primary/15 border border-primary/35 text-[var(--link)] text-xs font-bold hover:bg-primary/25 transition-all cursor-pointer"
               >
                 Retry
               </button>
@@ -298,7 +285,7 @@ export default function ConvertPage() {
   const params = useParams();
   const formatSlug = (params.format as string) || "docx-to-pdf";
   const config = getConfigForSlug(formatSlug);
-  const accent = config.accent ?? "#6366f1";
+  const accent = config.accent ?? "var(--primary)";
 
   const defaultMode: ConversionMode = getConversionMode(config.from, config.to);
   const tierInfo = getTierInfo(config.from, config.to);
@@ -396,11 +383,7 @@ export default function ConvertPage() {
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-8">
           <div className="flex items-center gap-3">
             <div 
-              className="flex items-center justify-center w-11 h-11 rounded-xl border flex-shrink-0"
-              style={{
-                borderColor: `${accent}30`,
-                backgroundColor: `${accent}10`,
-              }}
+              className="flex items-center justify-center w-11 h-11 rounded-xl border border-primary/30 bg-primary/10 flex-shrink-0"
             >
               <FileText size={20} style={{ color: accent }} />
             </div>
@@ -420,8 +403,8 @@ export default function ConvertPage() {
             <div
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-bold border ${
                 mode === "client"
-                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                  : "border-blue-500/30 bg-blue-500/10 text-blue-600 dark:text-blue-400"
+                  ? "border-green-800/30 dark:border-green-400/30 bg-green-800/10 dark:bg-green-400/15 text-green-800 dark:text-green-400"
+                  : "border-foreground/30 bg-foreground/10 text-foreground"
               }`}
             >
               {mode === "client" ? <Monitor size={12} /> : <Server size={12} />}
@@ -445,13 +428,13 @@ export default function ConvertPage() {
                     </h4>
                     <p className="text-xs text-muted-foreground mb-3">{tierInfo.description}</p>
                     <div className="space-y-1.5 mb-3">
-                      <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Pros:</p>
+                      <p className="text-xs font-semibold text-green-800 dark:text-green-400">Pros:</p>
                       {tierInfo.pros.map((pro, i) => (
                         <p key={i} className="text-xs text-muted-foreground pl-3">✓ {pro}</p>
                       ))}
                     </div>
                     <div className="space-y-1.5">
-                      <p className="text-xs font-semibold text-amber-600 dark:text-amber-400">Cons:</p>
+                      <p className="text-xs font-semibold text-amber-800 dark:text-amber-400">Cons:</p>
                       {tierInfo.cons.map((con, i) => (
                         <p key={i} className="text-xs text-muted-foreground pl-3">△ {con}</p>
                       ))}
@@ -474,10 +457,9 @@ export default function ConvertPage() {
                   onClick={() => setMode("client")}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     mode === "client"
-                      ? "text-white shadow-sm"
+                      ? "bg-primary text-primary-foreground shadow-sm"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
-                  style={mode === "client" ? { background: `linear-gradient(135deg, ${accent}, ${accent}cc)` } : undefined}
                 >
                   In Browser
                 </button>
@@ -486,10 +468,9 @@ export default function ConvertPage() {
                   onClick={() => setMode("server")}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     mode === "server"
-                      ? "text-white shadow-sm"
+                      ? "bg-primary text-primary-foreground shadow-sm"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
-                  style={mode === "server" ? { background: `linear-gradient(135deg, ${accent}, ${accent}cc)` } : undefined}
                 >
                   On Server
                 </button>
@@ -504,9 +485,8 @@ export default function ConvertPage() {
                   type="button"
                   onClick={() => setQuality("fast")}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                    quality === "fast" ? "text-white" : "text-muted-foreground hover:text-foreground"
+                    quality === "fast" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
                   }`}
-                  style={quality === "fast" ? { background: `linear-gradient(135deg, ${accent}, ${accent}cc)` } : undefined}
                 >
                   Fast
                 </button>
@@ -514,9 +494,8 @@ export default function ConvertPage() {
                   type="button"
                   onClick={() => setQuality("high")}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                    quality === "high" ? "text-white" : "text-muted-foreground hover:text-foreground"
+                    quality === "high" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
                   }`}
-                  style={quality === "high" ? { background: "linear-gradient(135deg, #14b8a6, #0d9488)" } : undefined}
                 >
                   High Quality
                 </button>
@@ -528,15 +507,15 @@ export default function ConvertPage() {
         <div {...getRootProps()} className="outline-none">
           <input {...getInputProps()} />
           {dropError && (
-            <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/[0.07] px-4 py-3">
-              <p className="text-xs sm:text-sm font-semibold text-rose-500">{dropError}</p>
+            <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-primary/35 bg-primary/[0.08] px-4 py-3">
+              <p className="text-xs sm:text-sm font-semibold text-[var(--link)]">{dropError}</p>
               <button
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   setDropError(null);
                 }}
-                className="touch-target p-1.5 rounded-lg text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 transition-all cursor-pointer"
+                className="touch-target p-1.5 rounded-lg text-[var(--link)] hover:bg-primary/10 transition-all cursor-pointer"
                 aria-label="Dismiss upload error"
               >
                 <X size={14} />
@@ -547,15 +526,13 @@ export default function ConvertPage() {
           {files.length === 0 ? (
             <div 
               className={`animated-dashed-border flex flex-col items-center justify-center text-center p-12 sm:p-20 rounded-3xl cursor-pointer transition-all duration-300 select-none ${
-                isDragActive ? 'bg-indigo-500/[0.03]' : 'bg-card/50'
+                isDragActive ? 'bg-primary/[0.06]' : 'bg-card/50'
               }`}
             >
               <div 
-                className="flex items-center justify-center w-16 h-16 rounded-2xl border mb-6 transition-all duration-300"
-                style={{
-                  borderColor: isDragActive ? accent : 'var(--border)',
-                  backgroundColor: `${accent}10`,
-                }}
+                className={`flex items-center justify-center w-16 h-16 rounded-2xl border mb-6 transition-all duration-300 bg-primary/10 ${
+                  isDragActive ? 'border-primary' : 'border-border'
+                }`}
               >
                 <UploadCloud size={28} style={{ color: accent }} className={isDragActive ? "animate-bounce" : ""} />
               </div>
@@ -570,12 +547,7 @@ export default function ConvertPage() {
               <div className="flex flex-wrap gap-2 justify-center">
                 {mode === "client" ? (
                   <span 
-                    className="px-3 py-1 rounded-full border text-[10px] font-bold"
-                    style={{
-                      borderColor: `${accent}30`,
-                      backgroundColor: `${accent}12`,
-                      color: accent
-                    }}
+                    className="px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-[var(--link)] text-[10px] font-bold"
                   >
                     No file limit
                   </span>
@@ -585,12 +557,7 @@ export default function ConvertPage() {
                   </span>
                 )}
                 <span 
-                  className="px-3 py-1 rounded-full border text-[10px] font-bold"
-                  style={{
-                    borderColor: `${accent}30`,
-                    backgroundColor: `${accent}12`,
-                    color: accent
-                  }}
+                  className="px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-[var(--link)] text-[10px] font-bold"
                 >
                   {config.from.toUpperCase().replace('.','')} Source
                 </span>
@@ -602,9 +569,9 @@ export default function ConvertPage() {
           ) : (
             <div className="space-y-4">
               {isDragActive && (
-                <div className="animated-dashed-border p-8 rounded-2xl text-center bg-indigo-500/[0.02]">
+                <div className="animated-dashed-border p-8 rounded-2xl text-center bg-primary/[0.04]">
                   <UploadCloud size={20} style={{ color: accent }} className="mx-auto mb-2 animate-bounce" />
-                  <p className="text-xs font-bold text-indigo-500">Drop your additional files here...</p>
+                  <p className="text-xs font-bold text-[var(--link)]">Drop your additional files here...</p>
                 </div>
               )}
 
@@ -645,15 +612,11 @@ export default function ConvertPage() {
                         setForceConvertAll(true);
                       }
                     }}
-                    className="flex items-center justify-center gap-1.5 w-full sm:w-1/2 py-3 px-5 rounded-2xl text-sm font-bold text-white shadow-lg cursor-pointer transition-all duration-150 hover:opacity-95 hover:scale-[1.01] active:scale-[0.99]"
-                    style={{
-                      background: allConverted
-                        ? "linear-gradient(135deg, #10b981, #059669)"
-                        : `linear-gradient(135deg, ${accent}, ${accent}dd)`,
-                      boxShadow: allConverted
-                        ? "0 8px 24px rgba(16,185,129,0.25)"
-                        : `0 8px 24px ${accent}25`
-                    }}
+                    className={`flex items-center justify-center gap-1.5 w-full sm:w-1/2 py-3 px-5 rounded-2xl text-sm font-bold shadow-lg shadow-foreground/10 cursor-pointer transition-all duration-150 hover:scale-[1.01] active:scale-[0.99] ${
+                      allConverted
+                        ? "bg-green-800 dark:bg-green-400 text-[#F4F1EA] dark:text-[#111111] hover:opacity-90"
+                        : "bg-primary text-primary-foreground hover:bg-[var(--primary-hover)]"
+                    }`}
                   >
                     {allConverted ? (
                       <>

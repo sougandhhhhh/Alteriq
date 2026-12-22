@@ -11,8 +11,8 @@ export default function NotFound() {
   return (
     <div className="flex flex-col min-h-screen relative overflow-hidden bg-background text-foreground transition-colors duration-300">
       
-      {/* Background Decorative glow panels */}
-      <div className="absolute top-[10%] left-[-10%] w-[50vw] h-[50vw] bg-rose-500/5 dark:bg-rose-500/10 rounded-full blur-[130px] pointer-events-none -z-10" />
+      {/* Background Decorative panel */}
+      <div className="absolute top-[10%] left-[-10%] w-[50vw] h-[50vw] bg-foreground/5 rounded-full blur-[130px] pointer-events-none -z-10" />
 
       {/* Global Navbar */}
       <Navbar />
@@ -25,7 +25,7 @@ export default function NotFound() {
           transition={{ duration: 0.5 }}
           className="relative inline-block mb-6 select-none"
         >
-          <span className="text-[120px] font-black tracking-tighter leading-none opacity-10 bg-gradient-to-b from-foreground to-transparent bg-clip-text text-transparent">
+          <span className="text-[120px] font-black tracking-tighter leading-none opacity-10 text-foreground">
             404
           </span>
           <div className="absolute inset-0 flex items-center justify-center">

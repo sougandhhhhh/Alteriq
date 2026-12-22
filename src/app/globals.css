@@ -34,7 +34,9 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
   --color-primary: var(--primary);
+  --color-link: var(--link);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -49,55 +51,58 @@
 }
 
 :root {
-  --background: oklch(0.99 0.005 240);
-  --foreground: oklch(0.12 0.015 240);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.12 0.015 240);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.12 0.015 240);
-  --primary: oklch(0.25 0.03 240);
-  --primary-foreground: oklch(0.99 0.005 240);
-  --secondary: oklch(0.96 0.01 240);
-  --secondary-foreground: oklch(0.25 0.03 240);
-  --muted: oklch(0.96 0.01 240);
-  --muted-foreground: oklch(0.45 0.02 240);
-  --accent: oklch(0.96 0.01 240);
-  --accent-foreground: oklch(0.25 0.03 240);
-  --destructive: oklch(0.55 0.22 25);
-  --border: oklch(0.9 0.01 240);
-  --input: oklch(0.9 0.01 240);
-  --ring: oklch(0.65 0.15 250);
+  --background: #F4F1EA;
+  --foreground: #111111;
+  --card: #F4F1EA;
+  --card-foreground: #111111;
+  --popover: #F4F1EA;
+  --popover-foreground: #111111;
+  --primary: #E5371F;
+  --primary-foreground: #0A0A0A;
+  --primary-hover: color-mix(in srgb, #E5371F 85%, #111111);
+  --link: #B82A17;
+  --secondary: #EAE6DD;
+  --secondary-foreground: #111111;
+  --muted: #EAE6DD;
+  --muted-foreground: color-mix(in srgb, #111111 75%, #F4F1EA);
+  --accent: #EAE6DD;
+  --accent-foreground: #111111;
+  --destructive: #B82A17;
+  --border: #111111;
+  --input: #111111;
+  --ring: #E5371F;
   --radius: 0.75rem;
 }
 
 .dark {
-  --background: #000000;
-  --foreground: oklch(0.98 0.005 240);
-  --card: oklch(0.11 0.01 240);
-  --card-foreground: oklch(0.98 0.005 240);
-  --popover: oklch(0.11 0.01 240);
-  --popover-foreground: oklch(0.98 0.005 240);
-  --primary: oklch(0.92 0.005 240);
-  --primary-foreground: oklch(0.11 0.01 240);
-  --secondary: oklch(0.16 0.012 240);
-  --secondary-foreground: oklch(0.98 0.005 240);
-  --muted: oklch(0.16 0.012 240);
-  --muted-foreground: oklch(0.65 0.015 240);
-  --accent: oklch(0.16 0.012 240);
-  --accent-foreground: oklch(0.98 0.005 240);
-  --destructive: oklch(0.45 0.19 25);
-  --border: oklch(0.2 0.015 240);
-  --input: oklch(0.2 0.015 240 / 80%);
-  --ring: oklch(0.65 0.15 250);
+  --background: #111111;
+  --foreground: #F4F1EA;
+  --card: #111111;
+  --card-foreground: #F4F1EA;
+  --popover: #111111;
+  --popover-foreground: #F4F1EA;
+  --primary: #FF5A3D;
+  --primary-foreground: #111111;
+  --primary-hover: color-mix(in srgb, #FF5A3D 85%, #F4F1EA);
+  --link: #FF5A3D;
+  --secondary: #1C1C1C;
+  --secondary-foreground: #F4F1EA;
+  --muted: #1C1C1C;
+  --muted-foreground: color-mix(in srgb, #F4F1EA 75%, #111111);
+  --accent: #1C1C1C;
+  --accent-foreground: #F4F1EA;
+  --destructive: #FF5A3D;
+  --border: #F4F1EA;
+  --input: color-mix(in srgb, #F4F1EA 80%, transparent);
+  --ring: #FF5A3D;
 }
 
 .dark body {
-  background-color: #000000;
+  background-color: #111111;
   background-image:
-    repeating-linear-gradient(0deg, transparent, transparent 39px, #131313 39px, #131313 40px),
-    repeating-linear-gradient(90deg, transparent, transparent 39px, #131313 39px, #131313 40px),
-    radial-gradient(ellipse 80% 60% at 100% 100%, rgba(0, 200, 255, 0.06) 0%, transparent 60%);
-  background-size: 40px 40px, 40px 40px, 100% 100%;
+    repeating-linear-gradient(0deg, transparent, transparent 39px, #1D1D1D 39px, #1D1D1D 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, #1D1D1D 39px, #1D1D1D 40px);
+  background-size: 40px 40px, 40px 40px;
   background-attachment: fixed;
 }
 
@@ -105,10 +110,12 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground transition-colors duration-300;
     font-family: var(--font-sans);
   }
+
   html {
     @apply font-sans scroll-smooth;
     font-family: var(--font-sans);
@@ -119,11 +126,13 @@
     width: 6.5px;
     height: 6.5px;
   }
+
   ::-webkit-scrollbar-track {
     background: transparent;
   }
+
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+    background: var(--primary);
     border-radius: 4px;
   }
 }
@@ -134,23 +143,23 @@
     background-color: color-mix(in srgb, var(--card) 70%, transparent);
     border-color: var(--border);
   }
-  
+
   .glass-card {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+    background: color-mix(in srgb, var(--card) 92%, transparent);
     backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    border: 1px solid color-mix(in srgb, var(--border) 15%, transparent);
   }
 
   .light .glass-card {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.4) 100%);
-    border: 1px solid rgba(0, 0, 0, 0.06);
+    background: color-mix(in srgb, var(--card) 92%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border) 15%, transparent);
   }
 
   .animated-dashed-border {
-    background-image: repeating-linear-gradient(0deg, var(--border), var(--border) 8px, transparent 8px, transparent 16px, var(--border) 16px), 
-                      repeating-linear-gradient(90deg, var(--border), var(--border) 8px, transparent 8px, transparent 16px, var(--border) 16px), 
-                      repeating-linear-gradient(180deg, var(--border), var(--border) 8px, transparent 8px, transparent 16px, var(--border) 16px), 
-                      repeating-linear-gradient(270deg, var(--border), var(--border) 8px, transparent 8px, transparent 16px, var(--border) 16px);
+    background-image: repeating-linear-gradient(0deg, var(--border), var(--border) 8px, transparent 8px, transparent 16px, var(--border) 16px),
+      repeating-linear-gradient(90deg, var(--border), var(--border) 8px, transparent 8px, transparent 16px, var(--border) 16px),
+      repeating-linear-gradient(180deg, var(--border), var(--border) 8px, transparent 8px, transparent 16px, var(--border) 16px),
+      repeating-linear-gradient(270deg, var(--border), var(--border) 8px, transparent 8px, transparent 16px, var(--border) 16px);
     background-size: 2px 100%, 100% 2px, 2px 100%, 100% 2px;
     background-position: 0 0, 0 0, 100% 0, 0 100%;
     background-repeat: no-repeat;
@@ -158,10 +167,10 @@
   }
 
   .animated-dashed-border:hover {
-    background-image: repeating-linear-gradient(0deg, #6366f1, #6366f1 8px, transparent 8px, transparent 16px, #6366f1 16px), 
-                      repeating-linear-gradient(90deg, #6366f1, #6366f1 8px, transparent 8px, transparent 16px, #6366f1 16px), 
-                      repeating-linear-gradient(180deg, #6366f1, #6366f1 8px, transparent 8px, transparent 16px, #6366f1 16px), 
-                      repeating-linear-gradient(270deg, #6366f1, #6366f1 8px, transparent 8px, transparent 16px, #6366f1 16px);
+    background-image: repeating-linear-gradient(0deg, var(--primary), var(--primary) 8px, transparent 8px, transparent 16px, var(--primary) 16px),
+      repeating-linear-gradient(90deg, var(--primary), var(--primary) 8px, transparent 8px, transparent 16px, var(--primary) 16px),
+      repeating-linear-gradient(180deg, var(--primary), var(--primary) 8px, transparent 8px, transparent 16px, var(--primary) 16px),
+      repeating-linear-gradient(270deg, var(--primary), var(--primary) 8px, transparent 8px, transparent 16px, var(--primary) 16px);
   }
 
   @keyframes borderDash {
@@ -171,14 +180,11 @@
   }
 
   .gradient-brand {
-    background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+    background: var(--primary);
   }
 
   .gradient-brand-text {
-    background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--primary);
   }
 
   .shimmer-bg {
@@ -188,15 +194,20 @@
   }
 
   @keyframes shimmer-anim {
-    0% { background-position: -200% 0; }
-    100% { background-position: 200% 0; }
+    0% {
+      background-position: -200% 0;
+    }
+
+    100% {
+      background-position: 200% 0;
+    }
   }
 
   .glow-box {
-    box-shadow: 0 0 40px rgba(99, 102, 241, 0.15);
+    box-shadow: 0 0 24px rgba(17, 17, 17, 0.14);
   }
 
   .touch-target {
     @apply min-h-[48px] min-w-[48px] flex items-center justify-center;
   }
-}
+}

@@ -150,7 +150,7 @@ export default function Navbar() {
                 </button>
 
                 <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground mb-6 flex items-center gap-2">
-                  <HelpCircle size={18} className="text-indigo-500" /> Frequently Asked Questions
+                  <HelpCircle size={18} className="text-primary" /> Frequently Asked Questions
                 </h3>
 
                 <div className="space-y-4 overflow-y-auto max-h-[50vh] pr-2">

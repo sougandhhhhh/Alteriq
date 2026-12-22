@@ -24,10 +24,10 @@ export default function DashboardPage() {
   const [searchQuery, setSearchQuery] = useState("");
 
   const stats = [
-    { label: "Total Conversions", value: "34 files", icon: BarChart3, color: "text-indigo-500", bg: "bg-indigo-500/10" },
-    { label: "Data Saved", value: "185.4 MB", icon: Database, color: "text-emerald-500", bg: "bg-emerald-500/10" },
-    { label: "Avg. Conversion Speed", value: "1.8s", icon: Clock, color: "text-amber-500", bg: "bg-amber-500/10" },
-    { label: "Carbon Savings", value: "120 sheets", icon: Leaf, color: "text-teal-500", bg: "bg-teal-500/10" }
+    { label: "Total Conversions", value: "34 files", icon: BarChart3, color: "text-primary", bg: "bg-primary/10" },
+    { label: "Data Saved", value: "185.4 MB", icon: Database, color: "text-green-800 dark:text-green-400", bg: "bg-green-800/10 dark:bg-green-400/15" },
+    { label: "Avg. Conversion Speed", value: "1.8s", icon: Clock, color: "text-amber-800 dark:text-amber-400", bg: "bg-amber-700/10 dark:bg-amber-400/15" },
+    { label: "Carbon Savings", value: "120 sheets", icon: Leaf, color: "text-green-800 dark:text-green-400", bg: "bg-green-800/10 dark:bg-green-400/15" }
   ];
 
   const filteredHistory = history.filter(item => 
@@ -55,7 +55,7 @@ export default function DashboardPage() {
               Manage your conversions, view performance stats, and download converted formats.
             </p>
           </div>
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 font-semibold text-xs select-none">
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-green-800/10 dark:bg-green-400/15 border border-green-800/25 dark:border-green-400/30 text-green-800 dark:text-green-400 font-semibold text-xs select-none">
             <ShieldCheck size={14} /> Local cache secure
           </div>
         </div>
@@ -94,7 +94,7 @@ export default function DashboardPage() {
                 placeholder="Search history name..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 rounded-xl bg-background border border-border/50 text-foreground placeholder-muted-foreground focus:outline-none focus:border-indigo-500/50 shadow-inner text-xs"
+                className="w-full pl-9 pr-4 py-2 rounded-xl bg-background border border-border/50 text-foreground placeholder-muted-foreground focus:outline-none focus:border-primary shadow-inner text-xs"
               />
             </div>
           </div>
@@ -123,7 +123,7 @@ export default function DashboardPage() {
                   >
                     {/* Name */}
                     <div className="col-span-5 flex items-center gap-3 min-w-0">
-                      <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-500 flex-shrink-0">
+                      <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary/10 border border-primary/25 text-primary flex-shrink-0">
                         <FileText size={15} />
                       </div>
                       <div className="min-w-0">
@@ -149,12 +149,12 @@ export default function DashboardPage() {
                     {/* Status */}
                     <div className="col-span-2">
                       {item.status === "completed" ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[10px] font-bold text-emerald-500">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-green-800/10 dark:bg-green-400/15 border border-green-800/25 dark:border-green-400/30 text-[10px] font-bold text-green-800 dark:text-green-400">
                           <CheckCircle2 size={10} /> Completed
                         </span>
                       ) : (
                         <span 
-                          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-500/10 border border-rose-500/25 text-[10px] font-bold text-rose-500 cursor-help"
+                          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/30 text-[10px] font-bold text-[var(--link)] cursor-help"
                           title={item.error}
                         >
                           <Clock size={10} /> Failed
@@ -183,7 +183,7 @@ export default function DashboardPage() {
                       )}
                       <button
                         onClick={() => handleDelete(item.id)}
-                        className="touch-target p-1.5 rounded-lg text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 cursor-pointer"
+                        className="touch-target p-1.5 rounded-lg text-muted-foreground hover:text-[var(--link)] hover:bg-primary/10 cursor-pointer"
                         aria-label="Delete record"
                       >
                         <Trash2 size={14} />

@@ -88,10 +88,10 @@ export default function LoginPage() {
                         placeholder="John Doe"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="w-full pl-10 pr-4 py-3 rounded-xl bg-background border border-border/50 text-xs text-foreground placeholder-muted-foreground focus:outline-none focus:border-indigo-500/50 transition-colors"
+                        className="w-full pl-10 pr-4 py-3 rounded-xl bg-background border border-border/50 text-xs text-foreground placeholder-muted-foreground focus:outline-none focus:border-primary transition-colors"
                       />
                     </div>
-                    {errors.name && <p className="text-[10px] text-rose-500 font-semibold">{errors.name}</p>}
+                    {errors.name && <p className="text-[10px] text-[var(--link)] font-semibold">{errors.name}</p>}
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -106,10 +106,10 @@ export default function LoginPage() {
                     placeholder="student@university.edu"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 rounded-xl bg-background border border-border/50 text-xs text-foreground placeholder-muted-foreground focus:outline-none focus:border-indigo-500/50 transition-colors"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl bg-background border border-border/50 text-xs text-foreground placeholder-muted-foreground focus:outline-none focus:border-primary transition-colors"
                   />
                 </div>
-                {errors.email && <p className="text-[10px] text-rose-500 font-semibold">{errors.email}</p>}
+                {errors.email && <p className="text-[10px] text-[var(--link)] font-semibold">{errors.email}</p>}
               </div>
 
               {/* Password */}
@@ -120,7 +120,7 @@ export default function LoginPage() {
                     <button 
                       type="button"
                       onClick={() => alert("Password reset link sent to mock email address.")}
-                      className="text-[10px] font-semibold text-indigo-500 hover:underline"
+                      className="text-[10px] font-semibold text-[var(--link)] hover:underline"
                     >
                       Forgot password?
                     </button>
@@ -133,7 +133,7 @@ export default function LoginPage() {
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-10 pr-10 py-3 rounded-xl bg-background border border-border/50 text-xs text-foreground placeholder-muted-foreground focus:outline-none focus:border-indigo-500/50 transition-colors"
+                    className="w-full pl-10 pr-10 py-3 rounded-xl bg-background border border-border/50 text-xs text-foreground placeholder-muted-foreground focus:outline-none focus:border-primary transition-colors"
                   />
                   <button
                     type="button"
@@ -143,13 +143,13 @@ export default function LoginPage() {
                     {showPassword ? <EyeOff size={14} /> : <Eye size={14} />}
                   </button>
                 </div>
-                {errors.password && <p className="text-[10px] text-rose-500 font-semibold">{errors.password}</p>}
+                {errors.password && <p className="text-[10px] text-[var(--link)] font-semibold">{errors.password}</p>}
               </div>
 
               {/* Submit button */}
               <button
                 type="submit"
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-foreground text-background font-bold text-xs hover:opacity-90 hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer shadow-lg shadow-foreground/5"
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-primary text-primary-foreground font-bold text-xs hover:bg-[var(--primary-hover)] hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer shadow-lg shadow-foreground/5"
               >
                 {isLogin ? "Sign In" : "Create Account"} <ArrowRight size={13} />
               </button>
@@ -166,7 +166,7 @@ export default function LoginPage() {
                 onClick={() => router.push("/dashboard")}
                 className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-border/50 bg-background hover:bg-secondary/40 text-xs font-semibold cursor-pointer transition-colors"
               >
-                <svg className="w-3.5 h-3.5 text-rose-500 mr-1" viewBox="0 0 24 24" fill="currentColor">
+                <svg className="w-3.5 h-3.5 text-primary mr-1" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12.24 10.285V14.4h6.887c-.648 2.41-2.519 4.114-5.136 4.114-3.41 0-6.19-2.78-6.19-6.19s2.78-6.19 6.19-6.19c1.47 0 2.82.51 3.9 1.37l3.018-3.018C18.675 2.43 15.66 1.31 12.24 1.31 5.92 1.31.78 6.45.78 12.77s5.14 11.46 11.46 11.46c6.6 0 10.97-4.63 10.97-11.16 0-.75-.07-1.32-.2-1.785H12.24z"/>
                 </svg> Google
               </button>
@@ -190,7 +190,7 @@ export default function LoginPage() {
                 className="text-xs text-muted-foreground hover:text-foreground font-semibold"
               >
                 {isLogin ? "Don't have an account? " : "Already have an account? "}
-                <span className="text-indigo-500 font-bold hover:underline">
+                <span className="text-primary font-bold hover:underline">
                   {isLogin ? "Sign Up" : "Log In"}
                 </span>
               </button>

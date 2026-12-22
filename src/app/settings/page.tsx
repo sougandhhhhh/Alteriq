@@ -57,7 +57,7 @@ export default function SettingsPage() {
         {/* Header Block */}
         <div className="mb-10 pb-6 border-b border-border/40">
           <h1 className="text-3xl font-extrabold tracking-tight text-foreground flex items-center gap-2.5">
-            <Settings size={28} className="text-indigo-500" /> Account <span className="gradient-brand-text">Settings</span>
+            <Settings size={28} className="text-primary" /> Account <span className="gradient-brand-text">Settings</span>
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1 font-medium">
             Manage your personal credentials, customize theme preferences, and access developer API keys.
@@ -114,7 +114,7 @@ export default function SettingsPage() {
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl bg-background border border-border/50 text-xs text-foreground focus:outline-none focus:border-indigo-500/50 transition-colors"
+                        className="w-full px-4 py-3 rounded-xl bg-background border border-border/50 text-xs text-foreground focus:outline-none focus:border-primary transition-colors"
                       />
                     </div>
                     <div className="space-y-1.5">
@@ -123,7 +123,7 @@ export default function SettingsPage() {
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl bg-background border border-border/50 text-xs text-foreground focus:outline-none focus:border-indigo-500/50 transition-colors"
+                        className="w-full px-4 py-3 rounded-xl bg-background border border-border/50 text-xs text-foreground focus:outline-none focus:border-primary transition-colors"
                       />
                     </div>
                     <div className="space-y-1.5 sm:col-span-2">
@@ -132,14 +132,14 @@ export default function SettingsPage() {
                         type="text"
                         value={university}
                         onChange={(e) => setUniversity(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl bg-background border border-border/50 text-xs text-foreground focus:outline-none focus:border-indigo-500/50 transition-colors"
+                        className="w-full px-4 py-3 rounded-xl bg-background border border-border/50 text-xs text-foreground focus:outline-none focus:border-primary transition-colors"
                       />
                     </div>
                   </div>
 
                   <button
                     onClick={() => alert("Profile details saved successfully.")}
-                    className="px-5 py-3 rounded-xl bg-foreground text-background font-bold text-xs hover:opacity-90 transition-all cursor-pointer shadow-sm"
+                    className="px-5 py-3 rounded-xl bg-primary text-primary-foreground font-bold text-xs hover:bg-[var(--primary-hover)] transition-all cursor-pointer shadow-sm"
                   >
                     Save Settings
                   </button>
@@ -174,7 +174,7 @@ export default function SettingsPage() {
                             onClick={toggleTheme}
                             className={`flex flex-col items-center justify-center p-4 rounded-xl border text-center cursor-pointer transition-all ${
                               isCurrentTheme
-                                ? "border-indigo-500/50 bg-indigo-500/[0.03] text-indigo-400 font-semibold"
+                                ? "border-primary bg-primary/[0.06] text-[var(--link)] font-semibold"
                                 : "border-border/40 bg-background/50 hover:bg-secondary/40 text-muted-foreground"
                             }`}
                           >
@@ -195,7 +195,7 @@ export default function SettingsPage() {
                           Clean cached document list immediately upon page navigation.
                         </p>
                       </div>
-                      <input type="checkbox" defaultChecked className="h-4 w-4 rounded border-borderAccent accent-indigo-500" />
+                      <input type="checkbox" defaultChecked className="h-4 w-4 rounded border-borderAccent accent-primary" />
                     </div>
                   </div>
                 </motion.div>
@@ -214,7 +214,7 @@ export default function SettingsPage() {
                     <h2 className="text-lg font-bold tracking-tight text-foreground">API Credentials</h2>
                     <button
                       onClick={handleGenerateKey}
-                      className="px-3.5 py-2 rounded-xl bg-indigo-500 text-white font-bold text-[10px] hover:bg-indigo-600 transition-all flex items-center gap-1 cursor-pointer"
+                      className="px-3.5 py-2 rounded-xl bg-primary text-primary-foreground font-bold text-[10px] hover:bg-[var(--primary-hover)] transition-all flex items-center gap-1 cursor-pointer"
                     >
                       <Sparkles size={11} /> Generate Key
                     </button>
@@ -250,11 +250,11 @@ export default function SettingsPage() {
                             className="touch-target p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
                             aria-label="Copy key"
                           >
-                            {copiedId === keyObj.id ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
+                            {copiedId === keyObj.id ? <Check size={14} className="text-green-800 dark:text-green-400" /> : <Copy size={14} />}
                           </button>
                           <button
                             onClick={() => handleDeleteKey(keyObj.id)}
-                            className="touch-target p-1.5 rounded-lg text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 transition-colors"
+                            className="touch-target p-1.5 rounded-lg text-muted-foreground hover:text-[var(--link)] hover:bg-primary/10 transition-colors"
                             aria-label="Delete key"
                           >
                             Delete

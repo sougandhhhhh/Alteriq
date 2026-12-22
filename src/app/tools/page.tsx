@@ -209,7 +209,7 @@ export default function ToolsPage() {
               placeholder="Search e.g., 'pdf to docx', 'excel'..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-11 pr-5 py-3.5 rounded-2xl bg-card/60 border border-border/40 text-foreground placeholder-muted-foreground focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/50 shadow-sm transition-all text-sm"
+              className="w-full pl-11 pr-5 py-3.5 rounded-2xl bg-card/60 border border-border/40 text-foreground placeholder-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary shadow-sm transition-all text-sm"
             />
             {searchQuery && (
               <button 
@@ -232,7 +232,7 @@ export default function ToolsPage() {
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-full border transition-all whitespace-nowrap cursor-pointer ${
                     isActive
-                      ? "bg-foreground text-background border-foreground"
+                      ? "bg-primary text-primary-foreground border-primary"
                       : "bg-card/40 text-muted-foreground border-border/40 hover:text-foreground hover:bg-secondary/40"
                   }`}
                 >
@@ -251,14 +251,6 @@ export default function ToolsPage() {
         >
           <AnimatePresence mode="popLayout">
             {filteredTools.map((tool) => {
-              // Map colors for layout categories
-              const accentColor = 
-                tool.category === "pdf" ? "var(--rose-500, #ef4444)" :
-                tool.category === "spreadsheet" ? "var(--emerald-500, #10b981)" :
-                tool.category === "presentation" ? "var(--pink-500, #ec4899)" :
-                tool.category === "document" ? "var(--violet-500, #8b5cf6)" :
-                "var(--indigo-500, #6366f1)";
-
               return (
                 <motion.div
                   layout
@@ -268,18 +260,13 @@ export default function ToolsPage() {
                   transition={{ duration: 0.2 }}
                   key={tool.name}
                   onClick={() => router.push(`/convert/${tool.from}-to-${tool.to}`)}
-                  className="group relative flex flex-col justify-between p-6 rounded-2xl border border-border/40 bg-card/60 hover:border-indigo-500/20 hover:shadow-xl hover:shadow-indigo-500/[0.02] cursor-pointer transition-all duration-200 select-none overflow-hidden"
+                  className="group relative flex flex-col justify-between p-6 rounded-2xl border border-border/40 bg-card/60 hover:border-primary/40 hover:shadow-xl hover:shadow-foreground/[0.04] cursor-pointer transition-all duration-200 select-none overflow-hidden"
                 >
                   <div>
                     {/* Header: source icon badge */}
                     <div className="flex items-center justify-between mb-4">
                       <span 
-                        className="text-[9px] font-extrabold uppercase px-2.5 py-0.5 rounded-full border"
-                        style={{
-                          borderColor: `${accentColor}30`,
-                          backgroundColor: `${accentColor}10`,
-                          color: accentColor
-                        }}
+                        className="text-[9px] font-extrabold uppercase px-2.5 py-0.5 rounded-full border border-primary/30 bg-primary/10 text-[var(--link)]"
                       >
                         {tool.category}
                       </span>
@@ -288,7 +275,7 @@ export default function ToolsPage() {
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-indigo-400 transition-colors">
+                    <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-[var(--link)] transition-colors">
                       {tool.name}
                     </h3>
                     <p className="text-xs text-muted-foreground leading-relaxed">
@@ -297,7 +284,7 @@ export default function ToolsPage() {
                   </div>
 
                   <div className="flex items-center gap-1.5 text-xs font-bold text-foreground mt-6 group-hover:translate-x-1.5 transition-transform duration-200">
-                    Open Tool <ArrowRight size={13} className="text-indigo-500" />
+                    Open Tool <ArrowRight size={13} className="text-primary" />
                   </div>
                 </motion.div>
               );

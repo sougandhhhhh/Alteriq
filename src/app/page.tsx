@@ -16,14 +16,14 @@ import { motion, AnimatePresence } from "framer-motion";
 
 // Format configurations
 const FORMAT_CONFIG = [
-  { id: "pdf",  name: "PDF",  icon: FileText,       accent: "#ef4444", glow: "rgba(239,68,68,0.15)",   badge: "Most Popular" },
-  { id: "docx", name: "DOCX", icon: FileText,       accent: "#8b5cf6", glow: "rgba(139,92,246,0.15)",  badge: null },
-  { id: "pptx", name: "PPTX", icon: Presentation,   accent: "#ec4899", glow: "rgba(236,72,153,0.15)",  badge: null },
-  { id: "xlsx", name: "XLSX", icon: FileSpreadsheet, accent: "#10b981", glow: "rgba(16,185,129,0.15)",  badge: null },
-  { id: "txt",  name: "TXT",  icon: FileCode,        accent: "#3b82f6", glow: "rgba(59,130,246,0.15)",  badge: null },
-  { id: "jpg",  name: "JPG",  icon: FileImage,       accent: "#f59e0b", glow: "rgba(245,158,11,0.15)",  badge: null },
-  { id: "png",  name: "PNG",  icon: FileImage,       accent: "#6366f1", glow: "rgba(99,102,241,0.15)",  badge: null },
-  { id: "heic", name: "HEIC", icon: FileImage,       accent: "#64748b", glow: "rgba(100,116,139,0.15)", badge: null },
+  { id: "pdf",  name: "PDF",  icon: FileText,       accent: "var(--primary)", glow: "rgba(17,17,17,0.05)", badge: "Most Popular" },
+  { id: "docx", name: "DOCX", icon: FileText,       accent: "var(--primary)", glow: "rgba(17,17,17,0.05)", badge: null },
+  { id: "pptx", name: "PPTX", icon: Presentation,   accent: "var(--primary)", glow: "rgba(17,17,17,0.05)", badge: null },
+  { id: "xlsx", name: "XLSX", icon: FileSpreadsheet, accent: "var(--primary)", glow: "rgba(17,17,17,0.05)", badge: null },
+  { id: "txt",  name: "TXT",  icon: FileCode,        accent: "var(--primary)", glow: "rgba(17,17,17,0.05)", badge: null },
+  { id: "jpg",  name: "JPG",  icon: FileImage,       accent: "var(--primary)", glow: "rgba(17,17,17,0.05)", badge: null },
+  { id: "png",  name: "PNG",  icon: FileImage,       accent: "var(--primary)", glow: "rgba(17,17,17,0.05)", badge: null },
+  { id: "heic", name: "HEIC", icon: FileImage,       accent: "var(--primary)", glow: "rgba(17,17,17,0.05)", badge: null },
 ];
 
 const SUB_BUTTONS: Record<string, { label: string; slug: string }[]> = {
@@ -132,7 +132,7 @@ export default function HomePage() {
         >
           <button
             onClick={() => document.getElementById("formats")?.scrollIntoView({ behavior: "smooth" })}
-            className="flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-foreground text-background font-semibold hover:opacity-90 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer shadow-lg shadow-foreground/10"
+            className="flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-primary text-primary-foreground font-semibold hover:bg-[var(--primary-hover)] hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer shadow-lg shadow-foreground/10"
           >
             Start Converting <ArrowRight size={16} />
           </button>
@@ -184,25 +184,21 @@ export default function HomePage() {
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 key={fmt.id}
                 onClick={() => setActiveFormat(fmt.id)}
-                className="group relative flex flex-col items-start p-6 rounded-2xl border border-border/40 bg-card/60 backdrop-blur-sm hover:border-foreground/20 hover:shadow-xl hover:shadow-indigo-500/[0.02] text-left cursor-pointer transition-all duration-200 select-none overflow-hidden"
+                className="group relative flex flex-col items-start p-6 rounded-2xl border border-border/40 bg-card/60 backdrop-blur-sm hover:border-foreground/20 hover:shadow-xl hover:shadow-foreground/[0.04] text-left cursor-pointer transition-all duration-200 select-none overflow-hidden"
               >
-                {/* Glow Accent behind icon on hover */}
+                {/* Neutral Accent behind icon on hover */}
                 <div 
                   className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none -z-10"
                   style={{
-                    background: `radial-gradient(circle at 10% 20%, ${fmt.glow} 0%, transparent 60%)`
+                    backgroundColor: fmt.glow
                   }}
                 />
 
                 {/* Icon wrapper */}
                 <div 
-                  className="flex items-center justify-center w-12 h-12 rounded-xl border mb-6 transition-all duration-300"
-                  style={{
-                    borderColor: `${fmt.accent}30`,
-                    backgroundColor: `${fmt.accent}10`,
-                  }}
+                  className="flex items-center justify-center w-12 h-12 rounded-xl border border-primary/30 bg-primary/10 mb-6 transition-all duration-300"
                 >
-                  <Icon size={20} style={{ color: fmt.accent }} />
+                  <Icon size={20} className="text-primary" />
                 </div>
 
                 {/* Info */}
@@ -220,7 +216,7 @@ export default function HomePage() {
 
                 {/* Most Popular Badge */}
                 {fmt.badge && (
-                  <span className="absolute top-4 right-4 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-500/20 text-[10px] font-bold text-indigo-400 select-none">
+                  <span className="absolute top-4 right-4 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary/15 border border-primary/30 text-[10px] font-bold text-[var(--link)] select-none">
                     <Star size={8} className="fill-current" /> {fmt.badge}
                   </span>
                 )}
@@ -243,7 +239,7 @@ export default function HomePage() {
           {/* Card 1: Speed */}
           <div className="flex flex-col justify-between p-8 rounded-3xl border border-border/40 bg-card/60 backdrop-blur-sm hover:border-foreground/10 hover:shadow-lg transition-all duration-300">
             <div>
-              <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-500 mb-6">
+              <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-amber-700/10 dark:bg-amber-400/15 border border-amber-700/25 dark:border-amber-400/30 text-amber-800 dark:text-amber-400 mb-6">
                 <Zap size={20} />
               </div>
               <h3 className="text-2xl font-bold tracking-tight text-foreground mb-3">Sub-Second Processing</h3>
@@ -257,7 +253,7 @@ export default function HomePage() {
           {/* Card 2: 68+ Formats */}
           <div className="flex flex-col justify-between p-8 rounded-3xl border border-border/40 bg-card/60 backdrop-blur-sm hover:border-foreground/10 hover:shadow-lg transition-all duration-300">
             <div>
-              <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 mb-6">
+              <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-green-800/10 dark:bg-green-400/15 border border-green-800/25 dark:border-green-400/30 text-green-800 dark:text-green-400 mb-6">
                 <Layers size={20} />
               </div>
               <h3 className="text-2xl font-bold tracking-tight text-foreground mb-3">Multi-Format Pipeline</h3>
@@ -273,7 +269,7 @@ export default function HomePage() {
           {/* Card 3: Secure Cloud Transit */}
           <div className="flex flex-col justify-between p-8 rounded-3xl border border-border/40 bg-card/60 backdrop-blur-sm hover:border-foreground/10 hover:shadow-lg transition-all duration-300">
             <div>
-              <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-pink-500/10 border border-pink-500/20 text-pink-500 mb-6">
+              <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-primary/10 border border-primary/25 text-primary mb-6">
                 <ShieldCheck size={20} />
               </div>
               <h3 className="text-2xl font-bold tracking-tight text-foreground mb-3">Encrypted Cloud Transit</h3>
@@ -323,13 +319,9 @@ export default function HomePage() {
                 {/* Header */}
                 <div className="flex items-center gap-4 mb-6">
                   <div 
-                    className="flex items-center justify-center w-12 h-12 rounded-xl border"
-                    style={{
-                      borderColor: `${activeConfig.accent}30`,
-                      backgroundColor: `${activeConfig.accent}12`
-                    }}
+                    className="flex items-center justify-center w-12 h-12 rounded-xl border border-primary/30 bg-primary/12"
                   >
-                    <activeConfig.icon size={20} style={{ color: activeConfig.accent }} />
+                    <activeConfig.icon size={20} className="text-primary" />
                   </div>
                   <div>
                     <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
@@ -354,19 +346,14 @@ export default function HomePage() {
                           setActiveFormat(null);
                           router.push(`/convert/${sub.slug}`);
                         }}
-                        className="group flex flex-col items-center justify-center p-4 rounded-xl border border-border/40 bg-secondary/20 hover:bg-indigo-500/10 hover:border-indigo-500/30 text-center cursor-pointer transition-all duration-150"
+                        className="group flex flex-col items-center justify-center p-4 rounded-xl border border-border/40 bg-secondary/20 hover:bg-primary/10 hover:border-primary/40 text-center cursor-pointer transition-all duration-150"
                       >
                         <div 
-                          className="text-[10px] font-bold px-2 py-0.5 rounded border mb-2 transition-all duration-150"
-                          style={{
-                            borderColor: `${activeConfig.accent}30`,
-                            backgroundColor: `${activeConfig.accent}15`,
-                            color: activeConfig.accent
-                          }}
+                          className="text-[10px] font-bold px-2 py-0.5 rounded border border-primary/30 bg-primary/15 text-[var(--link)] mb-2 transition-all duration-150"
                         >
                           {toFmt}
                         </div>
-                        <span className="text-xs font-semibold text-foreground group-hover:text-indigo-400 transition-colors">
+                        <span className="text-xs font-semibold text-foreground group-hover:text-[var(--link)] transition-colors">
                           {sub.label}
                         </span>
                       </button>
