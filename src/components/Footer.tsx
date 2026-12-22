@@ -26,7 +26,7 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
           <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
             <Link href="/" className="flex items-center text-base font-bold tracking-tight select-none mb-1">
-              <span className="text-foreground">Conver<span className="gradient-brand-text">to</span></span>
+              <span className="text-foreground">Alter<span className="gradient-brand-text">io</span></span>
             </Link>
             <p className="text-xs text-muted-foreground leading-snug max-w-[260px]">
               Switch formats without the mess.

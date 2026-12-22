@@ -73,7 +73,7 @@ export default function PricingPage() {
             Simple, Transparent <span className="gradient-brand-text">Pricing</span>
           </h1>
           <p className="text-sm sm:text-base text-muted-foreground mb-10">
-            Converto is 100% free for students. Upgrade if you need larger size capacities or team collaboration options.
+            Alterio is 100% free for students. Upgrade if you need larger size capacities or team collaboration options.
           </p>
 
           {/* Toggle Billing switch */}
