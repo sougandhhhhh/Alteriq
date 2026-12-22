@@ -6,7 +6,13 @@ import type {
   SourceFormat,
   TargetFormat,
 } from "./types";
-import { ConverterError, normalizeFormat } from "./types";
+import {
+  AUDIO_SOURCE_FORMATS,
+  ConverterError,
+  IMAGE_SOURCE_FORMATS,
+  VIDEO_SOURCE_FORMATS,
+  normalizeFormat,
+} from "./types";
 import { assertFileSizeLimit } from "./limits";
 import { detectFormat, isSameFormatFamily } from "./detect";
 
@@ -21,6 +27,15 @@ export interface ConversionPairEntry {
 /** Lazy module loaders — each converter family is split into its own chunk. */
 const loadImages = () => import("./images").then((m) => m.convertImage);
 const loadArchive = () => import("./archive").then((m) => m.wrapInZip);
+const loadPdf = () => import("./pdf").then((m) => m.convertPdf);
+const loadSpreadsheets = () => import("./spreadsheets").then((m) => m.convertSpreadsheet);
+const loadDocuments = () => import("./documents").then((m) => m.convertDocument);
+const loadText = () => import("./text").then((m) => m.convertText);
+const loadData = () => import("./data").then((m) => m.convertData);
+const loadEbooks = () => import("./ebooks").then((m) => m.convertEbook);
+const loadOcr = () => import("./ocr").then((m) => m.convertOcr);
+const loadAudio = () => import("./audio").then((m) => m.convertAudio);
+const loadVideo = () => import("./video").then((m) => m.convertVideo);
 const loadPlaceholder = (family: ConverterFamily) => async () => {
   const fn: ConverterFn = async (_file, _name, from, to) => {
     throw new ConverterError(
@@ -32,37 +47,222 @@ const loadPlaceholder = (family: ConverterFamily) => async () => {
 };
 
 /**
- * Single source of truth for ALL 75 supported conversions.
+ * Single source of truth for ALL 199 supported conversions.
  * No HEIC output. The UI reads exclusively from this map.
  */
 const MATRIX: ReadonlyArray<{
   from: SourceFormat;
   targets: readonly TargetFormat[];
   label: string;
-  category: "Document" | "Spreadsheet" | "Text" | "Image";
+  category: "Document" | "Spreadsheet" | "Text" | "Image" | "Audio" | "Video";
 }> = [
-  { from: "pdf", targets: ["txt", "jpg", "png", "webp", "zip"], label: "PDF", category: "Document" },
-  { from: "docx", targets: ["txt", "html", "zip"], label: "DOCX", category: "Document" },
-  { from: "pptx", targets: ["txt", "zip"], label: "PPTX", category: "Document" },
-  { from: "xlsx", targets: ["csv", "txt", "html", "json", "xml", "docx", "zip"], label: "XLSX", category: "Spreadsheet" },
-  { from: "txt", targets: ["pdf", "docx", "html", "csv", "json", "xml"], label: "TXT", category: "Text" },
-  { from: "md", targets: ["pdf"], label: "MD", category: "Text" },
-  { from: "html", targets: ["pdf"], label: "HTML", category: "Text" },
-  { from: "jpg", targets: ["jpeg", "png", "webp", "gif", "avif", "pdf", "docx"], label: "JPG", category: "Image" },
-  { from: "jpeg", targets: ["jpg", "png", "webp", "gif", "avif", "pdf", "docx"], label: "JPEG", category: "Image" },
-  { from: "png", targets: ["jpg", "jpeg", "webp", "gif", "avif", "pdf", "docx"], label: "PNG", category: "Image" },
-  { from: "webp", targets: ["jpg", "jpeg", "png", "gif", "avif", "pdf", "docx"], label: "WEBP", category: "Image" },
-  { from: "gif", targets: ["jpg", "jpeg", "png", "webp", "avif", "pdf", "docx"], label: "GIF", category: "Image" },
-  { from: "heic", targets: ["jpg", "jpeg", "png", "webp", "gif", "avif", "pdf", "docx"], label: "HEIC", category: "Image" },
-  { from: "avif", targets: ["jpg", "jpeg", "png", "webp", "gif", "pdf", "docx"], label: "AVIF", category: "Image" },
+  {
+    from: "pdf",
+    targets: ["txt", "docx", "html", "md", "epub", "odt", "jpg", "png", "webp", "zip"],
+    label: "PDF",
+    category: "Document",
+  },
+  {
+    from: "docx",
+    targets: ["txt", "html", "md", "epub", "odt", "pdf", "zip"],
+    label: "DOCX",
+    category: "Document",
+  },
+  {
+    from: "pptx",
+    targets: ["txt", "html", "md", "docx", "pdf", "zip"],
+    label: "PPTX",
+    category: "Document",
+  },
+  {
+    from: "xlsx",
+    targets: ["csv", "tsv", "txt", "html", "json", "xml", "docx", "md", "pdf", "zip"],
+    label: "XLSX",
+    category: "Spreadsheet",
+  },
+  {
+    from: "txt",
+    targets: ["pdf", "docx", "html", "md", "csv", "json", "xml"],
+    label: "TXT",
+    category: "Text",
+  },
+  {
+    from: "md",
+    targets: ["pdf", "html", "txt", "docx", "epub", "odt"],
+    label: "MD",
+    category: "Text",
+  },
+  {
+    from: "html",
+    targets: ["pdf", "txt", "md", "docx", "epub", "odt"],
+    label: "HTML",
+    category: "Text",
+  },
+  {
+    from: "tsv",
+    targets: ["csv", "xlsx", "json", "xml", "html", "txt", "pdf", "docx"],
+    label: "TSV",
+    category: "Spreadsheet",
+  },
+  {
+    from: "yaml",
+    targets: ["json", "xml", "csv", "txt", "html", "pdf"],
+    label: "YAML",
+    category: "Text",
+  },
+  {
+    from: "epub",
+    targets: ["txt", "html", "pdf", "docx", "md", "odt"],
+    label: "EPUB",
+    category: "Document",
+  },
+  {
+    from: "odt",
+    targets: ["txt", "html", "docx", "pdf", "md", "epub"],
+    label: "ODT",
+    category: "Document",
+  },
+  {
+    from: "jpg",
+    targets: ["jpeg", "png", "webp", "gif", "avif", "pdf", "docx", "txt"],
+    label: "JPG",
+    category: "Image",
+  },
+  {
+    from: "jpeg",
+    targets: ["jpg", "png", "webp", "gif", "avif", "pdf", "docx", "txt"],
+    label: "JPEG",
+    category: "Image",
+  },
+  {
+    from: "png",
+    targets: ["jpg", "jpeg", "webp", "gif", "avif", "pdf", "docx", "txt"],
+    label: "PNG",
+    category: "Image",
+  },
+  {
+    from: "webp",
+    targets: ["jpg", "jpeg", "png", "gif", "avif", "pdf", "docx", "txt"],
+    label: "WEBP",
+    category: "Image",
+  },
+  {
+    from: "gif",
+    targets: ["jpg", "jpeg", "png", "webp", "avif", "pdf", "docx", "txt"],
+    label: "GIF",
+    category: "Image",
+  },
+  {
+    from: "heic",
+    targets: ["jpg", "jpeg", "png", "webp", "gif", "avif", "pdf", "docx", "txt"],
+    label: "HEIC",
+    category: "Image",
+  },
+  {
+    from: "avif",
+    targets: ["jpg", "jpeg", "png", "webp", "gif", "pdf", "docx", "txt"],
+    label: "AVIF",
+    category: "Image",
+  },
+  {
+    from: "svg",
+    targets: ["jpg", "jpeg", "png", "webp", "gif", "avif", "pdf", "docx", "txt"],
+    label: "SVG",
+    category: "Image",
+  },
+  {
+    from: "bmp",
+    targets: ["jpg", "jpeg", "png", "webp", "gif", "avif", "pdf", "docx", "txt"],
+    label: "BMP",
+    category: "Image",
+  },
+  {
+    from: "ico",
+    targets: ["jpg", "jpeg", "png", "webp", "gif", "avif", "pdf", "docx", "txt"],
+    label: "ICO",
+    category: "Image",
+  },
+  {
+    from: "tiff",
+    targets: ["jpg", "jpeg", "png", "webp", "gif", "avif", "pdf", "docx", "txt"],
+    label: "TIFF",
+    category: "Image",
+  },
+  {
+    from: "mp3",
+    targets: ["wav"],
+    label: "MP3",
+    category: "Audio",
+  },
+  {
+    from: "wav",
+    targets: ["mp3"],
+    label: "WAV",
+    category: "Audio",
+  },
+  {
+    from: "ogg",
+    targets: ["mp3", "wav"],
+    label: "OGG",
+    category: "Audio",
+  },
+  {
+    from: "flac",
+    targets: ["mp3", "wav"],
+    label: "FLAC",
+    category: "Audio",
+  },
+  {
+    from: "m4a",
+    targets: ["mp3", "wav"],
+    label: "M4A",
+    category: "Audio",
+  },
+  {
+    from: "mp4",
+    targets: ["webm", "gif", "mp3", "wav"],
+    label: "MP4",
+    category: "Video",
+  },
+  {
+    from: "webm",
+    targets: ["mp4", "gif", "mp3", "wav"],
+    label: "WEBM",
+    category: "Video",
+  },
+  {
+    from: "mov",
+    targets: ["mp4", "webm", "gif", "mp3"],
+    label: "MOV",
+    category: "Video",
+  },
+  {
+    from: "avi",
+    targets: ["mp4", "webm", "gif", "mp3"],
+    label: "AVI",
+    category: "Video",
+  },
+  {
+    from: "mkv",
+    targets: ["mp4", "webm", "gif", "mp3"],
+    label: "MKV",
+    category: "Video",
+  },
 ];
 
 function resolveFamily(from: SourceFormat, to: TargetFormat): ConverterFamily {
   if (to === "zip") return "archive";
-  if (["jpg", "jpeg", "png", "webp", "gif", "heic", "avif"].includes(from)) return "images";
+  if (VIDEO_SOURCE_FORMATS.includes(from)) return "video";
+  if (AUDIO_SOURCE_FORMATS.includes(from)) return "audio";
+  if (IMAGE_SOURCE_FORMATS.includes(from)) {
+    if (to === "txt") return "ocr";
+    return "images";
+  }
   if (from === "pdf") return "pdf";
   if (from === "xlsx") return "spreadsheets";
+  if (from === "tsv" || from === "yaml") return "data";
   if (from === "docx" || from === "pptx") return "documents";
+  if (from === "epub" || from === "odt") return "ebooks";
   return "text";
 }
 
@@ -72,6 +272,24 @@ function resolveLoader(family: ConverterFamily): () => Promise<ConverterFn> {
       return loadImages;
     case "archive":
       return loadArchive;
+    case "pdf":
+      return loadPdf;
+    case "spreadsheets":
+      return loadSpreadsheets;
+    case "documents":
+      return loadDocuments;
+    case "text":
+      return loadText;
+    case "data":
+      return loadData;
+    case "ebooks":
+      return loadEbooks;
+    case "ocr":
+      return loadOcr;
+    case "audio":
+      return loadAudio;
+    case "video":
+      return loadVideo;
     default:
       return loadPlaceholder(family);
   }

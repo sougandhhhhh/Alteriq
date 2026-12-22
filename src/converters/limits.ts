@@ -84,6 +84,38 @@ export const FORMAT_LIMITS: Partial<Record<SourceFormat, FormatLimit>> = {
     maxPixels: IMAGE_MAX_PIXELS,
     reason: "AVIF WASM encoding/decoding uses significant RAM and CPU.",
   },
+  svg: {
+    maxBytes: 16 * MB,
+    maxLabel: "16 MB",
+    maxWidth: IMAGE_MAX_DIMENSION,
+    maxHeight: IMAGE_MAX_DIMENSION,
+    maxPixels: IMAGE_MAX_PIXELS,
+    reason: "SVG is rasterized in browser canvas memory before conversion.",
+  },
+  bmp: {
+    maxBytes: 40 * MB,
+    maxLabel: "40 MB",
+    maxWidth: IMAGE_MAX_DIMENSION,
+    maxHeight: IMAGE_MAX_DIMENSION,
+    maxPixels: IMAGE_MAX_PIXELS,
+    reason: "BMP pixel data is decoded into RGBA buffers in browser memory.",
+  },
+  ico: {
+    maxBytes: 20 * MB,
+    maxLabel: "20 MB",
+    maxWidth: IMAGE_MAX_DIMENSION,
+    maxHeight: IMAGE_MAX_DIMENSION,
+    maxPixels: IMAGE_MAX_PIXELS,
+    reason: "ICO icon bitmaps are decoded into RGBA buffers in browser memory.",
+  },
+  tiff: {
+    maxBytes: 50 * MB,
+    maxLabel: "50 MB",
+    maxWidth: IMAGE_MAX_DIMENSION,
+    maxHeight: IMAGE_MAX_DIMENSION,
+    maxPixels: IMAGE_MAX_PIXELS,
+    reason: "TIFF compression is expanded into RGBA buffers in browser memory.",
+  },
   pdf: {
     maxBytes: 50 * MB,
     maxLabel: "50 MB",
@@ -103,6 +135,76 @@ export const FORMAT_LIMITS: Partial<Record<SourceFormat, FormatLimit>> = {
     maxBytes: 50 * MB,
     maxLabel: "50 MB",
     reason: "PPTX archives are unpacked and parsed in browser memory.",
+  },
+  tsv: {
+    maxBytes: 20 * MB,
+    maxLabel: "20 MB",
+    reason: "Tab-separated data is parsed into rows inside browser memory.",
+  },
+  yaml: {
+    maxBytes: 20 * MB,
+    maxLabel: "20 MB",
+    reason: "YAML files are parsed into object trees inside browser memory.",
+  },
+  epub: {
+    maxBytes: 40 * MB,
+    maxLabel: "40 MB",
+    reason: "EPUB archives are unpacked and parsed in browser memory.",
+  },
+  odt: {
+    maxBytes: 40 * MB,
+    maxLabel: "40 MB",
+    reason: "ODT archives are unpacked and parsed in browser memory.",
+  },
+  mp3: {
+    maxBytes: 60 * MB,
+    maxLabel: "60 MB",
+    reason: "Audio is decoded into PCM samples inside browser memory before re-encoding.",
+  },
+  wav: {
+    maxBytes: 80 * MB,
+    maxLabel: "80 MB",
+    reason: "Uncompressed WAV audio expands into PCM sample buffers in browser memory.",
+  },
+  ogg: {
+    maxBytes: 60 * MB,
+    maxLabel: "60 MB",
+    reason: "Audio is decoded into PCM samples inside browser memory before re-encoding.",
+  },
+  flac: {
+    maxBytes: 80 * MB,
+    maxLabel: "80 MB",
+    reason: "Lossless audio is decoded into PCM samples inside browser memory before re-encoding.",
+  },
+  m4a: {
+    maxBytes: 60 * MB,
+    maxLabel: "60 MB",
+    reason: "Audio is decoded into PCM samples inside browser memory before re-encoding.",
+  },
+  mp4: {
+    maxBytes: 80 * MB,
+    maxLabel: "80 MB",
+    reason: "Video is transcoded in WebAssembly inside a browser worker; large files can exhaust tab memory.",
+  },
+  webm: {
+    maxBytes: 80 * MB,
+    maxLabel: "80 MB",
+    reason: "Video is transcoded in WebAssembly inside a browser worker; large files can exhaust tab memory.",
+  },
+  mov: {
+    maxBytes: 80 * MB,
+    maxLabel: "80 MB",
+    reason: "Video is transcoded in WebAssembly inside a browser worker; large files can exhaust tab memory.",
+  },
+  avi: {
+    maxBytes: 80 * MB,
+    maxLabel: "80 MB",
+    reason: "Video is transcoded in WebAssembly inside a browser worker; large files can exhaust tab memory.",
+  },
+  mkv: {
+    maxBytes: 80 * MB,
+    maxLabel: "80 MB",
+    reason: "Video is transcoded in WebAssembly inside a browser worker; large files can exhaust tab memory.",
   },
 };
 

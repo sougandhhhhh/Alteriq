@@ -1,0 +1,3 @@
+eng.traineddata.gz (fast LSTM model) is from the tesseract-ocr/tessdata_fast repository,
+licensed under the Apache License 2.0.
+Source: https://github.com/tesseract-ocr/tessdata_fast

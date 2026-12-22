@@ -9,6 +9,8 @@ import {
   FileImage,
   Presentation,
   FileCode,
+  Music,
+  Film,
   X,
   ShieldCheck,
   ArrowRight,
@@ -28,15 +30,31 @@ function getIconForFormat(id: SourceFormat) {
   switch (id) {
     case "pdf":
     case "docx":
+    case "epub":
+    case "odt":
       return FileText;
     case "pptx":
       return Presentation;
     case "xlsx":
+    case "tsv":
       return FileSpreadsheet;
     case "txt":
     case "md":
     case "html":
+    case "yaml":
       return FileCode;
+    case "mp3":
+    case "wav":
+    case "ogg":
+    case "flac":
+    case "m4a":
+      return Music;
+    case "mp4":
+    case "webm":
+    case "mov":
+    case "avi":
+    case "mkv":
+      return Film;
     default:
       return FileImage;
   }

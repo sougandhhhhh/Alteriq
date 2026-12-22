@@ -1,6 +1,7 @@
 import { ConverterError, FORMAT_MIME, getOutputFileName } from "../types";
 import type { ConvertOptions, ConvertResult, SourceFormat, TargetFormat } from "../types";
 import { embedImageInDocx, embedImageInPdf } from "./embed";
+import { rasterizeSvgToPng } from "./svg";
 import type { ImageWorkerRequest, ImageWorkerResponse } from "./worker";
 
 let requestCounter = 0;
@@ -75,14 +76,30 @@ export async function convertImage(
   }
 
   options?.onProgress?.(10, "Reading image");
-  const buffer = await file.arrayBuffer();
+
+  let workerBuffer: ArrayBuffer;
+  let workerFrom: SourceFormat = from;
+  let svgNotice: string | undefined;
+
+  if (from === "svg") {
+    options?.onProgress?.(20, "Rendering SVG");
+    const raster = await rasterizeSvgToPng(file, fileName);
+    if (options?.signal?.aborted) {
+      throw new ConverterError("CANCELLED", "Conversion cancelled.");
+    }
+    workerBuffer = raster.pngBuffer;
+    workerFrom = "png";
+    svgNotice = raster.notice;
+  } else {
+    workerBuffer = await file.arrayBuffer();
+  }
 
   options?.onProgress?.(30, `Converting ${from.toUpperCase()} → ${to.toUpperCase()}`);
   const response = await runInWorker(
     {
-      buffer,
+      buffer: workerBuffer,
       fileName,
-      from,
+      from: workerFrom,
       to,
       quality: options?.quality ?? "fast",
     },
@@ -93,6 +110,9 @@ export async function convertImage(
     throw new ConverterError("CONVERSION_FAILED", "Image worker returned empty output.");
   }
 
+  const combinedNotice =
+    [svgNotice, response.notice].filter(Boolean).join(" ") || undefined;
+
   if (to === "pdf") {
     options?.onProgress?.(85, "Building PDF");
     const result = await embedImageInPdf(
@@ -101,7 +121,7 @@ export async function convertImage(
       fileName
     );
     options?.onProgress?.(100, "Done");
-    return { ...result, notice: response.notice };
+    return { ...result, notice: combinedNotice };
   }
 
   if (to === "docx") {
@@ -114,7 +134,7 @@ export async function convertImage(
       fileName
     );
     options?.onProgress?.(100, "Done");
-    return { ...result, notice: response.notice };
+    return { ...result, notice: combinedNotice };
   }
 
   const mimeType = FORMAT_MIME[to];
@@ -123,6 +143,6 @@ export async function convertImage(
     blob: new Blob([response.bytes], { type: mimeType }),
     fileName: getOutputFileName(fileName, to),
     mimeType,
-    notice: response.notice,
+    notice: combinedNotice,
   };
 }

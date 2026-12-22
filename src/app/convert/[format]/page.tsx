@@ -44,6 +44,8 @@ function buildAcceptMap(from: SourceFormat): Record<string, string[]> {
   if (from === "jpeg") exts.push(".jpg");
   if (from === "md") exts.push(".markdown");
   if (from === "html") exts.push(".htm");
+  if (from === "yaml") exts.push(".yml");
+  if (from === "tiff") exts.push(".tif");
   return { [mime]: exts };
 }
 
@@ -290,9 +292,9 @@ export default function ConvertPage() {
   useEffect(() => {
     if (!batchRunning) return;
     const hasPending = queue.some((i) => i.status === "idle" || i.status === "converting");
-    if (!hasPending) {
-      setBatchRunning(false);
-    }
+    if (hasPending) return;
+    const timer = window.setTimeout(() => setBatchRunning(false), 0);
+    return () => window.clearTimeout(timer);
   }, [batchRunning, queue]);
 
   const handleRemove = useCallback((id: string) => {
@@ -360,7 +362,15 @@ export default function ConvertPage() {
     );
   }
 
-  const showQualityToggle = ["jpg", "jpeg", "webp", "avif"].includes(entry.to);
+  const showQualityToggle = [
+    "jpg",
+    "jpeg",
+    "webp",
+    "avif",
+    "mp3",
+    "mp4",
+    "webm",
+  ].includes(entry.to);
 
   return (
     <div className="flex flex-col min-h-screen text-foreground">

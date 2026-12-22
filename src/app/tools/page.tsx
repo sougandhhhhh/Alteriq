@@ -9,6 +9,9 @@ import {
   Presentation,
   FileImage,
   FileCode,
+  Music,
+  Film,
+  ScanText,
   ArrowRight,
   ArrowLeft,
 } from "lucide-react";
@@ -24,7 +27,12 @@ const FAMILY_LABELS: Record<ConverterFamily | "all", string> = {
   documents: "Documents",
   spreadsheets: "Spreadsheets",
   text: "Text",
+  data: "Data",
+  ebooks: "E-Books",
   archive: "ZIP Archive",
+  ocr: "OCR",
+  audio: "Audio",
+  video: "Video",
 };
 
 function getFamilyIcon(family: ConverterFamily) {
@@ -34,9 +42,18 @@ function getFamilyIcon(family: ConverterFamily) {
     case "pdf":
       return FileText;
     case "spreadsheets":
+    case "data":
       return FileSpreadsheet;
     case "documents":
       return Presentation;
+    case "ebooks":
+      return FileText;
+    case "ocr":
+      return ScanText;
+    case "audio":
+      return Music;
+    case "video":
+      return Film;
     default:
       return FileCode;
   }

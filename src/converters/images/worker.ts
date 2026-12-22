@@ -3,6 +3,9 @@
 import { assertImageDimensionLimits } from "../limits";
 import { ConverterError } from "../types";
 import type { SourceFormat, TargetFormat } from "../types";
+import { decodeBmp } from "./bmp";
+import { decodeIco } from "./ico";
+import { decodeTiff } from "./tiff";
 
 export interface ImageWorkerRequest {
   id: string;
@@ -202,7 +205,8 @@ async function decodeHeic(buffer: ArrayBuffer): Promise<ImageData> {
 
 async function decodeSource(
   buffer: ArrayBuffer,
-  from: SourceFormat
+  from: SourceFormat,
+  fileName: string
 ): Promise<{ imageData: ImageData; notice?: string }> {
   switch (from) {
     case "jpg":
@@ -218,6 +222,17 @@ async function decodeSource(
       return decodeGif(buffer);
     case "heic":
       return { imageData: await decodeHeic(buffer) };
+    case "bmp":
+      return { imageData: decodeBmp(buffer, fileName) };
+    case "ico":
+      return decodeIco(buffer, fileName, decodeWithPng);
+    case "tiff":
+      return decodeTiff(buffer, fileName);
+    case "svg":
+      throw new ConverterError(
+        "CONVERSION_FAILED",
+        "SVG images must be rasterized on the main thread before conversion."
+      );
     default:
       throw new ConverterError("UNSUPPORTED_CONVERSION", `Unsupported image source format: ${from}`);
   }
@@ -226,7 +241,7 @@ async function decodeSource(
 self.onmessage = async (event: MessageEvent<ImageWorkerRequest>) => {
   const { id, buffer, fileName, from, to, quality } = event.data;
   try {
-    const { imageData, notice } = await decodeSource(buffer, from);
+    const { imageData, notice } = await decodeSource(buffer, from, fileName);
     assertImageDimensionLimits(imageData.width, imageData.height, fileName, from);
 
     let bytes: ArrayBuffer;

@@ -13,10 +13,28 @@ export type FormatId =
   | "gif"
   | "heic"
   | "avif"
+  | "svg"
+  | "bmp"
+  | "ico"
+  | "tiff"
   | "csv"
+  | "tsv"
+  | "yaml"
   | "json"
   | "xml"
-  | "zip";
+  | "epub"
+  | "odt"
+  | "zip"
+  | "mp3"
+  | "wav"
+  | "ogg"
+  | "flac"
+  | "m4a"
+  | "mp4"
+  | "webm"
+  | "mov"
+  | "avi"
+  | "mkv";
 
 export type SourceFormat =
   | "pdf"
@@ -32,7 +50,25 @@ export type SourceFormat =
   | "webp"
   | "gif"
   | "heic"
-  | "avif";
+  | "avif"
+  | "svg"
+  | "bmp"
+  | "ico"
+  | "tiff"
+  | "tsv"
+  | "yaml"
+  | "epub"
+  | "odt"
+  | "mp3"
+  | "wav"
+  | "ogg"
+  | "flac"
+  | "m4a"
+  | "mp4"
+  | "webm"
+  | "mov"
+  | "avi"
+  | "mkv";
 
 export type TargetFormat =
   | "pdf"
@@ -40,15 +76,24 @@ export type TargetFormat =
   | "txt"
   | "html"
   | "csv"
+  | "tsv"
+  | "md"
+  | "xlsx"
   | "json"
   | "xml"
+  | "epub"
+  | "odt"
   | "zip"
   | "jpg"
   | "jpeg"
   | "png"
   | "webp"
   | "gif"
-  | "avif";
+  | "avif"
+  | "mp3"
+  | "wav"
+  | "mp4"
+  | "webm";
 
 export type ConverterFamily =
   | "images"
@@ -56,7 +101,12 @@ export type ConverterFamily =
   | "spreadsheets"
   | "documents"
   | "text"
-  | "archive";
+  | "data"
+  | "ebooks"
+  | "archive"
+  | "ocr"
+  | "audio"
+  | "video";
 
 export type ErrorCode =
   | "EMPTY_FILE"
@@ -83,7 +133,7 @@ export class ConverterError extends Error {
 }
 
 export interface ConvertOptions {
-  /** Compression quality hint for lossy image formats (0..1 or preset). */
+  /** Compression quality hint for lossy image/audio/video formats. */
   quality?: "fast" | "high";
   /** Progress callback (0..100). */
   onProgress?: (percent: number, stage?: string) => void;
@@ -120,8 +170,12 @@ export const FORMAT_MIME: Record<FormatId, string> = {
   md: "text/markdown;charset=utf-8",
   html: "text/html;charset=utf-8",
   csv: "text/csv;charset=utf-8",
+  tsv: "text/tab-separated-values;charset=utf-8",
+  yaml: "application/yaml;charset=utf-8",
   json: "application/json;charset=utf-8",
   xml: "application/xml;charset=utf-8",
+  epub: "application/epub+zip",
+  odt: "application/vnd.oasis.opendocument.text",
   zip: "application/zip",
   jpg: "image/jpeg",
   jpeg: "image/jpeg",
@@ -130,6 +184,20 @@ export const FORMAT_MIME: Record<FormatId, string> = {
   gif: "image/gif",
   heic: "image/heic",
   avif: "image/avif",
+  svg: "image/svg+xml",
+  bmp: "image/bmp",
+  ico: "image/x-icon",
+  tiff: "image/tiff",
+  mp3: "audio/mpeg",
+  wav: "audio/wav",
+  ogg: "audio/ogg",
+  flac: "audio/flac",
+  m4a: "audio/mp4",
+  mp4: "video/mp4",
+  webm: "video/webm",
+  mov: "video/quicktime",
+  avi: "video/x-msvideo",
+  mkv: "video/x-matroska",
 };
 
 export const IMAGE_SOURCE_FORMATS: readonly SourceFormat[] = [
@@ -140,6 +208,10 @@ export const IMAGE_SOURCE_FORMATS: readonly SourceFormat[] = [
   "gif",
   "heic",
   "avif",
+  "svg",
+  "bmp",
+  "ico",
+  "tiff",
 ];
 
 export const IMAGE_TARGET_FORMATS: readonly TargetFormat[] = [
@@ -149,6 +221,22 @@ export const IMAGE_TARGET_FORMATS: readonly TargetFormat[] = [
   "webp",
   "gif",
   "avif",
+];
+
+export const AUDIO_SOURCE_FORMATS: readonly SourceFormat[] = [
+  "mp3",
+  "wav",
+  "ogg",
+  "flac",
+  "m4a",
+];
+
+export const VIDEO_SOURCE_FORMATS: readonly SourceFormat[] = [
+  "mp4",
+  "webm",
+  "mov",
+  "avi",
+  "mkv",
 ];
 
 export function normalizeFormat(input: string): string {
