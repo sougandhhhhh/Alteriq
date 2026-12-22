@@ -26,8 +26,8 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
           <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
             <Link href="/" className="flex items-center gap-1.5 text-base font-bold tracking-tight select-none mb-1">
-              <img src="/logo.png" alt="Alteriq logo" width={22} height={22} className="h-5 w-5 object-contain dark:hidden" />
-              <img src="/logo-dark.png" alt="Alteriq logo" width={22} height={22} className="h-5 w-5 object-contain hidden dark:block" />
+              <img src="/logo.png" alt="Alteriq logo" width={16} height={16} className="h-4 w-4 object-contain dark:hidden" />
+              <img src="/logo-dark.png" alt="Alteriq logo" width={16} height={16} className="h-4 w-4 object-contain hidden dark:block" />
               <span className="text-foreground">Alter<span className="gradient-brand-text">iq</span></span>
             </Link>
             <p className="text-xs text-muted-foreground leading-snug max-w-[260px]">
