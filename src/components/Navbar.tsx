@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Sun, Moon, HelpCircle, X } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
+import SupportModal from "@/components/SupportModal";
 import { AnimatePresence, motion } from "framer-motion";
 
 export default function Navbar() {
@@ -111,6 +112,7 @@ export default function Navbar() {
           </div>
         )}
       </AnimatePresence>
+      <SupportModal />
     </>
   );
 }

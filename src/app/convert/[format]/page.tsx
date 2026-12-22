@@ -15,6 +15,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { motion, AnimatePresence } from "framer-motion";
 import { getConversionMode, getTierInfo, ConversionMode } from "@/utils/conversionTiers";
+import { triggerSupportAfterDownload } from "@/components/SupportModal";
 import JSZip from "jszip";
 const FALLBACK_VERCEL_LIMIT_MB = 4.5;
 const DIRECT_BACKEND_DEFAULT_LIMIT_MB = 50;
@@ -125,6 +126,7 @@ function FileRow({ item, config, onRemove, forceConvert, quality, mode, onStatus
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+    triggerSupportAfterDownload();
   }, []);
 
   const downloadAllImagesFromZip = useCallback(async () => {
@@ -322,6 +324,7 @@ export default function ConvertPage() {
   }, []);
 
   const handleDownloadAll = useCallback(() => {
+    let downloaded = false;
     files.forEach(f => {
       const url = fileStates[f.id]?.downloadUrl;
       if (url) {
@@ -331,8 +334,10 @@ export default function ConvertPage() {
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
+        downloaded = true;
       }
     });
+    if (downloaded) triggerSupportAfterDownload();
   }, [files, fileStates, config.to]);
 
   const allConverted = files.length > 0 && files.every(f => fileStates[f.id]?.status === "done");

@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { Mail, Globe } from "lucide-react";
+import { openSupportModal } from "@/components/SupportModal";
 
 const LinkedInIcon = ({ size = 16 }: { size?: number }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" width={size} height={size}>
@@ -45,6 +46,15 @@ export default function Footer() {
                   <Link href="/terms" className="text-muted-foreground hover:text-foreground transition-colors">
                     Terms of Service
                   </Link>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={openSupportModal}
+                    className="text-[#B82A17] dark:text-[#FF5A3D] font-semibold hover:underline cursor-pointer transition-colors"
+                  >
+                    Support
+                  </button>
                 </li>
               </ul>
             </div>
