@@ -7,12 +7,12 @@ export default function TermsPage() {
   const sections = [
     {
       title: "1. Acceptance of Terms",
-      paras: ['By accessing or using Alterio (the "Service"), you agree to be bound by these Terms of Service. If you disagree with any part of these terms, you may not use the Service.'],
+      paras: ['By accessing or using Alteriq (the "Service"), you agree to be bound by these Terms of Service. If you disagree with any part of these terms, you may not use the Service.'],
       items: [] as string[],
     },
     {
       title: "2. Description of Service",
-      paras: ["Alterio is a free, browser-based file conversion platform that converts documents, spreadsheets, presentations, and images between 68+ formats. The Service uses a dual architecture: Tier 1 conversions (images, text, DOCX→TXT, XLSX→CSV/JSON, HTML→PDF, and similar) run entirely in your browser using Canvas, WASM, and JavaScript libraries — no file upload required. Tier 2-4 conversions use server-side professional engines (LibreOffice, Camelot, OCRmyPDF) for complex formatting. The Service is provided free of charge for personal and educational use."],
+      paras: ["Alteriq is a free, browser-based file conversion platform that converts documents, spreadsheets, presentations, and images between 68+ formats. The Service uses a dual architecture: Tier 1 conversions (images, text, DOCX→TXT, XLSX→CSV/JSON, HTML→PDF, and similar) run entirely in your browser using Canvas, WASM, and JavaScript libraries — no file upload required. Tier 2-4 conversions use server-side professional engines (LibreOffice, Camelot, OCRmyPDF) for complex formatting. The Service is provided free of charge for personal and educational use."],
       items: [] as string[],
     },
     {
@@ -28,12 +28,12 @@ export default function TermsPage() {
     },
     {
       title: "4. File Upload Responsibility",
-      paras: ["You are solely responsible for the files you upload. By uploading a file, you confirm that you have the right to convert and download that content. Alterio does not inspect, store, or review the contents of uploaded files beyond what is necessary for conversion processing."],
+      paras: ["You are solely responsible for the files you upload. By uploading a file, you confirm that you have the right to convert and download that content. Alteriq does not inspect, store, or review the contents of uploaded files beyond what is necessary for conversion processing."],
       items: [] as string[],
     },
     {
       title: "5. Service Availability",
-      paras: ["Alterio is provided on an as-is and as-available basis. We do not guarantee 100% uptime. The Service may be temporarily unavailable due to maintenance, updates, or factors outside our control. We reserve the right to modify or discontinue the Service at any time without notice."],
+      paras: ["Alteriq is provided on an as-is and as-available basis. We do not guarantee 100% uptime. The Service may be temporarily unavailable due to maintenance, updates, or factors outside our control. We reserve the right to modify or discontinue the Service at any time without notice."],
       items: [] as string[],
     },
     {
@@ -43,12 +43,12 @@ export default function TermsPage() {
     },
     {
       title: "7. Disclaimer of Warranties",
-      paras: ["The Service is provided without warranties of any kind, express or implied, including but not limited to merchantability, fitness for a particular purpose, or non-infringement. Alterio does not warrant that conversion output will be perfectly accurate or maintain 100% fidelity in all cases."],
+      paras: ["The Service is provided without warranties of any kind, express or implied, including but not limited to merchantability, fitness for a particular purpose, or non-infringement. Alteriq does not warrant that conversion output will be perfectly accurate or maintain 100% fidelity in all cases."],
       items: [] as string[],
     },
     {
       title: "8. Limitation of Liability",
-      paras: ["To the maximum extent permitted by applicable law, Alterio shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of the Service, including loss of data, loss of profits, or any other damages even if advised of the possibility of such damages."],
+      paras: ["To the maximum extent permitted by applicable law, Alteriq shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of the Service, including loss of data, loss of profits, or any other damages even if advised of the possibility of such damages."],
       items: [] as string[],
     },
     {
@@ -73,7 +73,7 @@ export default function TermsPage() {
             Simple, fair <span className="gradient-brand-text">terms</span>
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mb-4">
-            By using Alterio you agree to these terms. We have kept them short and human-readable.
+            By using Alteriq you agree to these terms. We have kept them short and human-readable.
           </p>
           <p className="text-xs text-muted-foreground">Last updated: June 2026</p>
         </div>
@@ -83,7 +83,7 @@ export default function TermsPage() {
         <div className="p-6 sm:p-8 rounded-3xl bg-primary/5 border border-primary/20 mb-12">
           <p className="text-foreground text-sm sm:text-base leading-relaxed">
             <strong className="text-[var(--link)] font-bold">TL;DR &mdash; </strong>
-            Use Alterio for legal file conversions. Do not abuse the service. We provide it as-is with no warranty. That is basically it.
+            Use Alteriq for legal file conversions. Do not abuse the service. We provide it as-is with no warranty. That is basically it.
           </p>
         </div>
 

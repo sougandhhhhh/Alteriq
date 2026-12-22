@@ -27,7 +27,7 @@ export default function Navbar() {
           {/* Logo */}
           <div className="flex items-center gap-8">
             <Link href="/" className="flex items-center text-xl font-extrabold tracking-tight select-none">
-              <span className="text-foreground">Alter<span className="gradient-brand-text">io</span></span>
+              <span className="text-foreground">Alter<span className="gradient-brand-text">iq</span></span>
             </Link>
           </div>
 

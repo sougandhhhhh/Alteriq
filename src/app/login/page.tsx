@@ -55,10 +55,10 @@ export default function LoginPage() {
           {/* Header branding */}
           <div className="text-center mb-8">
             <Link href="/" className="text-2xl font-black tracking-tight select-none">
-              <span className="text-foreground">Alter<span className="gradient-brand-text">io</span></span>
+              <span className="text-foreground">Alter<span className="gradient-brand-text">iq</span></span>
             </Link>
             <h1 className="text-lg font-bold text-foreground mt-4">
-              {isLogin ? "Welcome back to Alterio" : "Create your student account"}
+              {isLogin ? "Welcome back to Alteriq" : "Create your student account"}
             </h1>
             <p className="text-xs text-muted-foreground mt-1 font-medium">
               {isLogin ? "Sign in to manage your conversions." : "Sign up to track and access files from any device."}

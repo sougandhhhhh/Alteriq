@@ -221,7 +221,7 @@ export default function SettingsPage() {
                   </div>
 
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    Integrate the Alterio processing backend directly with your Python homework scripts or document pipelines. Refer to our API integration guide.
+                    Integrate the Alteriq processing backend directly with your Python homework scripts or document pipelines. Refer to our API integration guide.
                   </p>
 
                   <div className="space-y-3">

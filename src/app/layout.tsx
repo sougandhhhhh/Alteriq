@@ -22,22 +22,22 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://converto2026.vercel.app"),
-  title: "Alterio",
+  title: "Alteriq",
   description: "Transform your documents with zero fidelity loss. Convert PDFs, images, spreadsheets, and more.",
   icons: {
     icon: "/logo.svg",
   },
   openGraph: {
-    title: "Alterio",
+    title: "Alteriq",
     description: "Transform your documents with zero fidelity loss. Convert PDFs, images, spreadsheets, and more.",
     url: "https://converto2026.vercel.app",
-    siteName: "Alterio",
+    siteName: "Alteriq",
     images: [{ url: "/logo.svg", width: 512, height: 512 }],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Alterio",
+    title: "Alteriq",
     description: "Transform your documents with zero fidelity loss. Convert PDFs, images, spreadsheets, and more.",
     images: ["/logo.svg"],
   },
