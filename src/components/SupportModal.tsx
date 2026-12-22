@@ -5,7 +5,7 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 export const SUPPORT_STORAGE_KEY = "converto_support_last_shown";
 export const SUPPORT_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 export const UPI_ID = "sougandhkp@slc";
-export const UPI_LINK = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent("Sougandh K P")}&cu=INR`;
+export const UPI_LINK = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent("Sougandh K P")}&cu=INR`;
 
 export function openSupportModal() {
   if (typeof window !== "undefined") {
@@ -167,8 +167,13 @@ export default function SupportModal() {
             Saved you some time? A small treat keeps the conversions coming. Always optional, always appreciated.
           </p>
 
-          {/* Cropped 4K UPI QR */}
-          <div className="mt-4 rounded-[12px] border-2 border-[#111111] dark:border-[#F4F1EA] bg-white p-2">
+          {/* Cropped 4K UPI QR — click to launch any installed UPI app */}
+          <a
+            href={UPI_LINK}
+            aria-label={`Click to pay ${UPI_ID} with any UPI app`}
+            title="Click to pay with any UPI app"
+            className="mt-4 block cursor-pointer rounded-[12px] border-2 border-[#111111] dark:border-[#F4F1EA] bg-white p-2 transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D]"
+          >
             <img
               src="/upi-qr.png"
               alt={`UPI QR code for ${UPI_ID}`}
@@ -177,7 +182,7 @@ export default function SupportModal() {
               className="h-[168px] w-[168px] object-contain"
               style={{ imageRendering: "pixelated" }}
             />
-          </div>
+          </a>
 
           {/* UPI ID copy row */}
           <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-[#111111]/25 dark:border-[#F4F1EA]/25 px-3 py-1.5 text-xs">
@@ -196,12 +201,10 @@ export default function SupportModal() {
           {/* UPI app payment button */}
           <a
             href={UPI_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="glass-button mt-4 w-full rounded-[12px] px-3 py-3 text-center transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D]"
+            className="glass-button mt-4 flex w-full flex-col items-center justify-center rounded-[12px] px-3 py-3 text-center transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D] cursor-pointer"
           >
-            <span className="mb-2 block text-sm font-bold text-[#111111]">
-              Pay by any UPI app
+            <span className="mb-2 block text-sm font-bold text-[#111111] dark:text-[#F4F1EA]">
+              Click to Pay by Any UPI App
             </span>
             <UpiLogos />
           </a>

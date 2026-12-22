@@ -2,9 +2,9 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Sun, Moon, HelpCircle, X } from "lucide-react";
+import { Sun, Moon, Heart, HelpCircle, X } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
-import SupportModal from "@/components/SupportModal";
+import SupportModal, { openSupportModal } from "@/components/SupportModal";
 import { AnimatePresence, motion } from "framer-motion";
 
 export default function Navbar() {
@@ -35,6 +35,22 @@ export default function Navbar() {
 
           {/* Right side controls */}
           <div className="flex items-center gap-2">
+            {/* Support */}
+            <button
+              type="button"
+              onClick={openSupportModal}
+              className="glass-button group touch-target inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold text-muted-foreground hover:text-[var(--link)] transition-all focus:outline-none cursor-pointer"
+              aria-label="Support Alteriq"
+              title="Support Alteriq"
+            >
+              <Heart
+                size={15}
+                aria-hidden="true"
+                className="fill-transparent text-[var(--link)] transition-all duration-200 group-hover:fill-current group-hover:scale-110 group-focus-visible:fill-current group-active:fill-current group-active:scale-95"
+              />
+              <span className="hidden sm:inline">Support</span>
+            </button>
+
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
