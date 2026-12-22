@@ -1,126 +1,129 @@
-// @ts-nocheck
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { NextRequest } from 'next/server';
-import { POST } from '../src/app/api/convert/route';
-import { marked } from 'marked';
-import sharp from 'sharp';
+import { describe, it, beforeEach, afterEach } from "node:test";
+import assert from "node:assert/strict";
+import { NextRequest } from "next/server";
+import { POST } from "../src/app/api/convert/route.ts";
 
-// Mock sharp
-vi.mock('sharp', () => {
-  return {
-    default: vi.fn(() => ({
-      metadata: vi.fn(() => Promise.resolve({ width: 100, height: 100 }))
-    }))
-  };
-});
+describe("Conversion API (/api/convert)", () => {
+  const originalFetch = globalThis.fetch;
+  const originalBackendUrl = process.env.CONVERTO_BACKEND_URL;
+  const originalFallbackBackendUrl = process.env.BACKEND_URL;
+  const originalNodeEnv = process.env.NODE_ENV;
 
-// Mock pdfkit
-vi.mock('pdfkit', () => {
-  return {
-    default: vi.fn().mockImplementation(() => {
-      return {
-        on: vi.fn((event, callback) => {
-          if (event === 'data') {
-            callback(Buffer.from('chunk'));
-          }
-          if (event === 'end') {
-            process.nextTick(callback);
-          }
-        }),
-        image: vi.fn(),
-        end: vi.fn()
-      };
-    })
-  };
-});
-
-// Mock marked
-vi.mock('marked', () => {
-  return {
-    marked: {
-      parse: vi.fn((text) => `<h1>${text}</h1>`)
-    }
-  };
-});
-
-describe('Conversion API', () => {
-  const mockFetch = vi.fn();
-  
   beforeEach(() => {
-    global.fetch = mockFetch;
-    mockFetch.mockResolvedValue({
-      ok: true,
-      arrayBuffer: () => Promise.resolve(new ArrayBuffer(8)),
-      text: () => Promise.resolve('ok')
-    });
-    vi.clearAllMocks();
-    process.env.GOTENBERG_URL = 'http://localhost:3020';
+    process.env.CONVERTO_BACKEND_URL = "http://backend.test";
+    delete process.env.BACKEND_URL;
+    (process.env as Record<string, string | undefined>).NODE_ENV = "test";
   });
 
   afterEach(() => {
-    vi.resetAllMocks();
+    globalThis.fetch = originalFetch;
+    if (originalBackendUrl === undefined) {
+      delete process.env.CONVERTO_BACKEND_URL;
+    } else {
+      process.env.CONVERTO_BACKEND_URL = originalBackendUrl;
+    }
+    if (originalFallbackBackendUrl === undefined) {
+      delete process.env.BACKEND_URL;
+    } else {
+      process.env.BACKEND_URL = originalFallbackBackendUrl;
+    }
+    (process.env as Record<string, string | undefined>).NODE_ENV = originalNodeEnv;
   });
 
-  const createRequest = (format: string, size: number = 1000) => {
+  function createRequest(fields: Record<string, string | File>) {
     const formData = new FormData();
-    const file = new File([new ArrayBuffer(size)], `test${format}`, { type: 'application/octet-stream' });
-    formData.append('file', file);
-    formData.append('format', format);
-
-    return new NextRequest('http://localhost/api/convert', {
-      method: 'POST',
-      body: formData
+    for (const [k, v] of Object.entries(fields)) {
+      formData.append(k, v);
+    }
+    return new NextRequest("http://localhost/api/convert", {
+      method: "POST",
+      body: formData,
     });
-  };
+  }
 
-  it('routes .docx to libreoffice documents endpoint', async () => {
-    const req = createRequest('.docx');
-    await POST(req);
-    expect(mockFetch).toHaveBeenCalledWith(
-      'http://localhost:3020/forms/libreoffice/convert',
-      expect.any(Object)
+  it("returns 400 when required parameters are missing", async () => {
+    const req = createRequest({ format: ".pdf" });
+    const res = await POST(req);
+    assert.equal(res.status, 400);
+    const body = await res.json();
+    assert.equal(body.error, "Conversion failed");
+  });
+
+  it("returns 413 when uploaded file exceeds 4.5 MB", async () => {
+    const oversized = new File([new Uint8Array(5 * 1024 * 1024)], "big.pdf", {
+      type: "application/pdf",
+    });
+    const req = createRequest({ file: oversized, format: ".pdf", to: ".docx" });
+    const res = await POST(req);
+    assert.equal(res.status, 413);
+  });
+
+  it("proxies upload -> convert -> status -> download through backend", async () => {
+    const calls: string[] = [];
+    globalThis.fetch = (async (input: URL | RequestInfo) => {
+      const url = String(input);
+      calls.push(url);
+      if (url.endsWith("/api/upload")) {
+        return new Response(JSON.stringify({ file_id: "abc-123" }), { status: 200 });
+      }
+      if (url.includes("/api/convert?")) {
+        return new Response(JSON.stringify({ task_id: "task-99" }), { status: 200 });
+      }
+      if (url.endsWith("/api/status/task-99")) {
+        return new Response(JSON.stringify({ status: "SUCCESS" }), { status: 200 });
+      }
+      if (url.endsWith("/api/download/task-99")) {
+        return new Response(new Uint8Array([0x50, 0x4b, 0x03, 0x04]), {
+          status: 200,
+          headers: { "content-disposition": 'attachment; filename="sample.docx"' },
+        });
+      }
+      return new Response("not found", { status: 404 });
+    }) as typeof fetch;
+
+    const file = new File([new Uint8Array([0x25, 0x50, 0x44, 0x46])], "sample.pdf", {
+      type: "application/pdf",
+    });
+    const req = createRequest({ file, format: ".pdf", to: "docx", quality: "high" });
+    const res = await POST(req);
+
+    assert.equal(res.status, 200);
+    assert.equal(
+      res.headers.get("content-type"),
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
     );
+    assert.equal(res.headers.get("content-disposition"), 'attachment; filename="sample.docx"');
+    assert.equal(calls.length, 4);
+    assert.ok(calls[1].includes("file_id=abc-123"));
+    assert.ok(calls[1].includes("target_ext=.docx"));
+    assert.ok(calls[1].includes("quality=high"));
   });
 
-  it('routes .xlsx to libreoffice spreadsheets endpoint', async () => {
-    const req = createRequest('.xlsx');
-    await POST(req);
-    expect(mockFetch).toHaveBeenCalledWith(
-      'http://localhost:3020/forms/libreoffice/convert',
-      expect.any(Object)
-    );
+  it("returns 500 in production when backend URL points to localhost and fallback fails", async () => {
+    process.env.CONVERTO_BACKEND_URL = "http://localhost:8000";
+    (process.env as Record<string, string | undefined>).NODE_ENV = "production";
+
+    const invalidPdf = new File([new Uint8Array([1, 2, 3])], "bad.pdf", {
+      type: "application/pdf",
+    });
+    const req = createRequest({ file: invalidPdf, format: "PDF", to: "DOCX" });
+    const res = await POST(req);
+
+    assert.equal(res.status, 500);
+    const body = await res.json();
+    assert.match(body.details, /CONVERTO_BACKEND_URL/);
   });
 
-  it('routes .pptx to libreoffice presentations endpoint', async () => {
-    const req = createRequest('.pptx');
-    await POST(req);
-    expect(mockFetch).toHaveBeenCalledWith(
-      'http://localhost:3020/forms/libreoffice/convert',
-      expect.any(Object)
-    );
-  });
+  it("returns 502 when backend upload fails", async () => {
+    globalThis.fetch = (async () =>
+      new Response(JSON.stringify({ detail: "Upload rejected" }), { status: 500 })) as typeof fetch;
 
-  it('routes .md to chromium html endpoint after marked', async () => {
-    const req = createRequest('.md');
-    await POST(req);
-    expect(marked.parse).toHaveBeenCalled();
-    expect(mockFetch).toHaveBeenCalledWith(
-      'http://localhost:3020/forms/chromium/convert/html',
-      expect.any(Object)
-    );
-  });
+    const file = new File([new Uint8Array([1, 2, 3])], "doc.txt", { type: "text/plain" });
+    const req = createRequest({ file, format: ".txt", to: ".pdf" });
+    const res = await POST(req);
 
-  it('uses sharp and pdfkit for .png and does not call Gotenberg', async () => {
-    const req = createRequest('.png');
-    await POST(req);
-    expect(sharp).toHaveBeenCalled();
-    expect(mockFetch).not.toHaveBeenCalled();
-  });
-
-  it('returns 413 error if file is over 50MB', async () => {
-    const size = 51 * 1024 * 1024; // 51MB
-    const req = createRequest('.docx', size);
-    const response = await POST(req);
-    expect(response.status).toBe(413);
+    assert.equal(res.status, 502);
+    const body = await res.json();
+    assert.equal(body.details, "Upload rejected");
   });
 });

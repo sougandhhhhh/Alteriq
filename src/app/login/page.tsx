@@ -54,7 +54,8 @@ export default function LoginPage() {
           
           {/* Header branding */}
           <div className="text-center mb-8">
-            <Link href="/" className="text-2xl font-black tracking-tight select-none">
+            <Link href="/" className="inline-flex items-center gap-2.5 text-2xl font-black tracking-tight select-none">
+              <img src="/logo.png" alt="Alteriq logo" width={36} height={36} className="h-9 w-9 rounded-lg object-cover border border-border/30" />
               <span className="text-foreground">Alter<span className="gradient-brand-text">iq</span></span>
             </Link>
             <h1 className="text-lg font-bold text-foreground mt-4">

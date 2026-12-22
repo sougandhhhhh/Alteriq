@@ -144,8 +144,10 @@ async function waitForConversion(taskId: string, backendApiBase: string): Promis
 }
 
 async function tryDirectConversion(file: File, fromExt: string, toExt: string): Promise<Buffer | null> {
+  const from = normalizeExt(fromExt);
+  const to = normalizeExt(toExt);
   // PDF → DOCX: extract text with pdf-parse and build a DOCX with the docx library
-  if (fromExt === ".pdf" && toExt === ".docx") {
+  if (from === ".pdf" && to === ".docx") {
     try {
       const pdfParse = (await import("pdf-parse")).default;
       const arrayBuffer = await file.arrayBuffer();
