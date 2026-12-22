@@ -28,7 +28,7 @@ export default function Footer() {
               <span className="text-foreground">Conver<span className="gradient-brand-text">to</span></span>
             </Link>
             <p className="text-xs text-muted-foreground leading-snug max-w-[260px]">
-              Your documents, converted. Quality unchanged.
+              Switch formats without the mess.
             </p>
           </div>
 
