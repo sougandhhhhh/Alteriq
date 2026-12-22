@@ -1,3 +1,5 @@
+import { isEngineSupported, normalizeExt } from "@/engines";
+
 export type ConversionMode = "client" | "server";
 
 export interface TierInfo {
@@ -8,30 +10,17 @@ export interface TierInfo {
   cons: string[];
 }
 
-const IMAGE_EXTS = [".jpg", ".jpeg", ".png", ".webp", ".gif", ".heic", ".avif"];
-const TEXT_EXTS = [".txt", ".html", ".csv", ".json", ".xml"];
+/**
+ * Single source of truth derived from `src/engines` registry.
+ * Note: compressed/scanned PDF extractions (other than PDF -> ZIP) stay on server by default
+ * until a full `pdfjs-dist` worker is bundled.
+ */
 export function getConversionMode(from: string, to: string): ConversionMode {
-  const f = from.toLowerCase();
-  const t = to.toLowerCase();
+  const f = normalizeExt(from);
+  const t = normalizeExt(to);
 
-  // Image ↔ Image (any image format)
-  if (IMAGE_EXTS.includes(f) && IMAGE_EXTS.includes(t)) return "client";
-  // Image → PDF
-  if (IMAGE_EXTS.includes(f) && t === ".pdf") return "client";
-  // TXT → any text format, PDF, or DOCX
-  if (f === ".txt" && [...TEXT_EXTS, ".pdf", ".docx"].includes(t)) return "client";
-  // DOCX → TXT/HTML
-  if (f === ".docx" && [".txt", ".html"].includes(t)) return "client";
-  // XLSX → CSV/JSON/XML/TXT/HTML
-  if (f === ".xlsx" && [".csv", ".json", ".xml", ".txt", ".html"].includes(t)) return "client";
-  // CSV/JSON/XML/HTML → other text formats
-  if (["csv", ".csv", ".json", ".xml", ".html"].includes(f) && TEXT_EXTS.includes(t)) return "client";
-  // HTML → PDF
-  if (f === ".html" && t === ".pdf") return "client";
-  // MD → HTML, PDF, TXT
-  if (f === ".md" && [".html", ".pdf", ".txt"].includes(t)) return "client";
-
-  return "server";
+  if (f === ".pdf" && t !== ".zip") return "server";
+  return isEngineSupported(f, t) ? "client" : "server";
 }
 
 export function getTierInfo(from: string, to: string): TierInfo {
