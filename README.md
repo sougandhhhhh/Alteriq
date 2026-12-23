@@ -1,48 +1,39 @@
-# Converto — Universal File Converter
+# Alteriq
 
-Convert anything, to anything. **Next.js 16** platform supporting **68+ format conversions** with zero file retention. Features a **dual architecture**: client-side conversions run entirely in your browser, while complex conversions use server-side professional engines.
+> File conversion, without compromise.
+
+Fast, private file converter built with **Next.js 16**, **React 19**, **WebAssembly**, and **Web Workers**. Conversions run **100% in your browser** — your files never leave your device.
 
 ---
 
-## Features
+## Highlights
 
-- **68+ Conversion Formats** — PDF, DOCX, PPTX, XLSX, images (JPG, PNG, WEBP, HEIC, AVIF, GIF), TXT, HTML, MD, CSV, JSON, XML, ZIP, ODT, ODS and more
-- **Dual Processing Architecture** — Tier 1 conversions (images, text, DOCX->TXT, XLSX->CSV/JSON) run in your browser using Canvas, WASM, and JavaScript. No upload required.
-- **Server-Side Engine** — LibreOffice, Camelot (table extraction), OCRmyPDF, pdf-lib for complex conversions
-- **Async Processing** — Celery + Redis for background conversion jobs with real-time status polling
-- **Privacy First** — Zero-retention policy. Files processed in-memory, purged after conversion. Browser-mode files never leave your device.
-- **Dark/Light Theme** — Smooth transitions with persistent preference
-- **Responsive UI** — Mobile-first with Framer Motion animations
-- **Developer Links** — Quick access to LinkedIn, GitHub, Discord, Email, and Website
+- **100% Browser-Local Conversions** — No uploads, no accounts, no file retention. Verify directly in your browser Network tab.
+- **Dedicated Web Workers & Local WASM** — Codecs and workers are copied locally at build time (`scripts/copy-assets.mjs`), with zero runtime CDN calls.
+- **Single Conversion Registry** — Every supported pair in the UI comes from `src/converters/registry.ts`; unsupported pairs (including HEIC output) are hidden.
+- **Smart Validation & Safety Limits** — Magic-byte + extension detection, file size caps, pixel-dimension limits for images, animated GIF first-frame notice, and batch concurrency capped at 2 to avoid tab out-of-memory crashes.
+- **Frosted Glass UI & Animated Theme Wipe** — Dark/light theme toggle with a side-to-side View Transition wipe, fill hover effect, and mobile-friendly drag-and-drop queue.
+- **Optional Hardened Server Backend** — Permissive-only FastAPI + internal-only Gotenberg stack (with Malayalam fonts) for server-side Office, OCR, and table extraction routes.
 
 ---
 
 ## Tech Stack
 
-**Frontend**
-- [Next.js 16.2.6](https://nextjs.org/) (App Router)
-- [React 19.2](https://react.dev/)
-- [Tailwind CSS v4](https://tailwindcss.com/)
-- [Framer Motion](https://motion.dev/) — animations
-- [Lucide React](https://lucide.dev/) — icons
-- [Zod](https://zod.dev/) — schema validation
+**Frontend (Browser-Only Core)**
+- [Next.js 16](https://nextjs.org/) (App Router) + [React 19](https://react.dev/) + TypeScript
+- [Tailwind CSS v4](https://tailwindcss.com/) + [Framer Motion](https://motion.dev/) + [Lucide React](https://lucide.dev/)
+- [jSquash](https://github.com/jamsinclair/jSquash) (`@jsquash/jpeg`, `@jsquash/png`, `@jsquash/webp`, `@jsquash/avif`) — WASM image codecs
+- [heic-to](https://github.com/hoppergee/heic-to) (`LGPL-3.0`, lazy-loaded) — HEIC decoding
+- [gifenc](https://github.com/mattdesl/gifenc) & [gifuct-js](https://github.com/matt-way/gifuct-js) — GIF encoding/decoding
+- [pdfjs-dist](https://github.com/mozilla/pdf.js) & [@cantoo/pdf-lib](https://github.com/cantoo/pdf-lib) — PDF reading, rendering & writing
+- [SheetJS](https://cdn.sheetjs.com/) (`xlsx` `0.20.3`) — spreadsheet conversions
+- [mammoth](https://github.com/mwilliamson/mammoth.js) & [docx](https://github.com/dolanmiu/docx) — DOCX read/write
+- [JSZip](https://github.com/Stuk/jszip), [marked](https://github.com/markedjs/marked), [DOMPurify](https://github.com/cure53/DOMPurify)
 
-**Backend**
-- [FastAPI](https://fastapi.tiangolo.com/) (Python 3.10)
-- [Celery](https://docs.celeryq.dev/) — async task queue
-- [Redis](https://redis.io/) — message broker & result backend
-- [LibreOffice](https://www.libreoffice.org/) — headless document rendering
-- [Gotenberg 8](https://gotenberg.dev/) — PDF generation service
-- [Pandoc](https://pandoc.org/) — document format conversion
-- Tesseract OCR + EasyOCR — optical character recognition
-- pdfplumber / Camelot — PDF table extraction
-- Pillow / Sharp / libheif — image processing
-
-**Client-Side Libraries**
-- [pdf-lib](https://pdf-lib.js.org/) — PDF manipulation in browser
-- [libheif-js](https://github.com/strukturag/libheif) — HEIC decoding
-- [gif.js](https://github.com/jnordberg/gif.js) — GIF encoding
-- [avif-wasm](https://github.com/nickkuk/avif-wasm) — AVIF encoding
+**Optional Server Backend (`backend/`)**
+- [FastAPI](https://fastapi.tiangolo.com/) (Python 3.11, non-root `appuser`, `read_only: true` container)
+- [Gotenberg 8](https://gotenberg.dev/) on an `internal: true` Docker network with Malayalam fonts (`fonts-noto-core`, `fonts-lohit-mlym`)
+- [OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF) (`--output-type pdf --optimize 0`), [pdfplumber](https://github.com/jsvine/pdfplumber), [Poppler](https://poppler.freedesktop.org/), [Pandoc](https://pandoc.org/), `python-docx`, `python-pptx`, `openpyxl`, `Pillow`
 
 ---
 
@@ -51,95 +42,59 @@ Convert anything, to anything. **Next.js 16** platform supporting **68+ format c
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/) 20+
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (optional — needed for backend services)
 - [Git](https://git-scm.com/)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) *(optional — only for `backend/`)*
 
-### Setup
+### Run the Frontend
 
 ```bash
-# Clone the repository
-git clone https://github.com/sougandhhhhh/Converto.git
-cd converto
-
-# Install dependencies
+git clone https://github.com/sougandhhhhh/Alteriq.git
+cd Alteriq
 npm install
-
-# Run the development server
 npm run dev
 ```
 
-Open **[http://localhost:3000](http://localhost:3000)**
+Open **[http://localhost:3000](http://localhost:3000)**. `predev` and `prebuild` automatically copy version-matched `pdf.worker.min.mjs`, local jSquash `.wasm` files, and the `heic-to` license notice into `public/`.
 
-> Many formats convert in-browser without any backend. For server-side conversions, start Docker services.
-
-### With Backend (Docker)
+### Run the Optional Backend (Docker)
 
 ```bash
-# Start backend services (Docker required)
-docker compose up -d
-
-npm run dev
+docker compose up --build -d
 ```
 
----
-
-## Deployment
-
-Converto is deployed on **Vercel** with optional backend on **Render**:
-
-| Component | Platform | Service |
-|-----------|----------|---------|
-| Frontend (Next.js) | Vercel | converto2026.vercel.app |
-| Backend API (FastAPI) | Render | `backend` |
-| Celery Worker | Render | `worker` |
-| PDF Engine (Gotenberg) | Hugging Face Spaces | Docker Space |
-| Redis | Render | `redis` |
+See [backend/.env.example](backend/.env.example) for `ALLOWED_ORIGINS`, file/page limits, concurrency, timeouts, and rate limiting.
 
 ---
 
 ## Project Structure
 
-```
+```text
+public/
+  logo.png, logo-dark.png    Transparent Alteriq logo (light & dark variants)
+  support-icon.png           Support jar icon
+  workers/                   Version-matched pdf.js worker (copied at build)
+  wasm/                      Local jSquash WASM codecs (no runtime CDN calls)
+  licenses/                  heic-to LGPL-3.0 license notice
+
+scripts/
+  copy-assets.mjs            Copies local worker, WASM, and license files
+
 src/
-  app/           Next.js App Router pages & API routes
-  components/    Shared UI components (Navbar, Footer, ThemeProvider)
-  hooks/         Custom React hooks
-  lib/           Utility functions
-  server/        tRPC server logic
+  app/                       Next.js App Router pages (/, /tools, /convert/[format], ...)
+  components/                Navbar, Footer, ThemeProvider, SupportModal
+  converters/                Single registry + lazy-loaded converter families & workers
+  hooks/                     useClientConvert (progress, cancel, notices)
 
 backend/
-  Dockerfile         FastAPI server image
-  Dockerfile.worker  Celery worker image
-  requirements.txt   Python dependencies
-  app/
-    main.py          FastAPI entrypoint
-    api/routes.py    REST endpoints
-    engine/          Conversion pipeline handlers (PDF, Office, Image, Text)
-    tasks.py         Celery background tasks
-    utils/           File management & validation
+  Dockerfile                 Non-root FastAPI + Poppler + Pandoc + OCRmyPDF + Malayalam fonts
+  Dockerfile.gotenberg       Gotenberg 8 + Malayalam fonts (internal network only)
+  app/                       FastAPI routes, security validators, conversion services
 ```
 
 ---
 
-## Environment Variables
+## Attribution & Licenses
 
-```env
-# Gotenberg rendering engine URL
-GOTENBERG_URL=http://localhost:3020
-NEXT_PUBLIC_GOTENBERG_URL=http://localhost:3020
-
-# Redis (for Celery backend)
-REDIS_URL=redis://localhost:6379/0
-
-# File storage limits
-UPLOAD_DIR=/tmp/converto/uploads
-OUTPUT_DIR=/tmp/converto/outputs
-MAX_FILE_SIZE_MB=50
-FILE_RETENTION_MINUTES=30
-```
-
----
-
-## License
-
-MIT
+- **Code:** MIT
+- **HEIC decoding:** `heic-to` is licensed under **LGPL-3.0** (full notice bundled at `/licenses/heic-to-LGPL-3.0.txt`).
+- **Support icon:** Donation icon by **Made by Made** from [The Noun Project](https://thenounproject.com/icon/donation-1148967/).

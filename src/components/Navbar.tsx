@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Sun, Moon, LifeBuoy, HelpCircle, X } from "lucide-react";
+import { Sun, Moon, HelpCircle, X } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 import SupportModal, { openSupportModal } from "@/components/SupportModal";
 import { AnimatePresence, motion } from "framer-motion";
@@ -43,7 +43,14 @@ export default function Navbar() {
               aria-label="Support Alteriq"
               title="Support Alteriq"
             >
-              <LifeBuoy size={18} aria-hidden="true" />
+              <img
+                src="/support-icon.png"
+                alt=""
+                aria-hidden="true"
+                width={20}
+                height={20}
+                className="h-5 w-5 object-contain dark:invert opacity-85 hover:opacity-100 transition-opacity"
+              />
             </button>
 
             {/* Theme Toggle */}
