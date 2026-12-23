@@ -136,14 +136,29 @@ export async function convertVideo(
   options?.onProgress?.(4, "Preparing video");
   assertNotAborted(options?.signal);
 
-  const bytes = await runFfmpeg(
-    file,
-    from,
-    target,
-    buildVideoArgs(from, target, quality),
-    options,
-    { start: 6, end: 95 }
-  );
+  let bytes: Uint8Array;
+  try {
+    bytes = await runFfmpeg(
+      file,
+      from,
+      target,
+      buildVideoArgs(from, target, quality),
+      options,
+      { start: 6, end: 95 }
+    );
+  } catch (err) {
+    if (
+      (target === "mp3" || target === "wav") &&
+      err instanceof ConverterError &&
+      /Output file #0 does not contain any stream/i.test(err.message)
+    ) {
+      throw new ConverterError(
+        "CONVERSION_FAILED",
+        `No audio track was found in this ${from.toUpperCase()} file, so it cannot be converted to ${target.toUpperCase()}.`
+      );
+    }
+    throw err;
+  }
 
   options?.onProgress?.(100, "Done");
   return {

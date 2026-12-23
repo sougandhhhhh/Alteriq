@@ -280,7 +280,10 @@ export default function ConvertPage() {
   // Process batch queue with concurrency = 2 (prevents mobile/tab OOM)
   const activeToStart = useMemo(() => {
     if (!batchRunning) return new Set<string>();
-    const convertingCount = queue.filter((i) => i.status === "converting").length;
+    const convertingCount = queue.filter(
+      (i) =>
+        i.status === "converting" || (i.status === "idle" && startedIds.has(i.id))
+    ).length;
     const slots = Math.max(0, BATCH_CONCURRENCY - convertingCount);
     const nextIds = queue
       .filter((i) => i.status === "idle" && !startedIds.has(i.id))
@@ -387,8 +390,10 @@ export default function ConvertPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-green-800/10 dark:bg-green-400/15 border border-green-800/25 dark:border-green-400/30 text-[11px] font-bold text-green-800 dark:text-green-400 mb-3">
-              <Monitor size={12} /> 100% In-Browser &bull; Files never leave your device
+            <div className="glass-button no-glow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wide text-foreground/85 mb-3">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 shrink-0" aria-hidden="true" />
+              <Monitor size={12} className="text-foreground/70 shrink-0" />
+              <span>100% In-Browser &bull; Files never leave your device</span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
               {entry.from.toUpperCase()} <span className="gradient-brand-text">→</span>{" "}
