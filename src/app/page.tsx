@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -67,6 +67,14 @@ const TOTAL_PAIRS = listAllPairs().length;
 export default function HomePage() {
   const router = useRouter();
   const [activeFormat, setActiveFormat] = useState<SourceFormat | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, []);
 
   const activeConfig = SOURCE_FORMATS.find((f) => f.id === activeFormat) ?? null;
 

@@ -97,4 +97,4 @@ backend/
 
 - **Code:** MIT
 - **HEIC decoding:** `heic-to` is licensed under **LGPL-3.0** (full notice bundled at `/licenses/heic-to-LGPL-3.0.txt`).
-- **Support icon:** Donation icon by **Made by Made** from [The Noun Project](https://thenounproject.com/icon/donation-1148967/).
+- **Support icon:** Donation icon by **Suwarjo** from [The Noun Project](https://thenounproject.com/).

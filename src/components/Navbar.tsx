@@ -39,17 +39,18 @@ export default function Navbar() {
             <button
               type="button"
               onClick={openSupportModal}
-              className="glass-button touch-target rounded-full p-2 text-muted-foreground hover:text-[var(--link)] transition-all focus:outline-none cursor-pointer"
+              className="support-icon-btn group touch-target rounded-full p-2 text-foreground focus:outline-none cursor-pointer"
               aria-label="Support Alteriq"
               title="Support Alteriq"
             >
+              <span className="support-heart-fill" aria-hidden="true" />
               <img
                 src="/support-icon.png"
                 alt=""
                 aria-hidden="true"
                 width={20}
                 height={20}
-                className="h-5 w-5 object-contain dark:invert opacity-85 hover:opacity-100 transition-opacity"
+                className="relative z-10 h-5 w-5 object-contain dark:invert transition-transform duration-200 group-hover:scale-110"
               />
             </button>
 
