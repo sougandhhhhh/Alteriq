@@ -7,7 +7,6 @@ import {
   X,
   ArrowRight,
   ChevronRight,
-  Star,
   ArrowUpRight,
 } from "lucide-react";
 import {
@@ -23,6 +22,29 @@ import { SOURCE_FORMATS, listAllPairs } from "@/converters/registry";
 import type { SourceFormat } from "@/converters/types";
 
 const TOTAL_PAIRS = listAllPairs().length;
+
+/** The 12 most commonly used source formats shown as cards; the rest live in a dropdown. */
+const FEATURED_FORMAT_IDS = [
+  "pdf",
+  "jpg",
+  "png",
+  "docx",
+  "heic",
+  "webp",
+  "mp4",
+  "mp3",
+  "xlsx",
+  "txt",
+  "html",
+  "md",
+] as const;
+const FEATURED_FORMAT_SET = new Set<string>(FEATURED_FORMAT_IDS);
+const FEATURED_FORMATS = FEATURED_FORMAT_IDS.map((id) =>
+  SOURCE_FORMATS.find((format) => format.id === id)
+).filter((format): format is (typeof SOURCE_FORMATS)[number] => Boolean(format));
+const OTHER_FORMATS = SOURCE_FORMATS.filter(
+  (format) => !FEATURED_FORMAT_SET.has(format.id)
+);
 
 export default function HomePage() {
   const router = useRouter();
@@ -118,10 +140,9 @@ export default function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {SOURCE_FORMATS.map((fmt) => {
+          {FEATURED_FORMATS.map((fmt) => {
             const visual = getFormatVisual(fmt.id);
             const Icon = visual.icon;
-            const isPopular = fmt.id === "pdf";
             return (
               <motion.button
                 whileHover={{ y: -4 }}
@@ -136,7 +157,12 @@ export default function HomePage() {
 
                 <div className="w-full flex items-end justify-between mt-auto">
                   <div>
-                    <h3 className="text-xl font-bold tracking-tight text-foreground mb-1">{fmt.label}</h3>
+                    <h3 className="text-xl font-bold tracking-tight text-foreground mb-1">
+                      {fmt.label}
+                      <span className="ml-1.5 align-middle font-mono text-[11px] font-semibold text-muted-foreground">
+                        .{fmt.id}
+                      </span>
+                    </h3>
                     <p className="text-xs text-muted-foreground font-medium">
                       {fmt.targets.length} {fmt.targets.length === 1 ? "target" : "targets"} available
                     </p>
@@ -145,15 +171,37 @@ export default function HomePage() {
                     <ChevronRight size={15} />
                   </div>
                 </div>
-
-                {isPopular && (
-                  <span className="absolute top-4 right-4 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary/15 border border-primary/30 text-[10px] font-bold text-[var(--link)] select-none">
-                    <Star size={8} className="fill-current" /> Popular
-                  </span>
-                )}
               </motion.button>
             );
           })}
+        </div>
+
+        <div className="mt-10 flex flex-col items-center gap-2.5">
+          <label
+            htmlFor="more-formats"
+            className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground"
+          >
+            More formats
+          </label>
+          <select
+            id="more-formats"
+            defaultValue=""
+            onChange={(event) => {
+              const next = event.target.value;
+              if (next) setActiveFormat(next as SourceFormat);
+              event.target.value = "";
+            }}
+            className="glass-button w-full sm:w-72 px-4 py-3 rounded-xl text-sm font-semibold text-foreground bg-card cursor-pointer focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <option value="" disabled>
+              Choose a format…
+            </option>
+            {OTHER_FORMATS.map((fmt) => (
+              <option key={fmt.id} value={fmt.id}>
+                {fmt.label} (.{fmt.id})
+              </option>
+            ))}
+          </select>
         </div>
       </section>
 
