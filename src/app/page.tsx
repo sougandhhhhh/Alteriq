@@ -4,63 +4,23 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
-  FileText,
-  FileSpreadsheet,
-  FileImage,
-  Presentation,
-  FileCode,
-  Music,
-  Film,
   X,
-  ShieldCheck,
   ArrowRight,
-  Zap,
-  Layers,
   ChevronRight,
   Star,
   ArrowUpRight,
 } from "lucide-react";
+import {
+  getFormatVisual,
+  WasmChipMark,
+  FormatPairsMark,
+  LocalDeviceMark,
+} from "@/components/FormatBadge";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { motion, AnimatePresence } from "framer-motion";
 import { SOURCE_FORMATS, listAllPairs } from "@/converters/registry";
 import type { SourceFormat } from "@/converters/types";
-
-function getIconForFormat(id: SourceFormat) {
-  switch (id) {
-    case "pdf":
-    case "docx":
-    case "epub":
-    case "odt":
-      return FileText;
-    case "pptx":
-      return Presentation;
-    case "xlsx":
-    case "tsv":
-    case "csv":
-      return FileSpreadsheet;
-    case "txt":
-    case "md":
-    case "html":
-    case "json":
-    case "yaml":
-      return FileCode;
-    case "mp3":
-    case "wav":
-    case "ogg":
-    case "flac":
-    case "m4a":
-      return Music;
-    case "mp4":
-    case "webm":
-    case "mov":
-    case "avi":
-    case "mkv":
-      return Film;
-    default:
-      return FileImage;
-  }
-}
 
 const TOTAL_PAIRS = listAllPairs().length;
 
@@ -159,7 +119,8 @@ export default function HomePage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {SOURCE_FORMATS.map((fmt) => {
-            const Icon = getIconForFormat(fmt.id);
+            const visual = getFormatVisual(fmt.id);
+            const Icon = visual.icon;
             const isPopular = fmt.id === "pdf";
             return (
               <motion.button
@@ -167,10 +128,10 @@ export default function HomePage() {
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 key={fmt.id}
                 onClick={() => setActiveFormat(fmt.id)}
-                className="glass-button group relative flex flex-col items-start p-6 rounded-2xl hover:border-foreground/20 hover:shadow-xl hover:shadow-foreground/[0.04] text-left cursor-pointer transition-all duration-200 select-none overflow-hidden"
+                className="glass-button group relative flex flex-col items-start p-6 rounded-2xl hover:border-foreground/20 text-left cursor-pointer transition-all duration-200 select-none overflow-hidden"
               >
-                <div className="flex items-center justify-center w-12 h-12 rounded-xl border border-primary/30 bg-primary/10 mb-6 transition-all duration-300">
-                  <Icon size={20} className="text-primary" />
+                <div className={`flex items-center justify-center w-12 h-12 rounded-xl border mb-6 transition-transform duration-200 group-hover:scale-105 ${visual.tileClass}`}>
+                  <Icon size={21} className={visual.iconClass} />
                 </div>
 
                 <div className="w-full flex items-end justify-between mt-auto">
@@ -209,10 +170,10 @@ export default function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="flex flex-col justify-between p-8 rounded-3xl border border-border/40 bg-card/60 backdrop-blur-sm hover:border-foreground/10 hover:shadow-lg transition-all duration-300">
+          <div className="flex flex-col justify-between p-8 rounded-3xl border border-border/40 bg-card/60 backdrop-blur-sm hover:border-foreground/15 transition-all duration-300">
             <div>
-              <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-amber-700/10 dark:bg-amber-400/15 border border-amber-700/25 dark:border-amber-400/30 text-amber-800 dark:text-amber-400 mb-6">
-                <Zap size={20} />
+              <div className="flex items-center justify-center w-12 h-12 rounded-2xl border border-border/50 bg-background/80 mb-6">
+                <WasmChipMark className="h-7 w-7" />
               </div>
               <h3 className="text-2xl font-bold tracking-tight text-foreground mb-3">Local WebAssembly</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
@@ -222,10 +183,10 @@ export default function HomePage() {
             <span className="mt-8 text-xs font-bold text-muted-foreground">Instant start &bull; No upload wait</span>
           </div>
 
-          <div className="flex flex-col justify-between p-8 rounded-3xl border border-border/40 bg-card/60 backdrop-blur-sm hover:border-foreground/10 hover:shadow-lg transition-all duration-300">
+          <div className="flex flex-col justify-between p-8 rounded-3xl border border-border/40 bg-card/60 backdrop-blur-sm hover:border-foreground/15 transition-all duration-300">
             <div>
-              <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-green-800/10 dark:bg-green-400/15 border border-green-800/25 dark:border-green-400/30 text-green-800 dark:text-green-400 mb-6">
-                <Layers size={20} />
+              <div className="flex items-center justify-center w-12 h-12 rounded-2xl border border-border/50 bg-background/80 text-foreground mb-6">
+                <FormatPairsMark className="h-7 w-7" />
               </div>
               <h3 className="text-2xl font-bold tracking-tight text-foreground mb-3">{TOTAL_PAIRS} Exact Pairs</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
@@ -237,10 +198,10 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="flex flex-col justify-between p-8 rounded-3xl border border-border/40 bg-card/60 backdrop-blur-sm hover:border-foreground/10 hover:shadow-lg transition-all duration-300">
+          <div className="flex flex-col justify-between p-8 rounded-3xl border border-border/40 bg-card/60 backdrop-blur-sm hover:border-foreground/15 transition-all duration-300">
             <div>
-              <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-primary/10 border border-primary/25 text-primary mb-6">
-                <ShieldCheck size={20} />
+              <div className="flex items-center justify-center w-12 h-12 rounded-2xl border border-border/50 bg-background/80 text-foreground mb-6">
+                <LocalDeviceMark className="h-7 w-7" />
               </div>
               <h3 className="text-2xl font-bold tracking-tight text-foreground mb-3">100% On-Device</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
@@ -287,12 +248,15 @@ export default function HomePage() {
                 </button>
 
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="flex items-center justify-center w-12 h-12 rounded-xl border border-primary/30 bg-primary/12">
-                    {React.createElement(getIconForFormat(activeConfig.id), {
-                      size: 20,
-                      className: "text-primary",
-                    })}
-                  </div>
+                  {(() => {
+                    const visual = getFormatVisual(activeConfig.id);
+                    const ModalIcon = visual.icon;
+                    return (
+                      <div className={`flex items-center justify-center w-12 h-12 rounded-xl border ${visual.tileClass}`}>
+                        <ModalIcon size={21} className={visual.iconClass} />
+                      </div>
+                    );
+                  })()}
                   <div>
                     <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
                       Convert from {activeConfig.label}
@@ -308,6 +272,7 @@ export default function HomePage() {
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {activeConfig.targets.map((toFmt) => {
                     const slug = `${activeConfig.id}-to-${toFmt}`;
+                    const targetVisual = getFormatVisual(toFmt);
                     return (
                       <button
                         key={slug}
@@ -317,7 +282,7 @@ export default function HomePage() {
                         }}
                         className="glass-button group flex flex-col items-center justify-center p-4 rounded-xl hover:border-primary/40 text-center cursor-pointer transition-all duration-150"
                       >
-                        <div className="text-[10px] font-bold px-2 py-0.5 rounded border border-primary/30 bg-primary/15 text-[var(--link)] mb-2">
+                        <div className={`text-[10px] font-bold px-2 py-0.5 rounded border mb-2 ${targetVisual.tagClass}`}>
                           {toFmt.toUpperCase()}
                         </div>
                         <span className="text-xs font-semibold text-foreground group-hover:text-[var(--link)] transition-colors">

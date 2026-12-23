@@ -2,19 +2,9 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
-import {
-  Search,
-  FileText,
-  FileSpreadsheet,
-  Presentation,
-  FileImage,
-  FileCode,
-  Music,
-  Film,
-  ScanText,
-  ArrowRight,
-  ArrowLeft,
-} from "lucide-react";
+import { Search, ArrowRight, ArrowLeft } from "lucide-react";
+import { getFormatVisual } from "@/components/FormatBadge";
+import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { listAllPairs } from "@/converters/registry";
@@ -34,30 +24,6 @@ const FAMILY_LABELS: Record<ConverterFamily | "all", string> = {
   audio: "Audio",
   video: "Video",
 };
-
-function getFamilyIcon(family: ConverterFamily) {
-  switch (family) {
-    case "images":
-      return FileImage;
-    case "pdf":
-      return FileText;
-    case "spreadsheets":
-    case "data":
-      return FileSpreadsheet;
-    case "documents":
-      return Presentation;
-    case "ebooks":
-      return FileText;
-    case "ocr":
-      return ScanText;
-    case "audio":
-      return Music;
-    case "video":
-      return Film;
-    default:
-      return FileCode;
-  }
-}
 
 export default function ToolsPage() {
   const [query, setQuery] = useState("");
@@ -114,26 +80,41 @@ export default function ToolsPage() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {(Object.keys(FAMILY_LABELS) as (ConverterFamily | "all")[]).map((key) => (
-              <button
-                key={key}
-                onClick={() => setCategory(key)}
-                className={`glass-button px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer transition-colors ${
-                  category === key
-                    ? "glass-button-primary"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {FAMILY_LABELS[key]}
-              </button>
-            ))}
+            {(Object.keys(FAMILY_LABELS) as (ConverterFamily | "all")[]).map((key) => {
+              const isActive = category === key;
+              return (
+                <motion.button
+                  key={key}
+                  type="button"
+                  onClick={() => setCategory(key)}
+                  whileTap={{ scaleX: 0.88, scaleY: 0.82 }}
+                  animate={isActive ? { scaleX: [0.9, 1.04, 1], scaleY: [0.88, 0.96, 1] } : { scaleX: 1, scaleY: 1 }}
+                  transition={{ type: "spring", stiffness: 520, damping: 24, mass: 0.7 }}
+                  className={`glass-button relative overflow-hidden px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer transition-colors ${
+                    isActive
+                      ? "border-primary text-primary-foreground"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="tools-category-pill"
+                      transition={{ type: "spring", stiffness: 460, damping: 28, mass: 0.75 }}
+                      className="absolute inset-0 bg-primary -z-10"
+                    />
+                  )}
+                  <span className="relative z-10">{FAMILY_LABELS[key]}</span>
+                </motion.button>
+              );
+            })}
           </div>
         </div>
 
         {/* Results */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {filtered.map((pair) => {
-            const Icon = getFamilyIcon(pair.family);
+            const visual = getFormatVisual(pair.from);
+            const Icon = visual.icon;
             return (
               <Link
                 key={pair.slug}
@@ -141,8 +122,8 @@ export default function ToolsPage() {
                 className="glass-button group flex items-center justify-between p-4 rounded-2xl hover:border-primary/50 transition-all"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-xl border border-primary/25 bg-primary/10 flex items-center justify-center shrink-0">
-                    <Icon size={16} className="text-primary" />
+                  <div className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105 ${visual.tileClass}`}>
+                    <Icon size={16} className={visual.iconClass} />
                   </div>
                   <div className="min-w-0">
                     <div className="text-sm font-bold text-foreground truncate">
