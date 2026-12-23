@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
+import { Check, Copy, ArrowUpRight, X } from "lucide-react";
 
 export const SUPPORT_STORAGE_KEY = "converto_support_last_shown";
 export const SUPPORT_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
@@ -27,15 +28,15 @@ export function triggerSupportAfterDownload() {
 }
 
 const UPI_LOGO_SIZES = [
-  { name: "gpay", alt: "Google Pay", height: "h-[22px]" },
-  { name: "phonepe", alt: "PhonePe", height: "h-[24px]" },
-  { name: "paytm", alt: "Paytm", height: "h-[18px]" },
-  { name: "bhim", alt: "BHIM", height: "h-[20px]" },
+  { name: "gpay", alt: "Google Pay", height: "h-[21px]" },
+  { name: "phonepe", alt: "PhonePe", height: "h-[23px]" },
+  { name: "paytm", alt: "Paytm", height: "h-[17px]" },
+  { name: "bhim", alt: "BHIM", height: "h-[19px]" },
 ];
 
 const UpiLogos = () => (
   <span
-    className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1"
+    className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5"
     aria-label="Google Pay, PhonePe, Paytm, BHIM"
   >
     {UPI_LOGO_SIZES.map((logo) => (
@@ -91,7 +92,6 @@ export default function SupportModal() {
       ).filter((el) => el.offsetParent !== null);
     };
 
-    // Focus first focusable element after mount
     const raf = requestAnimationFrame(() => {
       const items = focusables();
       items[0]?.focus();
@@ -149,84 +149,116 @@ export default function SupportModal() {
         if (e.target === e.currentTarget) close();
       }}
     >
-      {/* Dimmed backdrop */}
+      {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-[#111111]/60 transition-opacity duration-200 motion-reduce:transition-none"
+        className="fixed inset-0 bg-[#111111]/65 backdrop-blur-sm transition-opacity duration-200 motion-reduce:transition-none"
         aria-hidden="true"
         onClick={close}
       />
 
-      {/* Dialog card */}
+      {/* Editorial Ink & Vermilion Dialog Card */}
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="support-modal-title"
-        className="relative z-10 w-full max-w-[380px] rounded-t-[16px] sm:rounded-[16px] border-2 border-[#111111] dark:border-[#F4F1EA] bg-[#F4F1EA] dark:bg-[#111111] text-[#111111] dark:text-[#F4F1EA] p-6 animate-support-in motion-reduce:animate-none"
+        className="relative z-10 w-full max-w-[460px] overflow-hidden rounded-t-[24px] sm:rounded-[24px] border-2 border-[#111111] dark:border-[#F4F1EA]/85 bg-[#F4F1EA] dark:bg-[#141414] text-[#111111] dark:text-[#F4F1EA] shadow-[0_24px_70px_-16px_rgba(17,17,17,0.55)] dark:shadow-[0_24px_80px_-12px_rgba(229,55,31,0.22)] animate-support-in motion-reduce:animate-none"
       >
-        {/* Close button */}
-        <button
-          type="button"
-          onClick={close}
-          aria-label="Close support dialog"
-          className="absolute top-3.5 right-3.5 p-1.5 rounded-full text-[#111111] dark:text-[#F4F1EA] hover:bg-[#111111]/10 dark:hover:bg-[#F4F1EA]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D] cursor-pointer transition-colors"
-        >
-          <span aria-hidden="true" className="block text-lg leading-none">&times;</span>
-        </button>
+        {/* Accent top rule */}
+        <div className="h-1.5 w-full bg-gradient-to-r from-[#E5371F] via-[#FF5A3D] to-[#E5371F]" />
 
-        {/* Title + Copy */}
-        <div className="flex flex-col items-center text-center">
+        {/* Header */}
+        <div className="relative px-7 pt-6 pb-5 sm:px-8 sm:pt-7 border-b border-[#111111]/12 dark:border-[#F4F1EA]/12">
+          {/* Close button — no oval outline */}
+          <button
+            type="button"
+            onClick={close}
+            aria-label="Close support dialog"
+            className="absolute top-5 right-5 p-2 rounded-lg text-[#111111]/70 dark:text-[#F4F1EA]/70 hover:text-[#111111] dark:hover:text-[#F4F1EA] hover:bg-[#111111]/8 dark:hover:bg-[#F4F1EA]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D] cursor-pointer transition-colors"
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
+
+          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#E5371F] dark:text-[#FF5A3D] mb-2">
+            Independent &amp; Free
+          </p>
           <h2
             id="support-modal-title"
-            className="text-lg font-extrabold tracking-tight leading-snug pr-4 pl-4"
+            className="font-[family-name:var(--font-space-grotesk)] text-2xl sm:text-[1.75rem] font-extrabold tracking-tight leading-[1.1] pr-8"
           >
             Fuel the file magic
           </h2>
-
-          <p className="mt-2 text-xs leading-relaxed text-[#4A4947] dark:text-[#BBB9B4] max-w-[300px]">
-            Saved you some time? A small treat keeps the conversions coming. Always optional, always appreciated.
+          <p className="mt-2.5 text-[13px] sm:text-sm leading-relaxed text-[#3F3E3B] dark:text-[#C5C2BC]">
+            Saved you some time? Your support helps us fix bugs, add new formats and keep your conversions running smoothly.
           </p>
+        </div>
 
-          {/* Cropped 4K UPI QR — click to launch any installed UPI app */}
+        {/* Body */}
+        <div className="px-7 py-6 sm:px-8 sm:py-7 flex flex-col items-center">
+          {/* Specimen-framed QR code */}
           <a
             href={UPI_LINK}
             aria-label={`Click to pay ${UPI_ID} with any UPI app`}
-            title="Click to pay with any UPI app"
-            className="mt-4 block cursor-pointer rounded-[12px] border-2 border-[#111111] dark:border-[#F4F1EA] bg-white p-1.5 transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D]"
+            title="Scan or tap to pay with any UPI app"
+            className="group relative block p-3 rounded-[16px] bg-white border border-[#111111]/15 dark:border-[#F4F1EA]/20 shadow-[6px_6px_0_0_#111111] dark:shadow-[6px_6px_0_0_rgba(255,90,61,0.75)] transition-transform duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D]"
           >
+            {/* Corner registration marks */}
+            <span className="pointer-events-none absolute top-1.5 left-1.5 h-2.5 w-2.5 border-t-2 border-l-2 border-[#E5371F]" />
+            <span className="pointer-events-none absolute top-1.5 right-1.5 h-2.5 w-2.5 border-t-2 border-r-2 border-[#E5371F]" />
+            <span className="pointer-events-none absolute bottom-1.5 left-1.5 h-2.5 w-2.5 border-b-2 border-l-2 border-[#E5371F]" />
+            <span className="pointer-events-none absolute bottom-1.5 right-1.5 h-2.5 w-2.5 border-b-2 border-r-2 border-[#E5371F]" />
             <img
               src="/upi-qr.png"
               alt={`UPI QR code for ${UPI_ID}`}
-              width={260}
-              height={260}
-              className="h-[260px] w-[260px] object-contain"
+              width={256}
+              height={256}
+              className="h-[244px] w-[244px] sm:h-[256px] sm:w-[256px] object-contain"
             />
           </a>
 
-          {/* UPI ID copy row */}
-          <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-[#111111]/25 dark:border-[#F4F1EA]/25 px-3 py-1.5 text-xs">
-            <span className="font-sans font-semibold text-[#4A4947] dark:text-[#BBB9B4]">UPI ID:</span>
-            <span className="font-mono select-all">{UPI_ID}</span>
+          {/* Ticket-style UPI ID bar */}
+          <div className="mt-6 w-full flex items-center justify-between gap-2 rounded-xl border border-dashed border-[#111111]/30 dark:border-[#F4F1EA]/25 bg-[#111111]/[0.03] dark:bg-[#F4F1EA]/[0.04] px-3.5 py-2.5">
+            <div className="min-w-0 flex items-center gap-2 text-xs">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#E5371F] dark:text-[#FF5A3D] shrink-0">
+                UPI
+              </span>
+              <span className="font-mono text-[13px] font-medium text-[#111111] dark:text-[#F4F1EA] truncate select-all">
+                {UPI_ID}
+              </span>
+            </div>
             <button
               type="button"
               onClick={handleCopy}
               aria-label="Copy UPI ID"
-              className="glass-button inline-flex items-center gap-1 rounded-md px-2 py-1 font-sans text-[11px] font-semibold text-[#B82A17] dark:text-[#FF5A3D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D] cursor-pointer"
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] ${
+                copied
+                  ? "bg-emerald-600 text-white"
+                  : "bg-[#111111] text-[#F4F1EA] hover:bg-[#E5371F] dark:bg-[#F4F1EA] dark:text-[#111111] dark:hover:bg-[#FF5A3D] dark:hover:text-white"
+              }`}
             >
+              {copied ? <Check size={12} /> : <Copy size={12} />}
               {copied ? "Copied" : "Copy"}
             </button>
           </div>
 
-          {/* UPI app payment button */}
+          {/* Primary UPI App CTA */}
           <a
             href={UPI_LINK}
-            className="glass-button mt-4 flex w-full flex-col items-center justify-center rounded-[12px] px-3 py-3 text-center transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D] cursor-pointer"
+            className="group mt-4 flex w-full flex-col items-center justify-center gap-2.5 rounded-2xl border-2 border-[#111111] dark:border-[#F4F1EA]/30 bg-white dark:bg-[#1E1E1E] px-4 py-3.5 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E5371F] dark:hover:border-[#FF5A3D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D] cursor-pointer"
           >
-            <span className="mb-2 block text-sm font-bold text-[#111111] dark:text-[#F4F1EA]">
-              Click to Pay by Any UPI App
+            <span className="inline-flex items-center gap-1.5 font-[family-name:var(--font-space-grotesk)] text-sm font-bold tracking-tight text-[#111111] dark:text-[#F4F1EA]">
+              Pay by Any UPI App
+              <ArrowUpRight
+                size={15}
+                className="text-[#E5371F] dark:text-[#FF5A3D] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
             </span>
             <UpiLogos />
           </a>
+
+          <p className="mt-3.5 text-[11px] font-mono text-[#111111]/50 dark:text-[#F4F1EA]/45">
+            Always optional &bull; Thank you for using Alteriq
+          </p>
         </div>
       </div>
     </div>
