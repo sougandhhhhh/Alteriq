@@ -6,6 +6,7 @@ import {
   renderTextToPdfResult,
 } from "../shared/pdfText";
 import {
+  escapeHtml,
   htmlDocument,
   htmlToMarkdown,
   htmlToPlainText,
@@ -298,6 +299,32 @@ export async function convertText(
         mimeType,
         notice:
           "Basic layout: plain text was copied into Markdown paragraphs without added headings or styling.",
+      };
+    }
+    case "epub": {
+      options?.onProgress?.(45, "Building EPUB");
+      const body = lines.map((line) => `<p>${escapeHtml(line)}</p>`).join("\n");
+      const bytes = await buildEpubBytes(getTitle(fileName), body);
+      options?.onProgress?.(100, "Done");
+      return {
+        blob: new Blob([new Uint8Array(bytes)], { type: mimeType }),
+        fileName: outName,
+        mimeType,
+        notice:
+          "Basic layout: plain text was reflowed into EPUB paragraphs; headings and styling are not inferred.",
+      };
+    }
+    case "odt": {
+      options?.onProgress?.(45, "Building ODT");
+      const body = lines.map((line) => `<p>${escapeHtml(line)}</p>`).join("\n");
+      const bytes = await buildOdtBytes(getTitle(fileName), body);
+      options?.onProgress?.(100, "Done");
+      return {
+        blob: new Blob([new Uint8Array(bytes)], { type: mimeType }),
+        fileName: outName,
+        mimeType,
+        notice:
+          "Basic layout: plain text was reflowed into ODT paragraphs; headings and styling are not inferred.",
       };
     }
     default:

@@ -160,6 +160,8 @@ export function detectFormatFromBytes(header: Uint8Array, fileName?: string): De
     if (ext === "html" || ext === "htm") return "html";
     if (ext === "txt") return "txt";
     if (ext === "tsv") return "tsv";
+    if (ext === "csv") return "csv";
+    if (ext === "json") return "json";
     if (ext === "yaml" || ext === "yml") return "yaml";
     if (ext === "svg") return "svg";
   }

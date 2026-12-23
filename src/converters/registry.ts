@@ -47,7 +47,7 @@ const loadPlaceholder = (family: ConverterFamily) => async () => {
 };
 
 /**
- * Single source of truth for ALL 199 supported conversions.
+ * Single source of truth for every supported browser conversion.
  * No HEIC output. The UI reads exclusively from this map.
  */
 const MATRIX: ReadonlyArray<{
@@ -82,7 +82,7 @@ const MATRIX: ReadonlyArray<{
   },
   {
     from: "txt",
-    targets: ["pdf", "docx", "html", "md", "csv", "json", "xml"],
+    targets: ["pdf", "docx", "html", "md", "csv", "json", "xml", "epub", "odt"],
     label: "TXT",
     category: "Text",
   },
@@ -108,6 +108,18 @@ const MATRIX: ReadonlyArray<{
     from: "yaml",
     targets: ["json", "xml", "csv", "txt", "html", "pdf"],
     label: "YAML",
+    category: "Text",
+  },
+  {
+    from: "csv",
+    targets: ["tsv", "xlsx", "json", "yaml", "xml", "html", "txt", "pdf", "docx"],
+    label: "CSV",
+    category: "Spreadsheet",
+  },
+  {
+    from: "json",
+    targets: ["yaml", "csv", "xml", "html", "txt", "pdf", "docx", "xlsx"],
+    label: "JSON",
     category: "Text",
   },
   {
@@ -232,19 +244,19 @@ const MATRIX: ReadonlyArray<{
   },
   {
     from: "mov",
-    targets: ["mp4", "webm", "gif", "mp3"],
+    targets: ["mp4", "webm", "gif", "mp3", "wav"],
     label: "MOV",
     category: "Video",
   },
   {
     from: "avi",
-    targets: ["mp4", "webm", "gif", "mp3"],
+    targets: ["mp4", "webm", "gif", "mp3", "wav"],
     label: "AVI",
     category: "Video",
   },
   {
     from: "mkv",
-    targets: ["mp4", "webm", "gif", "mp3"],
+    targets: ["mp4", "webm", "gif", "mp3", "wav"],
     label: "MKV",
     category: "Video",
   },
@@ -260,7 +272,7 @@ function resolveFamily(from: SourceFormat, to: TargetFormat): ConverterFamily {
   }
   if (from === "pdf") return "pdf";
   if (from === "xlsx") return "spreadsheets";
-  if (from === "tsv" || from === "yaml") return "data";
+  if (from === "tsv" || from === "yaml" || from === "csv" || from === "json") return "data";
   if (from === "docx" || from === "pptx") return "documents";
   if (from === "epub" || from === "odt") return "ebooks";
   return "text";

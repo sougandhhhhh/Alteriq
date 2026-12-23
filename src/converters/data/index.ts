@@ -189,7 +189,7 @@ async function buildTsvRowsDocx(
   return { bytes: new Uint8Array(await blob.arrayBuffer()), truncated };
 }
 
-function formatYamlScalar(value: unknown): string {
+function formatScalar(value: unknown): string {
   if (value === null || value === undefined) return "";
   if (value instanceof Date) return value.toISOString();
   if (typeof value === "object") {
@@ -202,7 +202,7 @@ function formatYamlScalar(value: unknown): string {
   return String(value);
 }
 
-function yamlToText(data: unknown): string {
+function structuredToText(data: unknown): string {
   const lines: string[] = [];
 
   const walk = (value: unknown, indent: number) => {
@@ -239,11 +239,11 @@ function yamlToText(data: unknown): string {
               lines.push(prefix);
               walk(nestedValue, indent + 2);
             } else {
-              lines.push(`${prefix} ${formatYamlScalar(nestedValue)}`);
+              lines.push(`${prefix} ${formatScalar(nestedValue)}`);
             }
           }
         } else {
-          lines.push(`${pad}- ${formatYamlScalar(item)}`);
+          lines.push(`${pad}- ${formatScalar(item)}`);
         }
       }
       return;
@@ -268,20 +268,20 @@ function yamlToText(data: unknown): string {
           lines.push(`${pad}${key}:`);
           walk(nestedValue, indent + 1);
         } else {
-          lines.push(`${pad}${key}: ${formatYamlScalar(nestedValue)}`);
+          lines.push(`${pad}${key}: ${formatScalar(nestedValue)}`);
         }
       }
       return;
     }
 
-    lines.push(`${pad}${formatYamlScalar(value)}`);
+    lines.push(`${pad}${formatScalar(value)}`);
   };
 
   walk(data, 0);
   return lines.join("\n");
 }
 
-function yamlXmlNode(tag: string, value: unknown, indent: number): string {
+function structuredXmlNode(tag: string, value: unknown, indent: number): string {
   const pad = "  ".repeat(indent);
   if (value === null || value === undefined) return `${pad}<${tag}/>`;
   if (value instanceof Date) {
@@ -290,7 +290,7 @@ function yamlXmlNode(tag: string, value: unknown, indent: number): string {
   if (Array.isArray(value)) {
     if (value.length === 0) return `${pad}<${tag}/>`;
     const items = value
-      .map((item) => yamlXmlNode("item", item, indent + 1))
+      .map((item) => structuredXmlNode("item", item, indent + 1))
       .join("\n");
     return `${pad}<${tag}>\n${items}\n${pad}</${tag}>`;
   }
@@ -299,7 +299,7 @@ function yamlXmlNode(tag: string, value: unknown, indent: number): string {
     if (entries.length === 0) return `${pad}<${tag}/>`;
     const inner = entries
       .map(([key, nestedValue]) =>
-        yamlXmlNode(sanitizeXmlTag(key), nestedValue, indent + 1)
+        structuredXmlNode(sanitizeXmlTag(key), nestedValue, indent + 1)
       )
       .join("\n");
     return `${pad}<${tag}>\n${inner}\n${pad}</${tag}>`;
@@ -307,11 +307,11 @@ function yamlXmlNode(tag: string, value: unknown, indent: number): string {
   return `${pad}<${tag}>${escapeXml(String(value))}</${tag}>`;
 }
 
-function yamlToXml(data: unknown): string {
-  return `<?xml version="1.0" encoding="UTF-8"?>\n${yamlXmlNode("root", data, 0)}`;
+function structuredToXml(data: unknown): string {
+  return `<?xml version="1.0" encoding="UTF-8"?>\n${structuredXmlNode("root", data, 0)}`;
 }
 
-function yamlCell(value: unknown): string {
+function cellToText(value: unknown): string {
   if (value === null || value === undefined) return "";
   if (value instanceof Date) return value.toISOString();
   if (typeof value === "object") {
@@ -347,7 +347,7 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
   );
 }
 
-function yamlToCsv(data: unknown): string {
+function structuredToCsv(data: unknown): string {
   if (Array.isArray(data)) {
     if (data.length === 0) return "";
     if (data.every(isPlainObject)) {
@@ -356,15 +356,15 @@ function yamlToCsv(data: unknown): string {
       if (headers.length === 0) return "";
       return serializeRowsCsv([
         headers,
-        ...objects.map((obj) => headers.map((header) => yamlCell(obj[header]))),
+        ...objects.map((obj) => headers.map((header) => cellToText(obj[header]))),
       ]);
     }
     if (data.every((item) => Array.isArray(item))) {
       return serializeRowsCsv(
-        data.map((row) => (row as unknown[]).map((cell) => yamlCell(cell)))
+        data.map((row) => (row as unknown[]).map((cell) => cellToText(cell)))
       );
     }
-    return serializeRowsCsv([["value"], ...data.map((item) => [yamlCell(item)])]);
+    return serializeRowsCsv([["value"], ...data.map((item) => [cellToText(item)])]);
   }
   if (isPlainObject(data)) {
     const objects = [data];
@@ -372,13 +372,13 @@ function yamlToCsv(data: unknown): string {
     if (headers.length === 0) return "";
     return serializeRowsCsv([
       headers,
-      headers.map((header) => yamlCell(data[header])),
+      headers.map((header) => cellToText(data[header])),
     ]);
   }
-  return serializeRowsCsv([["value"], [yamlCell(data)]]);
+  return serializeRowsCsv([["value"], [cellToText(data)]]);
 }
 
-function yamlToHtml(data: unknown): string {
+function structuredToHtml(data: unknown): string {
   if (
     Array.isArray(data) &&
     data.length > 0 &&
@@ -394,14 +394,59 @@ function yamlToHtml(data: unknown): string {
         .map(
           (obj) =>
             `<tr>${headers
-              .map((header) => `<td>${escapeHtml(yamlCell(obj[header]))}</td>`)
+              .map((header) => `<td>${escapeHtml(cellToText(obj[header]))}</td>`)
               .join("")}</tr>`
         )
         .join("")}</tbody>`;
       return `<table>${head}${body}</table>`;
     }
   }
-  return `<pre class="yaml">${escapeHtml(yamlToText(data))}</pre>`;
+  return `<pre class="yaml">${escapeHtml(structuredToText(data))}</pre>`;
+}
+
+const NESTED_NOTICE =
+  "Nested objects and arrays were written as JSON text inside their cells.";
+
+function toCellValue(value: unknown): unknown {
+  if (value === null || value === undefined) return "";
+  if (typeof value === "object" && !(value instanceof Date)) return cellToText(value);
+  return value;
+}
+
+/** Flatten parsed JSON/YAML into a rectangular grid for spreadsheets and DOCX. */
+function structuredToRows(data: unknown): unknown[][] {
+  if (Array.isArray(data)) {
+    if (data.length === 0) return [];
+    if (data.every(isPlainObject)) {
+      const objects = data as Record<string, unknown>[];
+      const headers = collectObjectHeaders(objects);
+      if (headers.length === 0) return [];
+      return [
+        headers,
+        ...objects.map((obj) => headers.map((header) => toCellValue(obj[header]))),
+      ];
+    }
+    if (data.every((item) => Array.isArray(item))) {
+      return (data as unknown[][]).map((row) => row.map(toCellValue));
+    }
+    return [["value"], ...data.map((item) => [toCellValue(item)])];
+  }
+  if (isPlainObject(data)) {
+    const headers = collectObjectHeaders([data]);
+    if (headers.length === 0) return [];
+    return [headers, headers.map((header) => toCellValue(data[header]))];
+  }
+  return [["value"], [toCellValue(data)]];
+}
+
+function containsNestedValues(value: unknown): boolean {
+  if (Array.isArray(value)) return value.some(containsNestedValues);
+  if (isPlainObject(value)) {
+    return Object.values(value).some(
+      (entry) => isPlainObject(entry) || Array.isArray(entry) || containsNestedValues(entry)
+    );
+  }
+  return false;
 }
 
 export async function convertData(
@@ -418,13 +463,13 @@ export async function convertData(
   const sourceText = await file.text();
   assertNotAborted(options?.signal);
 
-  if (from === "tsv") {
+  if (from === "tsv" || from === "csv") {
     options?.onProgress?.(35, "Parsing table");
-    const rows = parseDelimited(sourceText, "\t");
+    const rows = parseDelimited(sourceText, from === "tsv" ? "\t" : ",");
     if (rows.length === 0) {
       throw new ConverterError(
         "CORRUPTED_FILE",
-        `"${fileName}" does not contain readable tab-separated data.`
+        `"${fileName}" does not contain readable ${from === "tsv" ? "tab" : "comma"}-separated data.`
       );
     }
     assertNotAborted(options?.signal);
@@ -434,6 +479,14 @@ export async function convertData(
         options?.onProgress?.(100, "Done");
         return {
           blob: new Blob([serializeRowsCsv(rows)], { type: mimeType }),
+          fileName: outName,
+          mimeType,
+        };
+      }
+      case "tsv": {
+        options?.onProgress?.(100, "Done");
+        return {
+          blob: new Blob([serializeRowsCsv(rows, "\t")], { type: mimeType }),
           fileName: outName,
           mimeType,
         };
@@ -457,6 +510,16 @@ export async function convertData(
         options?.onProgress?.(100, "Done");
         return {
           blob: new Blob([JSON.stringify(objects, null, 2)], { type: mimeType }),
+          fileName: outName,
+          mimeType,
+        };
+      }
+      case "yaml": {
+        const YAML = await import("yaml");
+        options?.onProgress?.(70, "Building YAML");
+        options?.onProgress?.(100, "Done");
+        return {
+          blob: new Blob([YAML.stringify(rowsToObjects(rows))], { type: mimeType }),
           fileName: outName,
           mimeType,
         };
@@ -521,7 +584,113 @@ export async function convertData(
       default:
         throw new ConverterError(
           "UNSUPPORTED_CONVERSION",
-          `Unsupported TSV conversion: TSV → ${to.toUpperCase()}`
+          `Unsupported ${from.toUpperCase()} conversion: ${from.toUpperCase()} → ${to.toUpperCase()}`
+        );
+    }
+  }
+
+  if (from === "json") {
+    options?.onProgress?.(35, "Parsing JSON");
+    let data: unknown;
+    try {
+      data = JSON.parse(sourceText);
+    } catch (cause) {
+      throw new ConverterError("CORRUPTED_FILE", `Unable to parse JSON "${fileName}".`, {
+        from,
+        to,
+        cause,
+      });
+    }
+    assertNotAborted(options?.signal);
+    const nestedNotice = containsNestedValues(data) ? NESTED_NOTICE : undefined;
+
+    switch (to) {
+      case "yaml": {
+        const YAML = await import("yaml");
+        options?.onProgress?.(70, "Building YAML");
+        options?.onProgress?.(100, "Done");
+        return {
+          blob: new Blob([YAML.stringify(data)], { type: mimeType }),
+          fileName: outName,
+          mimeType,
+        };
+      }
+      case "csv": {
+        options?.onProgress?.(70, "Building CSV");
+        return {
+          blob: new Blob([structuredToCsv(data)], { type: mimeType }),
+          fileName: outName,
+          mimeType,
+          notice: nestedNotice,
+        };
+      }
+      case "xlsx": {
+        const XLSX = await import("xlsx");
+        options?.onProgress?.(60, "Building XLSX");
+        const sheet = XLSX.utils.aoa_to_sheet(structuredToRows(data));
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, sheet, "Sheet1");
+        const out = XLSX.write(workbook, { type: "array", bookType: "xlsx" });
+        options?.onProgress?.(100, "Done");
+        return {
+          blob: new Blob([out], { type: mimeType }),
+          fileName: outName,
+          mimeType,
+          notice: nestedNotice,
+        };
+      }
+      case "xml": {
+        options?.onProgress?.(70, "Building XML");
+        return {
+          blob: new Blob([structuredToXml(data)], { type: mimeType }),
+          fileName: outName,
+          mimeType,
+        };
+      }
+      case "html": {
+        options?.onProgress?.(70, "Building HTML");
+        return {
+          blob: new Blob(
+            [htmlDocument(getTitle(fileName), structuredToHtml(data), TABLE_STYLE)],
+            { type: mimeType }
+          ),
+          fileName: outName,
+          mimeType,
+        };
+      }
+      case "txt": {
+        options?.onProgress?.(100, "Done");
+        return {
+          blob: new Blob([structuredToText(data)], { type: mimeType }),
+          fileName: outName,
+          mimeType,
+        };
+      }
+      case "pdf": {
+        options?.onProgress?.(45, "Laying out text");
+        return renderTextToPdfResult(structuredToText(data), fileName, options);
+      }
+      case "docx": {
+        options?.onProgress?.(55, "Building DOCX");
+        assertNotAborted(options?.signal);
+        const rows = structuredToRows(data).map((row) =>
+          row.map((cell) => cellToText(cell))
+        );
+        const { bytes, truncated } = await buildTsvRowsDocx(rows, getTitle(fileName));
+        options?.onProgress?.(100, "Done");
+        return {
+          blob: new Blob([new Uint8Array(bytes)], { type: mimeType }),
+          fileName: outName,
+          mimeType,
+          notice: truncated
+            ? `Very large tables were truncated to the first ${MAX_DOCX_ROWS.toLocaleString()} rows and ${MAX_DOCX_COLS} columns.`
+            : nestedNotice,
+        };
+      }
+      default:
+        throw new ConverterError(
+          "UNSUPPORTED_CONVERSION",
+          `Unsupported JSON conversion: JSON → ${to.toUpperCase()}`
         );
     }
   }
@@ -568,7 +737,7 @@ export async function convertData(
       }
       case "xml": {
         options?.onProgress?.(70, "Building XML");
-        const xml = yamlToXml(data);
+        const xml = structuredToXml(data);
         options?.onProgress?.(100, "Done");
         return {
           blob: new Blob([xml], { type: mimeType }),
@@ -578,7 +747,7 @@ export async function convertData(
       }
       case "csv": {
         options?.onProgress?.(70, "Building CSV");
-        const csv = yamlToCsv(data);
+        const csv = structuredToCsv(data);
         options?.onProgress?.(100, "Done");
         return {
           blob: new Blob([csv], { type: mimeType }),
@@ -589,7 +758,7 @@ export async function convertData(
       case "txt": {
         options?.onProgress?.(100, "Done");
         return {
-          blob: new Blob([yamlToText(data)], { type: mimeType }),
+          blob: new Blob([structuredToText(data)], { type: mimeType }),
           fileName: outName,
           mimeType,
         };
@@ -598,7 +767,7 @@ export async function convertData(
         options?.onProgress?.(70, "Building HTML");
         const html = htmlDocument(
           getTitle(fileName),
-          yamlToHtml(data),
+          structuredToHtml(data),
           TABLE_STYLE
         );
         options?.onProgress?.(100, "Done");
@@ -610,7 +779,7 @@ export async function convertData(
       }
       case "pdf": {
         options?.onProgress?.(45, "Laying out text");
-        return renderTextToPdfResult(yamlToText(data), fileName, options);
+        return renderTextToPdfResult(structuredToText(data), fileName, options);
       }
       default:
         throw new ConverterError(

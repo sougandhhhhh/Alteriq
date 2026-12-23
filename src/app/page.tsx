@@ -37,10 +37,12 @@ function getIconForFormat(id: SourceFormat) {
       return Presentation;
     case "xlsx":
     case "tsv":
+    case "csv":
       return FileSpreadsheet;
     case "txt":
     case "md":
     case "html":
+    case "json":
     case "yaml":
       return FileCode;
     case "mp3":

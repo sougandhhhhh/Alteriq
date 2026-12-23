@@ -141,6 +141,16 @@ export const FORMAT_LIMITS: Partial<Record<SourceFormat, FormatLimit>> = {
     maxLabel: "20 MB",
     reason: "Tab-separated data is parsed into rows inside browser memory.",
   },
+  csv: {
+    maxBytes: 20 * MB,
+    maxLabel: "20 MB",
+    reason: "Comma-separated data is parsed into rows inside browser memory.",
+  },
+  json: {
+    maxBytes: 20 * MB,
+    maxLabel: "20 MB",
+    reason: "JSON files are parsed into object trees inside browser memory.",
+  },
   yaml: {
     maxBytes: 20 * MB,
     maxLabel: "20 MB",
