@@ -195,12 +195,24 @@ async function decodeHeic(buffer: ArrayBuffer): Promise<ImageData> {
   // Lazy-loaded LGPL-3.0 decoder (license notice bundled in /licenses/heic-to-LGPL-3.0.txt)
   const { heicTo } = await import("heic-to");
   const blob = new Blob([buffer], { type: "image/heic" });
-  const pngBlob = (await heicTo({
+  // The default blob mode of heic-to uses DOM canvas/document APIs, which do
+  // not exist inside this worker. Decode to a bitmap and rasterize with
+  // OffscreenCanvas instead.
+  const bitmap = (await heicTo({
     blob,
-    type: "image/png",
-  })) as Blob;
-  const pngBuffer = await pngBlob.arrayBuffer();
-  return decodeWithPng(pngBuffer);
+    type: "bitmap",
+  })) as ImageBitmap;
+  try {
+    const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      throw new ConverterError("CONVERSION_FAILED", "Unable to rasterize the HEIC image in this browser.");
+    }
+    ctx.drawImage(bitmap, 0, 0);
+    return ctx.getImageData(0, 0, bitmap.width, bitmap.height);
+  } finally {
+    bitmap.close?.();
+  }
 }
 
 async function decodeSource(
