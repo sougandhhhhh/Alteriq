@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Sun, Moon, HelpCircle, X } from "lucide-react";
+import { Sun, Moon, Heart, HelpCircle, X } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 import SupportModal, { openSupportModal } from "@/components/SupportModal";
 import { AnimatePresence, motion } from "framer-motion";
@@ -39,25 +39,23 @@ export default function Navbar() {
             <button
               type="button"
               onClick={openSupportModal}
-              className="support-icon-btn group touch-target rounded-full p-2 text-foreground focus:outline-none cursor-pointer"
+              className="glass-button group touch-target rounded-full p-2 text-muted-foreground hover:text-[var(--link)] transition-all focus:outline-none cursor-pointer"
               aria-label="Support Alteriq"
               title="Support Alteriq"
             >
-              <span className="support-heart-fill" aria-hidden="true" />
-              <img
-                src="/support-icon.png"
-                alt=""
+              <Heart
+                size={18}
                 aria-hidden="true"
-                width={20}
-                height={20}
-                className="relative z-10 h-5 w-5 object-contain dark:invert transition-transform duration-200 group-hover:scale-110"
+                className="fill-transparent text-[var(--link)] transition-all duration-200 group-hover:fill-current group-hover:scale-110 group-focus-visible:fill-current group-active:fill-current group-active:scale-95"
               />
             </button>
 
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="glass-button group touch-target rounded-full p-2 text-muted-foreground hover:text-[var(--link)] transition-all focus:outline-none cursor-pointer"
+              className={`glass-button group touch-target rounded-full p-2 text-muted-foreground transition-all focus:outline-none cursor-pointer ${
+                isDark ? "hover:text-[var(--link)]" : "hover:text-slate-700"
+              }`}
               aria-label="Toggle theme"
               title="Toggle theme"
             >
