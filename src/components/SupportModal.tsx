@@ -26,15 +26,32 @@ export function triggerSupportAfterDownload() {
   setTimeout(() => openSupportModal(), 600);
 }
 
+const UPI_LOGO_SIZES = [
+  { name: "gpay", alt: "Google Pay", height: "h-[18px]" },
+  { name: "phonepe", alt: "PhonePe", height: "h-[20px]" },
+  { name: "paytm", alt: "Paytm", height: "h-[15px]" },
+  { name: "bhim", alt: "BHIM", height: "h-[17px]" },
+];
+
 const UpiLogos = () => (
   <span
-    className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 dark:invert dark:hue-rotate-180"
+    className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2"
     aria-label="Google Pay, PhonePe, Paytm, BHIM"
   >
-    <img src="/logos/gpay.svg" alt="Google Pay" className="h-[18px] w-auto object-contain" />
-    <img src="/logos/phonepe.svg" alt="PhonePe" className="h-[20px] w-auto object-contain" />
-    <img src="/logos/paytm.svg" alt="Paytm" className="h-[15px] w-auto object-contain" />
-    <img src="/logos/bhim.svg" alt="BHIM" className="h-[17px] w-auto object-contain" />
+    {UPI_LOGO_SIZES.map((logo) => (
+      <React.Fragment key={logo.name}>
+        <img
+          src={`/logos/${logo.name}.svg`}
+          alt={logo.alt}
+          className={`${logo.height} w-auto object-contain dark:hidden`}
+        />
+        <img
+          src={`/logos/${logo.name}-dark.svg`}
+          alt={logo.alt}
+          className={`${logo.height} hidden w-auto object-contain dark:block`}
+        />
+      </React.Fragment>
+    ))}
   </span>
 );
 
