@@ -7,6 +7,7 @@ import {
   X,
   ArrowRight,
   ChevronRight,
+  ChevronDown,
   ArrowUpRight,
 } from "lucide-react";
 import {
@@ -49,6 +50,7 @@ const OTHER_FORMATS = SOURCE_FORMATS.filter(
 export default function HomePage() {
   const router = useRouter();
   const [activeFormat, setActiveFormat] = useState<SourceFormat | null>(null);
+  const [showAllFormats, setShowAllFormats] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -59,6 +61,9 @@ export default function HomePage() {
   }, []);
 
   const activeConfig = SOURCE_FORMATS.find((f) => f.id === activeFormat) ?? null;
+  const visibleFormats = showAllFormats
+    ? [...FEATURED_FORMATS, ...OTHER_FORMATS]
+    : FEATURED_FORMATS;
 
   return (
     <div className="flex flex-col min-h-screen relative overflow-hidden text-foreground transition-colors duration-300">
@@ -139,8 +144,8 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {FEATURED_FORMATS.map((fmt) => {
+        <div id="format-grid" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {visibleFormats.map((fmt) => {
             const visual = getFormatVisual(fmt.id);
             const Icon = visual.icon;
             return (
@@ -159,9 +164,6 @@ export default function HomePage() {
                   <div>
                     <h3 className="text-xl font-bold tracking-tight text-foreground mb-1">
                       {fmt.label}
-                      <span className="ml-1.5 align-middle font-mono text-[11px] font-semibold text-muted-foreground">
-                        .{fmt.id}
-                      </span>
                     </h3>
                     <p className="text-xs text-muted-foreground font-medium">
                       {fmt.targets.length} {fmt.targets.length === 1 ? "target" : "targets"} available
@@ -176,32 +178,22 @@ export default function HomePage() {
           })}
         </div>
 
-        <div className="mt-10 flex flex-col items-center gap-2.5">
-          <label
-            htmlFor="more-formats"
-            className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground"
+        <div className="mt-10 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setShowAllFormats((value) => !value)}
+            aria-expanded={showAllFormats}
+            aria-controls="format-grid"
+            className="glass-button inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-foreground cursor-pointer transition-all duration-200"
           >
-            More formats
-          </label>
-          <select
-            id="more-formats"
-            defaultValue=""
-            onChange={(event) => {
-              const next = event.target.value;
-              if (next) setActiveFormat(next as SourceFormat);
-              event.target.value = "";
-            }}
-            className="glass-button w-full sm:w-72 px-4 py-3 rounded-xl text-sm font-semibold text-foreground bg-card cursor-pointer focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            <option value="" disabled>
-              Choose a format…
-            </option>
-            {OTHER_FORMATS.map((fmt) => (
-              <option key={fmt.id} value={fmt.id}>
-                {fmt.label} (.{fmt.id})
-              </option>
-            ))}
-          </select>
+            {showAllFormats
+              ? "Show fewer formats"
+              : `Show all ${SOURCE_FORMATS.length} formats`}
+            <ChevronDown
+              size={15}
+              className={`transition-transform duration-200 ${showAllFormats ? "rotate-180" : ""}`}
+            />
+          </button>
         </div>
       </section>
 
