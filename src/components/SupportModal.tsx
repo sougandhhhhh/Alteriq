@@ -169,7 +169,7 @@ export default function SupportModal() {
           type="button"
           onClick={close}
           aria-label="Close support dialog"
-          className="glass-button absolute top-3.5 right-3.5 p-1.5 rounded-full text-[#111111] dark:text-[#F4F1EA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D] cursor-pointer transition-colors"
+          className="absolute top-3.5 right-3.5 p-1.5 rounded-full text-[#111111] dark:text-[#F4F1EA] hover:bg-[#111111]/10 dark:hover:bg-[#F4F1EA]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D] cursor-pointer transition-colors"
         >
           <span aria-hidden="true" className="block text-lg leading-none">&times;</span>
         </button>
@@ -192,15 +192,14 @@ export default function SupportModal() {
             href={UPI_LINK}
             aria-label={`Click to pay ${UPI_ID} with any UPI app`}
             title="Click to pay with any UPI app"
-            className="mt-4 block cursor-pointer rounded-[12px] border-2 border-[#111111] dark:border-[#F4F1EA] bg-white p-2 transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D]"
+            className="mt-4 block cursor-pointer rounded-[12px] border-2 border-[#111111] dark:border-[#F4F1EA] bg-white p-1.5 transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D]"
           >
             <img
               src="/upi-qr.png"
               alt={`UPI QR code for ${UPI_ID}`}
-              width={168}
-              height={168}
-              className="h-[168px] w-[168px] object-contain"
-              style={{ imageRendering: "pixelated" }}
+              width={260}
+              height={260}
+              className="h-[260px] w-[260px] object-contain"
             />
           </a>
 
