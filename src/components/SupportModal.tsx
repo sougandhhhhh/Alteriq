@@ -27,15 +27,15 @@ export function triggerSupportAfterDownload() {
 }
 
 const UPI_LOGO_SIZES = [
-  { name: "gpay", alt: "Google Pay", height: "h-[18px]" },
-  { name: "phonepe", alt: "PhonePe", height: "h-[20px]" },
-  { name: "paytm", alt: "Paytm", height: "h-[15px]" },
-  { name: "bhim", alt: "BHIM", height: "h-[17px]" },
+  { name: "gpay", alt: "Google Pay", height: "h-[22px]" },
+  { name: "phonepe", alt: "PhonePe", height: "h-[24px]" },
+  { name: "paytm", alt: "Paytm", height: "h-[18px]" },
+  { name: "bhim", alt: "BHIM", height: "h-[20px]" },
 ];
 
 const UpiLogos = () => (
   <span
-    className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2"
+    className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1"
     aria-label="Google Pay, PhonePe, Paytm, BHIM"
   >
     {UPI_LOGO_SIZES.map((logo) => (
