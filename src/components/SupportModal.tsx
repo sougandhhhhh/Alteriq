@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Check, Copy, ArrowUpRight, X } from "lucide-react";
 
 export const SUPPORT_STORAGE_KEY = "converto_support_last_shown";
@@ -179,9 +180,6 @@ export default function SupportModal() {
             <X size={18} aria-hidden="true" />
           </button>
 
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#E5371F] dark:text-[#FF5A3D] mb-2">
-            Independent &amp; Free
-          </p>
           <h2
             id="support-modal-title"
             className="font-[family-name:var(--font-space-grotesk)] text-2xl sm:text-[1.75rem] font-extrabold tracking-tight leading-[1.1] pr-8"
@@ -220,7 +218,7 @@ export default function SupportModal() {
           <div className="mt-6 w-full flex items-center justify-between gap-2 rounded-xl border border-dashed border-[#111111]/30 dark:border-[#F4F1EA]/25 bg-[#111111]/[0.03] dark:bg-[#F4F1EA]/[0.04] px-3.5 py-2.5">
             <div className="min-w-0 flex items-center gap-2 text-xs">
               <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#E5371F] dark:text-[#FF5A3D] shrink-0">
-                UPI
+                UPI ID
               </span>
               <span className="font-mono text-[13px] font-medium text-[#111111] dark:text-[#F4F1EA] truncate select-all">
                 {UPI_ID}
@@ -229,15 +227,26 @@ export default function SupportModal() {
             <button
               type="button"
               onClick={handleCopy}
-              aria-label="Copy UPI ID"
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] ${
+              aria-label={copied ? "UPI ID copied" : "Copy UPI ID"}
+              className={`inline-flex min-w-[76px] shrink-0 items-center justify-center rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-all duration-300 ease-out cursor-pointer active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] ${
                 copied
-                  ? "bg-emerald-600 text-white"
+                  ? "bg-[#E5371F] text-white dark:bg-[#FF5A3D] dark:text-[#111111]"
                   : "bg-[#111111] text-[#F4F1EA] hover:bg-[#E5371F] dark:bg-[#F4F1EA] dark:text-[#111111] dark:hover:bg-[#FF5A3D] dark:hover:text-white"
               }`}
             >
-              {copied ? <Check size={12} /> : <Copy size={12} />}
-              {copied ? "Copied" : "Copy"}
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={copied ? "copied" : "copy"}
+                  initial={{ opacity: 0, y: 5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -5 }}
+                  transition={{ duration: 0.15, ease: "easeOut" }}
+                  className="inline-flex items-center gap-1.5"
+                >
+                  {copied ? <Check size={12} /> : <Copy size={12} />}
+                  {copied ? "Copied" : "Copy"}
+                </motion.span>
+              </AnimatePresence>
             </button>
           </div>
 
@@ -255,10 +264,6 @@ export default function SupportModal() {
             </span>
             <UpiLogos />
           </a>
-
-          <p className="mt-3.5 text-[11px] font-mono text-[#111111]/50 dark:text-[#F4F1EA]/45">
-            Always optional &bull; Thank you for using Alteriq
-          </p>
         </div>
       </div>
     </div>
