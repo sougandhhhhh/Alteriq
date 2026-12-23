@@ -200,7 +200,7 @@ export default function SupportModal() {
             href={UPI_LINK}
             aria-label={`Click to pay ${UPI_ID} with any UPI app`}
             title="Scan or tap to pay with any UPI app"
-            className="group relative block p-3 rounded-[16px] bg-white border border-[#111111]/15 dark:border-[#F4F1EA]/20 shadow-[6px_6px_0_0_#111111] dark:shadow-[6px_6px_0_0_rgba(255,90,61,0.75)] transition-transform duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D]"
+            className="group relative block p-1 rounded-[16px] bg-white border border-[#111111]/15 dark:border-[#F4F1EA]/20 shadow-[6px_6px_0_0_#111111] dark:shadow-[6px_6px_0_0_rgba(255,90,61,0.75)] transition-transform duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E5371F] dark:focus-visible:outline-[#FF5A3D]"
           >
             {/* Corner registration marks */}
             <span className="pointer-events-none absolute top-1.5 left-1.5 h-2.5 w-2.5 border-t-2 border-l-2 border-[#E5371F]" />
