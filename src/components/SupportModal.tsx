@@ -27,7 +27,10 @@ export function triggerSupportAfterDownload() {
 }
 
 const UpiLogos = () => (
-  <span className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2" aria-label="Google Pay, PhonePe, Paytm, BHIM">
+  <span
+    className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 dark:rounded-md dark:bg-[#F4F1EA] dark:px-2.5 dark:py-1.5"
+    aria-label="Google Pay, PhonePe, Paytm, BHIM"
+  >
     <img src="/logos/gpay.svg" alt="Google Pay" className="h-[18px] w-auto object-contain" />
     <img src="/logos/phonepe.svg" alt="PhonePe" className="h-[20px] w-auto object-contain" />
     <img src="/logos/paytm.svg" alt="Paytm" className="h-[15px] w-auto object-contain" />
