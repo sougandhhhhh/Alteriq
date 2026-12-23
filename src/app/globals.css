@@ -328,3 +328,43 @@ body {
     }
   }
 }
+
+/* Side-to-side View Transition theme wipe */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-theme-wipe="right"]::view-transition-new(root) {
+  animation: theme-wipe-from-right 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-theme-wipe="left"]::view-transition-new(root) {
+  animation: theme-wipe-from-left 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes theme-wipe-from-right {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes theme-wipe-from-left {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}

@@ -29,16 +29,35 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const toggleTheme = () => {
-    setTheme((prev) => {
-      const next = prev === 'dark' ? 'light' : 'dark';
+    const next: Theme = theme === 'dark' ? 'light' : 'dark';
+    const root = document.documentElement;
+
+    const applyTheme = () => {
       localStorage.setItem('theme', next);
       if (next === 'light') {
-        document.documentElement.classList.remove('dark');
+        root.classList.remove('dark');
       } else {
-        document.documentElement.classList.add('dark');
+        root.classList.add('dark');
       }
-      return next;
-    });
+      setTheme(next);
+    };
+
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => { finished: Promise<void> };
+    };
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (typeof doc.startViewTransition === 'function' && !prefersReduced) {
+      root.dataset.themeWipe = next === 'light' ? 'right' : 'left';
+      const transition = doc.startViewTransition(applyTheme);
+      transition.finished.finally(() => {
+        delete root.dataset.themeWipe;
+      });
+    } else {
+      applyTheme();
+    }
   };
 
   return (

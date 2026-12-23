@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Sun, Moon, Heart, HelpCircle, X } from "lucide-react";
+import { Sun, Moon, LifeBuoy, HelpCircle, X } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 import SupportModal, { openSupportModal } from "@/components/SupportModal";
 import { AnimatePresence, motion } from "framer-motion";
@@ -39,25 +39,33 @@ export default function Navbar() {
             <button
               type="button"
               onClick={openSupportModal}
-              className="glass-button group touch-target inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold text-muted-foreground hover:text-[var(--link)] transition-all focus:outline-none cursor-pointer"
+              className="glass-button touch-target rounded-full p-2 text-muted-foreground hover:text-[var(--link)] transition-all focus:outline-none cursor-pointer"
               aria-label="Support Alteriq"
               title="Support Alteriq"
             >
-              <Heart
-                size={15}
-                aria-hidden="true"
-                className="fill-transparent text-[var(--link)] transition-all duration-200 group-hover:fill-current group-hover:scale-110 group-focus-visible:fill-current group-active:fill-current group-active:scale-95"
-              />
-              <span className="hidden sm:inline">Support</span>
+              <LifeBuoy size={18} aria-hidden="true" />
             </button>
 
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="glass-button touch-target rounded-full p-2 text-muted-foreground hover:text-foreground transition-all focus:outline-none cursor-pointer"
+              className="glass-button group touch-target rounded-full p-2 text-muted-foreground hover:text-[var(--link)] transition-all focus:outline-none cursor-pointer"
               aria-label="Toggle theme"
+              title="Toggle theme"
             >
-              {isDark ? <Sun size={18} /> : <Moon size={18} />}
+              {isDark ? (
+                <Sun
+                  size={18}
+                  aria-hidden="true"
+                  className="fill-transparent transition-all duration-200 group-hover:fill-current group-hover:scale-110 group-focus-visible:fill-current group-active:fill-current group-active:scale-95"
+                />
+              ) : (
+                <Moon
+                  size={18}
+                  aria-hidden="true"
+                  className="fill-transparent transition-all duration-200 group-hover:fill-current group-hover:scale-110 group-focus-visible:fill-current group-active:fill-current group-active:scale-95"
+                />
+              )}
             </button>
           </div>
         </div>
