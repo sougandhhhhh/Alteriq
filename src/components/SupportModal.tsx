@@ -214,13 +214,13 @@ export default function SupportModal() {
             />
           </a>
 
-          {/* Ticket-style UPI ID bar */}
-          <div className="mt-6 w-full flex items-center justify-between gap-2 rounded-xl border border-dashed border-[#111111]/30 dark:border-[#F4F1EA]/25 bg-[#111111]/[0.03] dark:bg-[#F4F1EA]/[0.04] px-3.5 py-2.5">
-            <div className="min-w-0 flex items-center gap-2 text-xs">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#E5371F] dark:text-[#FF5A3D] shrink-0">
-                UPI ID
+          {/* Sleek UPI ID strip */}
+          <div className="mt-6 w-full flex items-stretch overflow-hidden rounded-2xl border border-[#111111]/12 dark:border-[#F4F1EA]/12 bg-white dark:bg-[#1C1C1C]">
+            <div className="min-w-0 flex-1 flex flex-col justify-center px-4 py-2.5 text-left">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111]/45 dark:text-[#F4F1EA]/45 leading-none">
+                UPI Handle
               </span>
-              <span className="font-mono text-[13px] font-medium text-[#111111] dark:text-[#F4F1EA] truncate select-all">
+              <span className="mt-1 font-mono text-[13.5px] font-semibold tracking-tight text-[#111111] dark:text-[#F4F1EA] truncate select-all">
                 {UPI_ID}
               </span>
             </div>
@@ -228,10 +228,10 @@ export default function SupportModal() {
               type="button"
               onClick={handleCopy}
               aria-label={copied ? "UPI ID copied" : "Copy UPI ID"}
-              className={`inline-flex min-w-[76px] shrink-0 items-center justify-center rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-all duration-300 ease-out cursor-pointer active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5371F] ${
+              className={`inline-flex min-w-[92px] shrink-0 items-center justify-center border-l border-[#111111]/10 dark:border-[#F4F1EA]/10 px-4 text-xs font-bold tracking-wide transition-colors duration-200 cursor-pointer active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#E5371F] ${
                 copied
                   ? "bg-[#E5371F] text-white dark:bg-[#FF5A3D] dark:text-[#111111]"
-                  : "bg-[#111111] text-[#F4F1EA] hover:bg-[#E5371F] dark:bg-[#F4F1EA] dark:text-[#111111] dark:hover:bg-[#FF5A3D] dark:hover:text-white"
+                  : "bg-[#111111]/[0.03] text-[#111111] hover:bg-[#111111] hover:text-[#F4F1EA] dark:bg-[#F4F1EA]/[0.04] dark:text-[#F4F1EA] dark:hover:bg-[#F4F1EA] dark:hover:text-[#111111]"
               }`}
             >
               <AnimatePresence mode="wait" initial={false}>

@@ -254,14 +254,24 @@ export function WasmChipMark({ className = "h-7 w-7" }: { className?: string }) 
   );
 }
 
-/** Custom geometric format-bridge mark */
+/** Custom geometric conversion-exchange mark for Exact Pairs */
 export function FormatPairsMark({ className = "h-7 w-7" }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">
-      <rect x="3" y="6" width="12" height="14" rx="2.5" fill="currentColor" opacity="0.2" stroke="currentColor" strokeWidth="1.8" />
-      <rect x="17" y="12" width="12" height="14" rx="2.5" fill="#E5371F" />
-      <path d="M14 10h5m0 0-2.5-2.5M19 10l-2.5 2.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M18 22h-5m0 0 2.5-2.5M13 22l2.5 2.5" stroke="#E5371F" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M7 11.5h15.5l-4-4"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M25 20.5H9.5l4 4"
+        stroke="#E5371F"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
