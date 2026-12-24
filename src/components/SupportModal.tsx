@@ -213,9 +213,12 @@ export default function SupportModal() {
               className="h-[244px] w-[244px] sm:h-[256px] sm:w-[256px] object-contain"
             />
           </a>
+          <p className="mt-2.5 text-[11px] font-semibold tracking-wide text-[#111111]/55 dark:text-[#F4F1EA]/55">
+            Scan by any UPI app
+          </p>
 
           {/* Sleek UPI ID strip */}
-          <div className="mt-6 w-full flex items-stretch overflow-hidden rounded-2xl border border-[#111111]/12 dark:border-[#F4F1EA]/12 bg-white dark:bg-[#1C1C1C]">
+          <div className="mt-4 w-full flex items-stretch overflow-hidden rounded-2xl border border-[#111111]/12 dark:border-[#F4F1EA]/12 bg-white dark:bg-[#1C1C1C]">
             <div className="min-w-0 flex-1 flex flex-col justify-center px-4 py-2.5 text-left">
               <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111]/45 dark:text-[#F4F1EA]/45 leading-none">
                 UPI Handle
