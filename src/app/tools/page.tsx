@@ -62,7 +62,7 @@ export default function ToolsPage() {
             All <span className="gradient-brand-text">{allPairs.length}</span> Supported Conversions
           </h1>
           <p className="text-sm sm:text-base text-muted-foreground">
-            Every pair below runs 100% in your browser. Unsupported pairs (including HEIC output) are hidden.
+            Every pair below runs 100% in your browser — fast, private, and ready to use.
           </p>
         </div>
 
