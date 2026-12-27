@@ -46,7 +46,7 @@ const SECTIONS: { title: string; content: Block[] }[] = [
     { type: "p", text: "Alteriq does not knowingly collect any personal information from children under the age of 13. The service is designed to be fully anonymous and requires no personal data from any user." },
   ]},
   { title: "8. Changes to This Policy", content: [
-    { type: "p", text: "We may update this Privacy Policy from time to time. Changes will be reflected by the 'Last updated' date at the top of this page. Continued use of Alteriq after changes constitutes acceptance of the updated policy." },
+    { type: "p", text: "We may update this Privacy Policy from time to time. Changes will be reflected by the 'Last updated' date at the bottom of this page. Continued use of Alteriq after changes constitutes acceptance of the updated policy." },
   ]},
 ];
 
@@ -55,38 +55,26 @@ export default function PrivacyPage() {
     <div className="flex flex-col min-h-screen relative overflow-hidden text-foreground transition-colors duration-300">
       <Navbar />
 
-      <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16">
 
         {/* Hero */}
-        <div className="mb-12">
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-none mb-5">
-            Your privacy, <span className="gradient-brand-text">guaranteed</span>
+        <div className="mb-8 sm:mb-10">
+          <h1 className="text-fluid-3xl sm:text-fluid-4xl md:text-fluid-5xl font-extrabold tracking-tight leading-none text-balance">
+            Privacy <span className="gradient-brand-text">Policy</span>
           </h1>
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mb-4">
-            Alteriq is built with privacy-first principles. We don&apos;t store your files, we don&apos;t track you, and we don&apos;t sell your data.
-          </p>
-          <p className="text-xs text-muted-foreground">Last updated: June 2026</p>
         </div>
 
-        <div className="h-px bg-border/40 mb-12" />
-
-        {/* TL;DR */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-primary/5 border border-primary/20 mb-12">
-          <p className="text-foreground text-sm sm:text-base leading-relaxed">
-            <strong className="text-[var(--link)] font-bold">TL;DR &mdash; </strong>
-            Your files are never stored. Everything is processed in-memory and deleted immediately after conversion. We collect zero personal data.
-          </p>
-        </div>
+        <div className="h-px bg-border/40 mb-8 sm:mb-12" />
 
         {/* Sections */}
         {SECTIONS.map((section) => (
-          <div key={section.title} className="mb-11">
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground mb-4">{section.title}</h2>
+          <div key={section.title} className="mb-8 sm:mb-11">
+            <h2 className="text-fluid-xl sm:text-fluid-2xl font-bold tracking-tight text-foreground mb-3 sm:mb-4">{section.title}</h2>
             {section.content.map((block, bi) =>
               block.type === "p" ? (
-                <p key={bi} className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-3">{block.text}</p>
+                <p key={bi} className="text-fluid-sm sm:text-fluid-base text-muted-foreground leading-relaxed mb-3">{block.text}</p>
               ) : (
-                <ul key={bi} className="list-disc pl-6 flex flex-col gap-2.5 mt-2 text-sm sm:text-base text-muted-foreground leading-relaxed">
+                <ul key={bi} className="list-disc pl-4 sm:pl-6 flex flex-col gap-2 sm:gap-2.5 mt-2 text-fluid-sm sm:text-fluid-base text-muted-foreground leading-relaxed">
                   {block.items.map((item, ii) => (
                     <li key={ii}>{item}</li>
                   ))}
@@ -95,6 +83,8 @@ export default function PrivacyPage() {
             )}
           </div>
         ))}
+
+        <p className="text-fluid-xs text-muted-foreground pt-6 border-t border-border/40">Last updated: June 2026</p>
       </main>
 
       <Footer />

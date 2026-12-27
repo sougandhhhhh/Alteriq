@@ -53,7 +53,7 @@ export default function TermsPage() {
     },
     {
       title: "9. Changes to Terms",
-      paras: ["We reserve the right to update these Terms at any time. Continued use of the Service following any changes constitutes your acceptance of the revised terms. The Last Updated date at the top of this page indicates when the most recent revision was made."],
+      paras: ["We reserve the right to update these Terms at any time. Continued use of the Service following any changes constitutes your acceptance of the revised terms. The Last Updated date at the bottom of this page indicates when the most recent revision was made."],
       items: [] as string[],
     },
     {
@@ -67,34 +67,23 @@ export default function TermsPage() {
     <div className="flex flex-col min-h-screen relative overflow-hidden text-foreground transition-colors duration-300">
       <Navbar />
 
-      <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="mb-12">
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-none mb-5">
-            Simple, fair <span className="gradient-brand-text">terms</span>
+      <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16">
+        <div className="mb-8 sm:mb-10">
+          <h1 className="text-fluid-3xl sm:text-fluid-4xl md:text-fluid-5xl font-extrabold tracking-tight leading-none text-balance">
+            Terms of <span className="gradient-brand-text">Service</span>
           </h1>
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mb-4">
-            By using Alteriq you agree to these terms. We have kept them short and human-readable.
-          </p>
-          <p className="text-xs text-muted-foreground">Last updated: June 2026</p>
         </div>
 
-        <div className="h-px bg-border/40 mb-12" />
-
-        <div className="p-6 sm:p-8 rounded-3xl bg-primary/5 border border-primary/20 mb-12">
-          <p className="text-foreground text-sm sm:text-base leading-relaxed">
-            <strong className="text-[var(--link)] font-bold">TL;DR &mdash; </strong>
-            Use Alteriq for legal file conversions. Do not abuse the service. We provide it as-is with no warranty. That is basically it.
-          </p>
-        </div>
+        <div className="h-px bg-border/40 mb-8 sm:mb-12" />
 
         {sections.map((section) => (
-          <div key={section.title} className="mb-11">
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground mb-4">{section.title}</h2>
+          <div key={section.title} className="mb-8 sm:mb-11">
+            <h2 className="text-fluid-xl sm:text-fluid-2xl font-bold tracking-tight text-foreground mb-3 sm:mb-4">{section.title}</h2>
             {section.paras.map((p, i) => (
-              <p key={i} className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-3">{p}</p>
+              <p key={i} className="text-fluid-sm sm:text-fluid-base text-muted-foreground leading-relaxed mb-3">{p}</p>
             ))}
             {section.items.length > 0 && (
-              <ul className="list-disc pl-6 flex flex-col gap-2.5 mt-2 text-sm sm:text-base text-muted-foreground leading-relaxed">
+              <ul className="list-disc pl-4 sm:pl-6 flex flex-col gap-2 sm:gap-2.5 mt-2 text-fluid-sm sm:text-fluid-base text-muted-foreground leading-relaxed">
                 {section.items.map((item, i) => (
                   <li key={i}>{item}</li>
                 ))}
@@ -102,6 +91,8 @@ export default function TermsPage() {
             )}
           </div>
         ))}
+
+        <p className="text-fluid-xs text-muted-foreground pt-6 border-t border-border/40">Last updated: June 2026</p>
       </main>
 
       <Footer />
