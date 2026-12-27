@@ -2,8 +2,9 @@
 
 import React from "react";
 import Link from "next/link";
-import { Mail, Globe } from "lucide-react";
+import { Mail, Globe, Bug } from "lucide-react";
 import { openSupportModal } from "@/components/SupportModal";
+import ReportBugModal, { openReportBugModal } from "@/components/ReportBugModal";
 
 const LinkedInIcon = ({ size = 16 }: { size?: number }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" width={size} height={size}>
@@ -58,6 +59,16 @@ export default function Footer() {
                     Support
                   </button>
                 </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={openReportBugModal}
+                    className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                  >
+                    <Bug size={12} aria-hidden="true" />
+                    Report a bug
+                  </button>
+                </li>
               </ul>
             </div>
 
@@ -90,6 +101,7 @@ export default function Footer() {
         </div>
 
       </div>
+      <ReportBugModal />
     </footer>
   );
 }
