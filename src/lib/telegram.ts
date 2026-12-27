@@ -44,8 +44,6 @@ export function formatBugReportHtml(report: BugReportPayload): string {
   return [
     `🐞 <b>New Bug Report — Alteriq</b>`,
     ``,
-    `<b>Report ID:</b> <code>${escapeHtml(report.id)}</code>`,
-    `<b>Source:</b> ${escapeHtml(report.website || "Website")}`,
     `<b>Report Type:</b> ${escapeHtml(report.reportType)}`,
     `<b>Affected Page:</b> ${affectedPageLine}`,
     `<b>Contact Email:</b> ${emailLine}`,
