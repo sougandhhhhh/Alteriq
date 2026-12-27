@@ -26,6 +26,7 @@ export const metadata: Metadata = {
   description: "Transform your documents with zero fidelity loss. Convert PDFs, images, spreadsheets, and more.",
   icons: {
     icon: [
+      { url: "/logo.svg", type: "image/svg+xml" },
       { url: "/favicon.ico", sizes: "any" },
       { url: "/logo.png", type: "image/png", sizes: "512x512" },
     ],
