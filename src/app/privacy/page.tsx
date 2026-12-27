@@ -1,53 +1,98 @@
 "use client";
 
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { listAllPairs } from "@/converters/registry";
+
+const TOTAL_PAIRS = listAllPairs().length;
 
 type Block =
   | { type: "p"; text: string }
   | { type: "ul"; items: string[] };
 
 const SECTIONS: { title: string; content: Block[] }[] = [
-  { title: "1. Client-Side vs Server-Side Processing", content: [
-    { type: "p", text: "Alteriq operates in two modes depending on the conversion type:" },
-    { type: "ul", items: [
-      "Client-Side (Browser Mode): For image conversions, text conversions, DOCX→TXT/HTML, XLSX→CSV/JSON/XML, and similar Tier 1 formats, processing happens entirely in your browser. Your file never leaves your device — no upload occurs.",
-      "Server-Side: For complex conversions (PDF editing, OCR, Camelot table extraction, LibreOffice formats), files are uploaded to our secure backend servers, processed, and the result is returned. Files are never stored on disk.",
-    ]},
-    { type: "p", text: "You can always see which mode is active via the badge and toggle on the conversion page." },
-  ]},
-  { title: "2. Information We Collect", content: [
-    { type: "p", text: "Alteriq collects:" },
-    { type: "ul", items: [
-      "Nothing from you in browser mode — no account, no sign-up, no email required, and no file upload at all.",
-      "Temporary file data in server mode — only held in server memory during active conversion processing, never written to disk.",
-      "Anonymous usage analytics — aggregate page view counts only, with no personal identifiers.",
-    ]},
-  ]},
-  { title: "3. File Handling & Zero Retention", content: [
-    { type: "p", text: "In server mode: when you upload a file for conversion, it is loaded into temporary server memory, processed, and the converted output is returned to your browser. Files are never written to disk and are purged from memory immediately after the conversion response is delivered." },
-    { type: "p", text: "In browser mode: your file never leaves your device. The entire conversion process runs in your browser using JavaScript and WASM libraries (pdf-lib, libheif, gif.js, avif-wasm). No data is transmitted over the network." },
-    { type: "p", text: "We maintain a strict zero-retention policy across all modes. There is no database storing your files, no cloud backup, and no human access to your conversion data at any time." },
-  ]},
-  { title: "4. Cookies & Tracking", content: [
-    { type: "p", text: "Alteriq does not use tracking cookies, advertising cookies, or any third-party analytics platforms that identify individual users. Your theme preference (dark/light) is stored in your browser's localStorage only and never transmitted to our servers." },
-  ]},
-  { title: "5. Third-Party Services", content: [
-    { type: "p", text: "Depending on your deployment configuration, Alteriq may use:" },
-    { type: "ul", items: [
-      "Gotenberg — a self-hosted LibreOffice container for high-fidelity document conversion. No data is sent to external servers.",
-      "AWS S3 / Cloudflare R2 — optional temporary cloud buffer for large files, with automatic deletion after download. Disabled by default.",
-    ]},
-  ]},
-  { title: "6. Security", content: [
-    { type: "p", text: "All file uploads and downloads are transmitted over HTTPS (TLS 1.3). Server infrastructure is hardened and access-controlled. Conversion processes are isolated and cannot access each other's data." },
-  ]},
-  { title: "7. Children's Privacy", content: [
-    { type: "p", text: "Alteriq does not knowingly collect any personal information from children under the age of 13. The service is designed to be fully anonymous and requires no personal data from any user." },
-  ]},
-  { title: "8. Changes to This Policy", content: [
-    { type: "p", text: "We may update this Privacy Policy from time to time. Changes will be reflected by the 'Last updated' date at the bottom of this page. Continued use of Alteriq after changes constitutes acceptance of the updated policy." },
-  ]},
+  {
+    title: "1. 100% Browser-Local Processing",
+    content: [
+      {
+        type: "p",
+        text: `All ${TOTAL_PAIRS} supported conversions on Alteriq run entirely in your browser using client-side JavaScript, Canvas, and WebAssembly (WASM) engines (such as pdf-lib, pdfjs-dist, ffmpeg, tesseract.js, libheif-js, and jSquash). Your files never leave your device — no file upload occurs.`,
+      },
+    ],
+  },
+  {
+    title: "2. Information We Collect",
+    content: [
+      { type: "p", text: "Alteriq is designed to work without collecting personal data:" },
+      {
+        type: "ul",
+        items: [
+          "File Conversion Data: None. No account, sign-up, or file upload is required to convert files.",
+          "Bug Reports (Optional): If you choose to submit a report via the Report a bug form, we collect only the details you enter (report type, affected page, subject, description, and optional email address) so we can investigate and reply if needed.",
+        ],
+      },
+    ],
+  },
+  {
+    title: "3. Zero File Retention",
+    content: [
+      {
+        type: "p",
+        text: "Because all conversions happen locally on your device, Alteriq has no file-storage database, no cloud file bucket, and no server-side access to your documents, images, spreadsheets, or media at any time.",
+      },
+    ],
+  },
+  {
+    title: "4. Local Storage & Cookies",
+    content: [
+      {
+        type: "p",
+        text: "Alteriq does not use advertising cookies or cross-site tracking. We store only minimal browser localStorage values on your device — specifically your theme preference (dark or light) and the support prompt cooldown timestamp — which are never transmitted to our servers.",
+      },
+    ],
+  },
+  {
+    title: "5. Third-Party Services",
+    content: [
+      { type: "p", text: "Alteriq uses minimal infrastructure to serve the web app and handle optional bug reports:" },
+      {
+        type: "ul",
+        items: [
+          "Vercel — hosts the web application and serves static/WASM assets.",
+          "Telegram Bot API — delivers voluntary submissions from the Report a bug modal to our private bug-tracking group. Converted files and file contents are never sent to any third party.",
+        ],
+      },
+    ],
+  },
+  {
+    title: "6. Security",
+    content: [
+      {
+        type: "p",
+        text: "All website traffic and optional bug report submissions are encrypted in transit over HTTPS (TLS). Because file processing happens locally in your browser sandbox, your files remain under your direct control.",
+      },
+    ],
+  },
+  {
+    title: "7. Children's Privacy",
+    content: [
+      {
+        type: "p",
+        text: "Alteriq does not knowingly collect any personal information from children under the age of 13. The conversion tools require no registration or personal details.",
+      },
+    ],
+  },
+  {
+    title: "8. Changes to This Policy",
+    content: [
+      {
+        type: "p",
+        text: "We may update this Privacy Policy from time to time. Changes will be reflected by the 'Last updated' date at the bottom of this page. Continued use of Alteriq after changes constitutes acceptance of the updated policy.",
+      },
+    ],
+  },
 ];
 
 export default function PrivacyPage() {
@@ -56,6 +101,12 @@ export default function PrivacyPage() {
       <Navbar />
 
       <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground mb-6 transition-colors"
+        >
+          <ArrowLeft size={14} aria-hidden="true" /> Home
+        </Link>
 
         {/* Hero */}
         <div className="mb-8 sm:mb-10">
@@ -84,7 +135,7 @@ export default function PrivacyPage() {
           </div>
         ))}
 
-        <p className="text-fluid-xs text-muted-foreground pt-6 border-t border-border/40">Last updated: June 2026</p>
+        <p className="text-fluid-xs text-muted-foreground pt-6 border-t border-border/40">Last updated: December 2026</p>
       </main>
 
       <Footer />

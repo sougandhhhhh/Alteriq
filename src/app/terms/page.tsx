@@ -1,7 +1,12 @@
 "use client";
 
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { listAllPairs } from "@/converters/registry";
+
+const TOTAL_PAIRS = listAllPairs().length;
 
 export default function TermsPage() {
   const sections = [
@@ -12,38 +17,37 @@ export default function TermsPage() {
     },
     {
       title: "2. Description of Service",
-      paras: ["Alteriq is a free, browser-based file conversion platform that converts documents, spreadsheets, presentations, and images between 68+ formats. The Service uses a dual architecture: Tier 1 conversions (images, text, DOCX→TXT, XLSX→CSV/JSON, HTML→PDF, and similar) run entirely in your browser using Canvas, WASM, and JavaScript libraries — no file upload required. Tier 2-4 conversions use server-side professional engines (LibreOffice, Camelot, OCRmyPDF) for complex formatting. The Service is provided free of charge for personal and educational use."],
+      paras: [`Alteriq is a free, 100% browser-local file conversion platform supporting ${TOTAL_PAIRS} verified conversion pairs across documents, spreadsheets, presentations, images, e-books, text, data, OCR, archives, audio, and video. All conversions run directly in your browser using WebAssembly (WASM), Canvas, and JavaScript libraries — no file uploads or account registration are required. The Service is provided free of charge for personal, educational, and commercial use.`],
       items: [] as string[],
     },
     {
       title: "3. Acceptable Use",
       paras: ["You agree to use the Service only for lawful purposes. You must not:"],
       items: [
-        "Upload files containing malware, viruses, or malicious code",
-        "Convert, distribute, or process files that infringe on third-party copyrights or intellectual property rights",
-        "Attempt to overload, exploit, or reverse-engineer the Service infrastructure",
-        "Use automated scripts to submit large volumes of conversion requests without permission",
-        "Upload files containing illegal content of any kind",
+        "Process or distribute files that infringe on third-party copyrights or intellectual property rights",
+        "Attempt to overload, abuse, or spam the website or the Report a bug submission endpoint",
+        "Attempt to reverse-engineer, disrupt, or exploit the Service infrastructure",
+        "Use the Service for any unlawful or malicious activity",
       ],
     },
     {
-      title: "4. File Upload Responsibility",
-      paras: ["You are solely responsible for the files you upload. By uploading a file, you confirm that you have the right to convert and download that content. Alteriq does not inspect, store, or review the contents of uploaded files beyond what is necessary for conversion processing."],
+      title: "4. File Responsibility",
+      paras: ["You are solely responsible for the files you convert on your device. By using the Service, you confirm that you have the right to process and convert that content. Because conversions run locally in your browser, Alteriq never receives, inspects, or stores your files."],
       items: [] as string[],
     },
     {
       title: "5. Service Availability",
-      paras: ["Alteriq is provided on an as-is and as-available basis. We do not guarantee 100% uptime. The Service may be temporarily unavailable due to maintenance, updates, or factors outside our control. We reserve the right to modify or discontinue the Service at any time without notice."],
+      paras: ["Alteriq is provided on an as-is and as-available basis. We do not guarantee 100% uptime. The Service may be temporarily unavailable due to maintenance, updates, or factors outside our control. We reserve the right to modify or discontinue any feature or supported format at any time without notice."],
       items: [] as string[],
     },
     {
-      title: "6. File Size & Rate Limits",
-      paras: ["Server-side conversions: individual files are limited to 50 MB per upload. Client-side (browser) conversions: no file size limit — your device memory is the only constraint. We reserve the right to implement rate limits on server-side conversions to ensure fair access for all users. Abuse of the Service may result in IP-level restrictions."],
+      title: "6. Device & File Size Limits",
+      paras: ["Because all conversions execute locally inside your browser, there are no server-side upload limits. Maximum file size and conversion speed depend on your device's available memory, CPU, and browser capabilities."],
       items: [] as string[],
     },
     {
       title: "7. Disclaimer of Warranties",
-      paras: ["The Service is provided without warranties of any kind, express or implied, including but not limited to merchantability, fitness for a particular purpose, or non-infringement. Alteriq does not warrant that conversion output will be perfectly accurate or maintain 100% fidelity in all cases."],
+      paras: ["The Service is provided without warranties of any kind, express or implied, including but not limited to merchantability, fitness for a particular purpose, or non-infringement. Alteriq does not warrant that conversion output will be error-free or preserve 100% formatting fidelity in every case."],
       items: [] as string[],
     },
     {
@@ -52,13 +56,13 @@ export default function TermsPage() {
       items: [] as string[],
     },
     {
-      title: "9. Changes to Terms",
-      paras: ["We reserve the right to update these Terms at any time. Continued use of the Service following any changes constitutes your acceptance of the revised terms. The Last Updated date at the bottom of this page indicates when the most recent revision was made."],
+      title: "9. Bug Reports & Voluntary Support",
+      paras: ["If you voluntarily submit a bug report through the Report a bug form, you grant us permission to use the submitted details to diagnose issues and improve Alteriq. Optional UPI donations made via the Support modal are voluntary and non-refundable."],
       items: [] as string[],
     },
     {
-      title: "10. Governing Law",
-      paras: ["These Terms shall be governed by and construed in accordance with applicable laws. Any disputes arising under these terms shall be subject to the jurisdiction of applicable courts."],
+      title: "10. Changes to Terms & Governing Law",
+      paras: ["We reserve the right to update these Terms at any time. Continued use of the Service following any changes constitutes your acceptance of the revised terms. The Last updated date at the bottom of this page indicates when the most recent revision was made. These Terms shall be governed by and construed in accordance with applicable laws."],
       items: [] as string[],
     },
   ];
@@ -68,6 +72,13 @@ export default function TermsPage() {
       <Navbar />
 
       <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground mb-6 transition-colors"
+        >
+          <ArrowLeft size={14} aria-hidden="true" /> Home
+        </Link>
+
         <div className="mb-8 sm:mb-10">
           <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-none">
             Terms of <span className="gradient-brand-text">Service</span>
@@ -92,7 +103,7 @@ export default function TermsPage() {
           </div>
         ))}
 
-        <p className="text-fluid-xs text-muted-foreground pt-6 border-t border-border/40">Last updated: June 2026</p>
+        <p className="text-fluid-xs text-muted-foreground pt-6 border-t border-border/40">Last updated: December 2026</p>
       </main>
 
       <Footer />
