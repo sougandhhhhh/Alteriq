@@ -69,7 +69,7 @@ export default function TermsPage() {
 
       <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16">
         <div className="mb-8 sm:mb-10">
-          <h1 className="text-fluid-3xl sm:text-fluid-4xl md:text-fluid-5xl font-extrabold tracking-tight leading-none text-balance">
+          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-none">
             Terms of <span className="gradient-brand-text">Service</span>
           </h1>
         </div>

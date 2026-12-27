@@ -59,7 +59,7 @@ export default function PrivacyPage() {
 
         {/* Hero */}
         <div className="mb-8 sm:mb-10">
-          <h1 className="text-fluid-3xl sm:text-fluid-4xl md:text-fluid-5xl font-extrabold tracking-tight leading-none text-balance">
+          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-none">
             Privacy <span className="gradient-brand-text">Policy</span>
           </h1>
         </div>
