@@ -13,7 +13,6 @@ import {
   CheckCircle2,
   AlertCircle,
   Download,
-  Monitor,
   Info,
   StopCircle,
   Archive,
@@ -392,11 +391,6 @@ export default function ConvertPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
           <div>
-            <div className="glass-button no-glow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wide text-foreground/85 mb-3">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 shrink-0" aria-hidden="true" />
-              <Monitor size={12} className="text-foreground/70 shrink-0" />
-              <span>100% In-Browser &bull; Files never leave your device</span>
-            </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
               {entry.from.toUpperCase()} <span className="gradient-brand-text">→</span>{" "}
               {entry.to.toUpperCase()}
