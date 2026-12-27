@@ -4,7 +4,7 @@ import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { Search, ArrowRight, ArrowLeft } from "lucide-react";
 import { getFormatVisual } from "@/components/FormatBadge";
-import { motion } from "framer-motion";
+import { motion, LayoutGroup } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { listAllPairs } from "@/converters/registry";
@@ -79,35 +79,40 @@ export default function ToolsPage() {
             />
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            {(Object.keys(FAMILY_LABELS) as (ConverterFamily | "all")[]).map((key) => {
-              const isActive = category === key;
-              return (
-                <motion.button
-                  key={key}
-                  type="button"
-                  onClick={() => setCategory(key)}
-                  whileTap={{ scaleX: 0.88, scaleY: 0.82 }}
-                  animate={isActive ? { scaleX: [0.9, 1.04, 1], scaleY: [0.88, 0.96, 1] } : { scaleX: 1, scaleY: 1 }}
-                  transition={{ type: "spring", stiffness: 520, damping: 24, mass: 0.7 }}
-                  className={`glass-button relative overflow-hidden px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer transition-colors ${
-                    isActive
-                      ? "border-primary text-primary-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="tools-category-pill"
-                      transition={{ type: "spring", stiffness: 460, damping: 28, mass: 0.75 }}
-                      className="absolute inset-0 bg-primary -z-10"
-                    />
-                  )}
-                  <span className="relative z-10">{FAMILY_LABELS[key]}</span>
-                </motion.button>
-              );
-            })}
-          </div>
+          <LayoutGroup id="tools-categories">
+            <div
+              role="tablist"
+              aria-label="Format categories"
+              className="inline-flex flex-wrap items-center p-1 rounded-2xl border border-border/60 bg-card/80 backdrop-blur-sm"
+            >
+              {(Object.keys(FAMILY_LABELS) as (ConverterFamily | "all")[]).map((key) => {
+                const isActive = category === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setCategory(key)}
+                    className={`relative px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors duration-150 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                      isActive
+                        ? "text-primary-foreground"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="tools-category-pill"
+                        transition={{ type: "spring", stiffness: 420, damping: 32, mass: 0.8 }}
+                        className="absolute inset-0 rounded-xl bg-primary shadow-sm"
+                      />
+                    )}
+                    <span className="relative z-10">{FAMILY_LABELS[key]}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </LayoutGroup>
         </div>
 
         {/* Results */}
