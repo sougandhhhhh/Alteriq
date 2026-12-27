@@ -20,7 +20,8 @@ const GitHubIcon = ({ size = 16 }: { size?: number }) => (
 
 export default function Footer() {
   return (
-    <footer className="w-full border-t border-border/40 bg-background/50 backdrop-blur-sm mt-auto py-5 transition-all duration-300">
+    <>
+      <footer className="w-full border-t border-border/40 bg-background/50 backdrop-blur-sm mt-auto py-5 transition-all duration-300">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         {/* Footer Top Links */}
@@ -101,7 +102,8 @@ export default function Footer() {
         </div>
 
       </div>
-      <ReportBugModal />
     </footer>
+    <ReportBugModal />
+    </>
   );
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { Bug, CheckCircle2, ChevronDown, Globe, Loader2, Send, X } from "lucide-react";
+import { createPortal } from "react-dom";
+import { Bug, CheckCircle2, ChevronDown, Loader2, Send, X } from "lucide-react";
 
 const REPORT_TYPES = [
   "Bug / Broken Feature",
@@ -173,7 +174,7 @@ export default function ReportBugModal() {
     }
   };
 
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
 
   const inputBaseClass =
     "w-full rounded-xl border border-[#111111]/20 dark:border-[#F4F1EA]/20 bg-white dark:bg-[#1C1C1C] px-3.5 py-2.5 text-sm text-[#111111] dark:text-[#F4F1EA] placeholder:text-[#111111]/45 dark:placeholder:text-[#F4F1EA]/45 focus:outline-none focus:border-[#E5371F] dark:focus:border-[#FF5A3D] focus:ring-2 focus:ring-[#E5371F]/20 dark:focus:ring-[#FF5A3D]/25 transition-colors";
@@ -181,7 +182,7 @@ export default function ReportBugModal() {
   const labelClass =
     "block text-xs font-bold uppercase tracking-wider text-[#111111]/80 dark:text-[#F4F1EA]/80 mb-1.5";
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-[110] flex items-end sm:items-center justify-center p-0 sm:p-4"
       onClick={(e) => {
@@ -216,11 +217,6 @@ export default function ReportBugModal() {
           >
             <X size={18} aria-hidden="true" />
           </button>
-
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#111111]/15 dark:border-[#F4F1EA]/15 bg-white/75 dark:bg-[#1C1C1C] px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-[#111111]/75 dark:text-[#F4F1EA]/75 mb-2">
-            <Globe size={11} className="text-[#E5371F] dark:text-[#FF5A3D]" aria-hidden="true" />
-            <span>Website</span>
-          </div>
 
           <div className="flex items-center gap-2.5 pr-8">
             <Bug size={22} className="text-[#E5371F] dark:text-[#FF5A3D] shrink-0" aria-hidden="true" />
@@ -402,6 +398,7 @@ export default function ReportBugModal() {
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
