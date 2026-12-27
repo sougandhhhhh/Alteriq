@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
-import { Bug, CheckCircle2, ChevronDown, Loader2, Send, X } from "lucide-react";
+import { Bug, ChevronDown, Loader2, Send, X } from "lucide-react";
+import { motion } from "framer-motion";
 
 const REPORT_TYPES = [
   "Bug / Broken Feature",
@@ -34,18 +35,9 @@ export default function ReportBugModal() {
   const dialogRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
-  const resetForm = useCallback(() => {
-    setReportType("");
-    setAffectedPage("");
-    setSubject("");
-    setDescription("");
-    setEmail("");
-    setError(null);
-    setSubmittedId(null);
-  }, []);
-
   const close = useCallback(() => {
     setOpen(false);
+    setSubmittedId(null);
   }, []);
 
   useEffect(() => {
@@ -58,6 +50,15 @@ export default function ReportBugModal() {
     window.addEventListener("open-report-bug-modal", handleOpen);
     return () => window.removeEventListener("open-report-bug-modal", handleOpen);
   }, []);
+
+  // Auto-close and return to the page after 3s on successful submission
+  useEffect(() => {
+    if (!open || !submittedId) return;
+    const timer = setTimeout(() => {
+      close();
+    }, 3000);
+    return () => clearTimeout(timer);
+  }, [open, submittedId, close]);
 
   // Scroll lock, focus management, Esc, and focus trap
   useEffect(() => {
@@ -233,34 +234,62 @@ export default function ReportBugModal() {
         {/* Body */}
         <div className="overflow-y-auto px-6 py-5 sm:px-7 sm:py-6">
           {submittedId ? (
-            <div className="flex flex-col items-center text-center py-4">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E5371F]/12 dark:bg-[#FF5A3D]/15 text-[#E5371F] dark:text-[#FF5A3D] mb-3">
-                <CheckCircle2 size={26} aria-hidden="true" />
-              </div>
-              <h3 className="font-[family-name:var(--font-space-grotesk)] text-xl font-bold tracking-tight">
+            <div className="flex flex-col items-center text-center py-8">
+              <motion.div
+                initial={{ scale: 0.6, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ type: "spring", stiffness: 360, damping: 22 }}
+                className="flex h-16 w-16 items-center justify-center rounded-full bg-[#E5371F]/12 dark:bg-[#FF5A3D]/15 text-[#E5371F] dark:text-[#FF5A3D] mb-4"
+              >
+                <svg
+                  viewBox="0 0 52 52"
+                  className="h-10 w-10"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <motion.circle
+                    cx="26"
+                    cy="26"
+                    r="23"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.4, ease: "easeOut" }}
+                  />
+                  <motion.path
+                    d="M15 27l7 7 15-15"
+                    stroke="currentColor"
+                    strokeWidth="3.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.35, delay: 0.25, ease: "easeOut" }}
+                  />
+                </svg>
+              </motion.div>
+
+              <motion.h3
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25, delay: 0.2 }}
+                className="font-[family-name:var(--font-space-grotesk)] text-xl font-bold tracking-tight"
+              >
                 Report sent
-              </h3>
-              <p className="mt-1.5 text-sm text-[#3F3E3B] dark:text-[#C5C2BC] max-w-sm">
-                Thanks for letting us know. We&apos;ve logged your report and will look into it.
-              </p>
-              <p className="mt-2 font-mono text-[11px] text-[#111111]/55 dark:text-[#F4F1EA]/55">
-                Reference: {submittedId}
-              </p>
-              <div className="mt-6 flex w-full flex-col sm:flex-row gap-2.5">
-                <button
-                  type="button"
-                  onClick={resetForm}
-                  className="flex-1 rounded-xl border border-[#111111]/20 dark:border-[#F4F1EA]/20 bg-white dark:bg-[#1C1C1C] px-4 py-2.5 text-sm font-semibold hover:bg-[#111111]/5 dark:hover:bg-[#F4F1EA]/8 transition-colors cursor-pointer"
-                >
-                  Submit another
-                </button>
-                <button
-                  type="button"
-                  onClick={close}
-                  className="flex-1 rounded-xl bg-[#E5371F] dark:bg-[#FF5A3D] px-4 py-2.5 text-sm font-bold text-white dark:text-[#111111] hover:opacity-90 transition-opacity cursor-pointer"
-                >
-                  Done
-                </button>
+              </motion.h3>
+
+              <div
+                className="mt-6 w-full max-w-[240px] h-1.5 overflow-hidden rounded-full bg-[#111111]/12 dark:bg-[#F4F1EA]/12"
+                role="progressbar"
+                aria-label="Closing dialog"
+              >
+                <motion.div
+                  initial={{ width: "0%" }}
+                  animate={{ width: "100%" }}
+                  transition={{ duration: 3, ease: "linear" }}
+                  className="h-full rounded-full bg-[#E5371F] dark:bg-[#FF5A3D]"
+                />
               </div>
             </div>
           ) : (
