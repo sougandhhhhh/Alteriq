@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Mail, Globe, Bug } from "lucide-react";
+import { Mail, Globe, Bug, Heart } from "lucide-react";
 import { openSupportModal } from "@/components/SupportModal";
 import ReportBugModal, { openReportBugModal } from "@/components/ReportBugModal";
 
@@ -54,8 +54,9 @@ export default function Footer() {
                   <button
                     type="button"
                     onClick={openSupportModal}
-                    className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                   >
+                    <Heart size={12} aria-hidden="true" />
                     Support
                   </button>
                 </li>
