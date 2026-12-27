@@ -38,7 +38,7 @@ export default function Footer() {
 
           <div className="flex flex-wrap justify-center sm:justify-end gap-8">
             <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
-              <h4 className="text-[11px] font-bold uppercase tracking-wider text-foreground mb-2">Legal</h4>
+              <h4 className="text-[11px] font-bold uppercase tracking-wider text-foreground mb-2">Resources</h4>
               <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
                 <li>
                   <Link href="/privacy" className="text-muted-foreground hover:text-foreground transition-colors">
