@@ -27,8 +27,8 @@ export default function Navbar() {
           {/* Logo */}
           <div className="flex items-center gap-8">
             <Link href="/" className="flex items-center gap-2 text-[1.44375rem] leading-none font-extrabold tracking-tight select-none">
-              <img src="/logo.svg" alt="Alteriq logo" width={22} height={22} className="h-[22.4px] w-[22.4px] object-contain" />
-              <span className="text-foreground">Alter<span className="gradient-brand-text">iq</span></span>
+              <img src="/logo.svg" alt="Alteriq logo" width={34} height={29} className="h-[29px] w-auto shrink-0 object-contain" />
+              <span className="text-foreground leading-none">Alter<span className="gradient-brand-text">iq</span></span>
             </Link>
           </div>
 
