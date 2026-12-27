@@ -77,12 +77,7 @@ export default function ReportBugModal() {
     };
 
     const raf = requestAnimationFrame(() => {
-      const items = focusables();
-      // Prefer focusing the first form control when available
-      const firstInput = items.find((el) =>
-        ["SELECT", "INPUT", "TEXTAREA"].includes(el.tagName)
-      );
-      (firstInput ?? items[0])?.focus();
+      dialog?.focus();
     });
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -96,6 +91,11 @@ export default function ReportBugModal() {
         if (items.length === 0) return;
         const first = items[0];
         const last = items[items.length - 1];
+        if (document.activeElement === dialog) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+          return;
+        }
         if (e.shiftKey) {
           if (document.activeElement === first) {
             e.preventDefault();
@@ -199,10 +199,11 @@ export default function ReportBugModal() {
       {/* Editorial Ink & Vermilion Dialog Card */}
       <div
         ref={dialogRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="report-bug-modal-title"
-        className="relative z-10 w-full max-w-[500px] max-h-[92vh] flex flex-col overflow-hidden rounded-t-[24px] sm:rounded-[24px] border-2 border-[#111111] dark:border-[#F4F1EA]/85 bg-[#F4F1EA] dark:bg-[#141414] text-[#111111] dark:text-[#F4F1EA] shadow-[0_24px_70px_-16px_rgba(17,17,17,0.55)] dark:shadow-[0_24px_80px_-12px_rgba(229,55,31,0.22)] animate-support-in motion-reduce:animate-none"
+        className="relative z-10 w-full max-w-[500px] max-h-[92vh] flex flex-col overflow-hidden rounded-t-[24px] sm:rounded-[24px] border-2 border-[#111111] dark:border-[#F4F1EA]/85 bg-[#F4F1EA] dark:bg-[#141414] text-[#111111] dark:text-[#F4F1EA] shadow-[0_24px_70px_-16px_rgba(17,17,17,0.55)] dark:shadow-[0_24px_80px_-12px_rgba(229,55,31,0.22)] outline-none animate-support-in motion-reduce:animate-none"
       >
         {/* Accent top rule */}
         <div className="h-1.5 w-full shrink-0 bg-gradient-to-r from-[#E5371F] via-[#FF5A3D] to-[#E5371F]" />
