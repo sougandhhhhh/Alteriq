@@ -17,6 +17,7 @@ import {
   Info,
   StopCircle,
   Archive,
+  ChevronDown,
 } from "lucide-react";
 import JSZip from "jszip";
 import Navbar from "@/components/Navbar";
@@ -224,6 +225,7 @@ export default function ConvertPage() {
   const [batchRunning, setBatchRunning] = useState(false);
   const [startedIds, setStartedIds] = useState<Set<string>>(new Set());
   const [zipping, setZipping] = useState(false);
+  const [showOtherConversions, setShowOtherConversions] = useState(false);
   const idRef = useRef(0);
 
   const acceptMap = useMemo(() => (entry ? buildAcceptMap(entry.from) : undefined), [entry]);
@@ -540,27 +542,40 @@ export default function ConvertPage() {
           ))}
         </div>
 
-        {/* Sibling Targets */}
-        {siblingTargets.length > 1 && (
+        {/* Sibling Targets (shown in dropdown only at default before files are queued) */}
+        {queue.length === 0 && siblingTargets.length > 1 && (
           <div className="border-t border-border/30 pt-6">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
-              Other {entry.from.toUpperCase()} Conversions
-            </h2>
-            <div className="flex flex-wrap gap-2">
-              {siblingTargets.map((t) => (
-                <Link
-                  key={t}
-                  href={`/convert/${entry.from}-to-${t}`}
-                  className={`glass-button px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-                    t === entry.to
-                      ? "glass-button-primary"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {entry.from.toUpperCase()} → {t.toUpperCase()}
-                </Link>
-              ))}
-            </div>
+            <button
+              type="button"
+              onClick={() => setShowOtherConversions((v) => !v)}
+              aria-expanded={showOtherConversions}
+              className="glass-button inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+            >
+              <span>Other {entry.from.toUpperCase()} Conversions</span>
+              <ChevronDown
+                size={14}
+                aria-hidden="true"
+                className={`transition-transform duration-200 ${showOtherConversions ? "rotate-180" : ""}`}
+              />
+            </button>
+
+            {showOtherConversions && (
+              <div className="flex flex-wrap gap-2 mt-3">
+                {siblingTargets.map((t) => (
+                  <Link
+                    key={t}
+                    href={`/convert/${entry.from}-to-${t}`}
+                    className={`glass-button px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                      t === entry.to
+                        ? "glass-button-primary"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {entry.from.toUpperCase()} → {t.toUpperCase()}
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
         )}
       </main>
