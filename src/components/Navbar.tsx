@@ -2,9 +2,10 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Sun, Moon, Heart, HelpCircle, X } from "lucide-react";
+import { Heart, HelpCircle, X } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 import SupportModal, { openSupportModal } from "@/components/SupportModal";
+import ThemeSwitch from "@/components/ThemeSwitch";
 import { AnimatePresence, motion } from "framer-motion";
 
 export default function Navbar() {
@@ -50,28 +51,7 @@ export default function Navbar() {
             </button>
 
             {/* Theme Toggle */}
-            <button
-              onClick={toggleTheme}
-              className={`glass-button group touch-target rounded-full p-2 text-muted-foreground transition-all focus:outline-none cursor-pointer ${
-                isDark ? "hover:text-[var(--link)]" : "hover:text-slate-700"
-              }`}
-              aria-label="Toggle theme"
-              title="Toggle theme"
-            >
-              {isDark ? (
-                <Sun
-                  size={18}
-                  aria-hidden="true"
-                  className="fill-transparent transition-all duration-200 group-hover:fill-current group-hover:scale-110 group-focus-visible:fill-current group-active:fill-current group-active:scale-95"
-                />
-              ) : (
-                <Moon
-                  size={18}
-                  aria-hidden="true"
-                  className="fill-transparent transition-all duration-200 group-hover:fill-current group-hover:scale-110 group-focus-visible:fill-current group-active:fill-current group-active:scale-95"
-                />
-              )}
-            </button>
+            <ThemeSwitch checked={isDark} onChange={toggleTheme} />
           </div>
         </div>
       </header>
